@@ -5,3 +5,5 @@
 # Without this, BatteryMonitor can't read usb/{type,online}, ChargerIsOnline()
 # goes false, and the charger powers off ~10s later in a loop.
 r_dir_file(charger_vendor, sysfs_power_supply)
+
+allow charger_vendor sysfs_power_supply:file rw_file_perms;
