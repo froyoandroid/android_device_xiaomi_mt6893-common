@@ -37,6 +37,11 @@ lib_fixups: lib_fixups_user_type = {
 
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib/libvcodec_oal.so': blob_fixup()
+        .clear_symbol_version('__aeabi_memcpy')
+        .clear_symbol_version('__aeabi_memset')
+        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
+
     'vendor/lib64/egl/libGLESr32p1.so': blob_fixup()
         .replace_needed('libgpud.so', 'libgpud_stock.so'),
 
