@@ -193,6 +193,9 @@ ro.netflix.bsp_rev=MTK6893-32816-1
 # Encryption
 ro.crypto.volume.filenames_mode=aes-256-cts
 
+# FRP
+ro.frp.pst=/dev/block/by-name/frp
+
 # Fingerprint
 persist.vendor.fingerprint.type=side
 
