@@ -44,3 +44,17 @@ service conninfra_loader /vendor/bin/conninfra_loader
     user system
     group system
     oneshot
+
+# Kernel modules (prebuilt kernel, as stock vendor/etc/init/init.*_drv.rc)
+on boot
+    insmod /vendor/lib/modules/conninfra.ko
+    insmod /vendor/lib/modules/connfem.ko
+
+on property:vendor.connsys.driver.ready=yes
+    insmod /vendor/lib/modules/${ro.vendor.wlan.chrdev}.ko
+    insmod /vendor/lib/modules/wlan_drv_${ro.vendor.wlan.gen}.ko
+    insmod /vendor/lib/modules/bt_drv_${ro.vendor.bt.platform}.ko
+    chown bluetooth bluetooth /proc/driver/bt_dbg
+    insmod /vendor/lib/modules/${ro.vendor.gps.chrdev}.ko
+    insmod /vendor/lib/modules/fmradio_drv_${ro.vendor.fm.platform}.ko
+    start wlan_assistant
