@@ -119,6 +119,10 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi
 
+# FM Radio
+PRODUCT_PACKAGES += \
+    FMRadio
+
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
@@ -167,6 +171,10 @@ PRODUCT_PACKAGES += \
     android.hardware.nfc-service.st \
     com.android.nfc_extras \
     Tag
+
+# NCM tethering
+PRODUCT_PACKAGES += \
+    NcmTetheringOverlay
 
 # Overlays
 PRODUCT_PACKAGES += \
@@ -222,6 +230,10 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
+
+# PowerOffAlarm
+PRODUCT_PACKAGES += \
+    PowerOffAlarm
 
 # Power
 PRODUCT_PACKAGES += \
