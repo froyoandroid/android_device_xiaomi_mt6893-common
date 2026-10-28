@@ -15,3 +15,5 @@ allow mtk_hal_c2 sysfs_boot_mode:file r_file_perms;
 # even `dontaudit` can reference it from here. checkpolicy: "unknown type
 # custom_version_prop". No known fix short of exporting the type publicly
 # platform-side, which is out of scope for a cosmetic tombstone-header line.
+# Stock lists mtk_hal_c2 as a hal_dms client (Dolby AC-4/DD+ decode)
+hal_client_domain(mtk_hal_c2, hal_dms)
