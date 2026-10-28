@@ -72,11 +72,6 @@ vendor.mtk.camera.app.fd.video=1
 ro.hardware.consumerir=common
 
 # Connsys
-ro.vendor.bt.platform=6893
-ro.vendor.fm.platform=connac2x
-ro.vendor.gps.chrdev=gps_drv
-ro.vendor.wlan.chrdev=wmt_chrdev_wifi
-ro.vendor.wlan.gen=gen4m
 persist.vendor.connsys.chipid=-1
 persist.vendor.connsys.coredump.mode=0
 persist.vendor.connsys.dynamic.dump=0
