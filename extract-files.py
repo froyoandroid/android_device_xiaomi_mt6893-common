@@ -121,9 +121,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
         .replace_needed('libui.so', 'libui-v32.so'),
 
-    'vendor/lib64/hw/hwcomposer.mt6893.so': blob_fixup()
-        .add_needed('libprocessgroup_shim.so'),
-
     'vendor/lib/libvcodec_oal.so': blob_fixup()
         .clear_symbol_version('__aeabi_memcpy')
         .clear_symbol_version('__aeabi_memset')
