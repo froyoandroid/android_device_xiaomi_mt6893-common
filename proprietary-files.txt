@@ -268,7 +268,6 @@ vendor/lib64/mt6893/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
 # Fido
 
 # Fingerprint
-vendor/etc/vintf/manifest/fod.xml
 vendor/lib64/hw/fingerprint.fpc_isee.so:vendor/lib64/hw/fingerprint.fpc_isee.default.so;FIX_SONAME
 vendor/lib64/hw/fingerprint.fpc_msee.so:vendor/lib64/hw/fingerprint.fpc_msee.default.so;FIX_SONAME
 vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME
