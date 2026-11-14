@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Evolution X: "Maintained by" card on unofficial builds -->
+    <string name="build_maintainer_summary" translatable="false">FIRENZA</string>
+    <!-- No donate link (the default points to the Evolution X lead) -->
+    <string name="build_maintainer_donate_url" translatable="false"></string>
+</resources>
