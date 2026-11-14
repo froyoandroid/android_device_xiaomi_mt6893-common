@@ -1,0 +1,9 @@
+# Vendor public libraries (/vendor/etc/public.libraries.txt).
+# Stock chopin V14.0.7 lists 43 libraries here. Only libOpenCL is carried over:
+# it is the GPU compute library third-party camera apps (GCam ports etc.) request
+# with <uses-native-library>. MIUI Camera (targetSdk 31, no
+# <uses-native-library>) gets none of these through libnativeloader anyway; its
+# vendor algorithms load through android_load_sphal_library and the sphal
+# namespace, which does not read this file. The 64-bit tag matches what we ship
+# (no /vendor/lib/libOpenCL.so).
+libOpenCL.so 64
