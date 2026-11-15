@@ -7,3 +7,6 @@
 # namespace, which does not read this file. The 64-bit tag matches what we ship
 # (no /vendor/lib/libOpenCL.so).
 libOpenCL.so 64
+# MIUI Camera clone mode (FenShen MACE neuron delegate) loads it from the app
+# namespace; without it the fn pointer is null and libfenshen_apu_v4 crashes.
+libneuron_adapter.so 64
