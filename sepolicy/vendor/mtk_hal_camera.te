@@ -7,3 +7,6 @@ allow mtk_hal_camera vendor_camera_data_file:dir rw_dir_perms;
 allow mtk_hal_camera vendor_camera_data_file:file create_file_perms;
 
 hal_client_domain(mtk_hal_camera, hal_mtk_mmagent)
+
+# Blobs probe system-namespace props (ro.mtk_cam_stereo_camera_support) that vendor policy cannot label
+dontaudit mtk_hal_camera default_prop:file r_file_perms;
