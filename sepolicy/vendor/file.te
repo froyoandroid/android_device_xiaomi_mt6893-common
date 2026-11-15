@@ -23,3 +23,6 @@ type sysfs_haptic, fs_type, sysfs_type;
 # kern_mount'd at boot with no fs_use/genfscon -> superblock defaults to "unlabeled", so any
 # fstatfs(dma_buf_fd) (the DMA_BUF_MAGIC validation the GPU/media stack runs per frame) is denied.
 type dmabuf_fs, fs_type;
+
+# Sensors (Elliptic ultrasound proximity)
+type vendor_elliptic_device, dev_type;
