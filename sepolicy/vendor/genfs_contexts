@@ -65,6 +65,13 @@ genfscon sysfs /devices/platform/odm/odm:testing-mode/wakeup                    
 genfscon sysfs /devices/platform/usb_xhci/usb2/wakeup                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/usb_xhci/wakeup                                                 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/input/input3/wakeup                                              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/10800000.adsp_core0/wakeup                                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/11010000.spi1/spi_master/spi1/spi1.0/goodix_fp/goodix_fp/wakeup        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/19030000.vpu_core0/wakeup                                              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/19031000.vpu_core1/wakeup                                              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/19032000.vpu_core2/wakeup                                              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1a000000.camsys/wakeup                                                 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/usb0/wakeup                                                            u:object_r:sysfs_wakeup:s0
 
 # USB
 genfscon sysfs /devices/platform/rt-pd-manager/typec/port0                                       u:object_r:sysfs_usb_nonplat:s0
