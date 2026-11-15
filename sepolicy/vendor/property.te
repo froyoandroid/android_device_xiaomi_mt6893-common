@@ -1,2 +1,6 @@
 vendor_restricted_prop(vendor_fingerprint_prop)
 vendor_public_prop(vendor_mlipay_prop)
+
+# SMVR (slow motion) P2 batch sizes: read in-process by the MTK gralloc mapper in every client (mediaserver, cameraserver)
+vendor_restricted_prop(vendor_mtk_smvr_prop)
+typeattribute vendor_mtk_smvr_prop mtk_core_property_type;

@@ -1,0 +1,2 @@
+# vpud probes debug-only props (gce.test, prepend.test, vilte.test) that are never set
+dontaudit vpud_native default_prop:file r_file_perms;
