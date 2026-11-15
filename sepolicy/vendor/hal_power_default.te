@@ -9,3 +9,7 @@ allow hal_power_default proc_cpufreq:file rw_file_perms;
 
 # DT2W
 allow hal_power_default vendor_touchfeature_device:chr_file rw_file_perms;
+
+# Thermal scene switch for mi_thermald (sconfig)
+allow hal_power_default sysfs_therm:dir search;
+allow hal_power_default sysfs_therm:file rw_file_perms;
