@@ -230,6 +230,16 @@
       ],
       "DefaultIndex": 4,
       "ResetOnInit": true
+    },
+    {
+      "Name": "TAUclampMin",
+      "Path": "/dev/stune/top-app/schedtune.uclamp.min",
+      "Values": [
+        "40",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
     }
   ],
   "Actions": [
@@ -253,7 +263,7 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "TASchedtuneBoost",
+      "Node": "TAUclampMin",
       "Duration": 0,
       "Value": "40"
     },
