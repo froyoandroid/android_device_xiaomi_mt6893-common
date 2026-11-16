@@ -235,10 +235,11 @@
       "Name": "TAUclampMin",
       "Path": "/dev/stune/top-app/schedtune.uclamp.min",
       "Values": [
+        "70",
         "40",
         "0"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     }
   ],
@@ -270,25 +271,25 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 2000,
+      "Duration": 5000,
       "Value": "2000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 2000,
-      "Value": "1855000"
+      "Duration": 5000,
+      "Value": "2200000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TASchedtuneBoost",
-      "Duration": 2000,
+      "Duration": 5000,
       "Value": "100"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
-      "Duration": 2000,
+      "Duration": 5000,
       "Value": "1"
     },
     {
@@ -323,7 +324,7 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUPrimeClusterMinFreq",
-      "Duration": 2000,
+      "Duration": 5000,
       "Value": "2600000"
     },
     {
@@ -355,6 +356,35 @@
       "Node": "ThermalScene",
       "Duration": 0,
       "Value": "10"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Type": "DoHint",
+      "Value": "INTERACTION_BURST"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "TAUclampMin",
+      "Duration": 200,
+      "Value": "70"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 200,
+      "Value": "1450000"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 200,
+      "Value": "1855000"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPUPrimeClusterMinFreq",
+      "Duration": 200,
+      "Value": "1745000"
     }
   ]
 }

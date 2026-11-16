@@ -331,8 +331,8 @@ ro.zram.periodic_wb_delay_hours=24
 zygote.critical_window.minute=10
 
 # PowerHAL: hold INTERACTION boosts briefly, like stock (80-200 ms)
-vendor.powerhal.interaction.min=200
-vendor.powerhal.interaction.offset=100
+vendor.powerhal.interaction.min=140
+vendor.powerhal.interaction.offset=70
 
 # mmd: recompress idle zram pages with zstd (zram itself stays lz4)
 mmd.zram.enabled=true
