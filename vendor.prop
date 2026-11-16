@@ -329,3 +329,7 @@ ro.zram.periodic_wb_delay_hours=24
 
 # Zygote
 zygote.critical_window.minute=10
+
+# PowerHAL: hold INTERACTION boosts briefly, like stock (80-200 ms)
+vendor.powerhal.interaction.min=200
+vendor.powerhal.interaction.offset=100
