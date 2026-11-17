@@ -10,3 +10,8 @@ ro.camera.atms_factor.enabled=true
 # streams, so powerhint.json switches mi_thermald to the camera thermal scene
 # (sconfig 12) like stock MIUI (patches/frameworks/base/0001).
 ro.camera.notify_power_hint=true
+
+# Audio (Dolby): crDroid sepolicy labels these exported_system_prop, so
+# vendor_init cannot set them from vendor.prop; set them system-side.
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.dolby.dax.version=DAX3_3.6.0.12_r1
