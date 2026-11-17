@@ -5,3 +5,8 @@ ro.bpf.kver_override=5.10.239
 # operating mode (OPER_MODE) to the MediaTek ATMs HAL, as stock libcameraimpl did
 # (patches/frameworks/av/0002).
 ro.camera.atms_factor.enabled=true
+
+# Camera: system_server holds power HAL CAMERA_STREAMING_MID while a camera
+# streams, so powerhint.json switches mi_thermald to the camera thermal scene
+# (sconfig 12) like stock MIUI (patches/frameworks/base/0001).
+ro.camera.notify_power_hint=true
