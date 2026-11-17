@@ -10,3 +10,10 @@ hal_client_domain(mtk_hal_camera, hal_mtk_mmagent)
 
 # Blobs probe system-namespace props (ro.mtk_cam_stereo_camera_support) that vendor policy cannot label
 dontaudit mtk_hal_camera default_prop:file r_file_perms;
+
+# camerahalserver samples CPU load from /proc/stat
+allow mtk_hal_camera proc_stat:file r_file_perms;
+
+# Debug-dump path probes (/data/local/tmp, /data/user); not needed
+dontaudit mtk_hal_camera shell_data_file:dir search;
+dontaudit mtk_hal_camera system_data_file:dir search;
