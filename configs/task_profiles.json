@@ -153,13 +153,6 @@
             "Controller": "cpuset",
             "Path": "surfaceflinger"
           }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "top-app"
-          }
         }
       ]
     },
@@ -171,13 +164,6 @@
           "Params": {
             "Controller": "cpuset",
             "Path": "surfaceflinger"
-          }
-        },
-        {
-          "Name": "JoinCgroup",
-          "Params": {
-            "Controller": "schedtune",
-            "Path": "top-app"
           }
         }
       ]
