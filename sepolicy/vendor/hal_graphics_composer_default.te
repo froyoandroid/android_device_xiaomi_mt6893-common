@@ -1,7 +1,0 @@
-# HWCMediator::setSFCPUSet / rollbackSFCPUSet (debug.mediatek.high_frame_rate_sf_set_big_core_fps_threshold):
-# sched_{get,set}affinity and libprocessgroup cpuset/stune/blkio task profiles on the SurfaceFlinger
-# main thread. Its TimerSlack action still gets a write denial on /proc/<pid>/timerslack_ns, which
-# would fail with EPERM anyway (composer has no CAP_SYS_NICE) and is left as is.
-allow hal_graphics_composer_default surfaceflinger:process { getsched setsched };
-allow hal_graphics_composer_default surfaceflinger:dir search;
-allow hal_graphics_composer_default surfaceflinger:file r_file_perms;

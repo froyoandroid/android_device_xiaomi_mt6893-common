@@ -76,8 +76,6 @@ vendor.connsys.driver.ready=no
 
 # Display
 debug.mediatek.appgamepq_compress=1
-# HWC moves the SurfaceFlinger main thread to cpus 4-7 while it GPU-composes above 60 fps
-debug.mediatek.high_frame_rate_sf_set_big_core_fps_threshold=60
 ro.hardware.egl=meow
 ro.hardware.hwcomposer=mtk_common
 ro.hardware.vulkan=mali
