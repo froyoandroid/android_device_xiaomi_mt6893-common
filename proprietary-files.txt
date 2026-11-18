@@ -163,8 +163,8 @@ vendor/lib64/libbluetooth_mtk.so
 vendor/lib64/libbluetooth_mtk_pure.so
 vendor/lib64/libbt-vendor.so
 
-# Bluetooth (firmware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
-vendor/firmware/soc3_0_ram_bt_1a_1_hdr.bin|874f00097811d98edaf141d02ab57e706443af0c
+# Bluetooth (firmware) - from tecno
+vendor/firmware/soc3_0_ram_bt_1a_1_hdr.bin|30cd0245d7a5ed072f25dc4e63bb732425e936a0
 
 # Bluetooth (A2DP)
 vendor/lib/vendor.mediatek.hardware.bluetooth.audio@2.1.so
@@ -178,8 +178,8 @@ vendor/lib64/libbwc.so
 vendor/bin/conninfra_loader
 vendor/firmware/conninfra.cfg
 
-# Connectivity (firmware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
-vendor/firmware/soc3_0_ram_mcu_1a_1_hdr.bin|4b2f1bf4f5fbee9ee8495024bddc0d5dc32e3452
+# Connectivity (firmware) - from tecno
+vendor/firmware/soc3_0_ram_mcu_1a_1_hdr.bin|1913077cd0e11637330a01345a973ce2f80e1fc0
 
 # ConsumerIr
 vendor/lib64/hw/consumerir.common.so
@@ -859,8 +859,8 @@ vendor/etc/wifi/passpointProfile.conf
 vendor/firmware/wifi.cfg
 vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 
-# Wi-Fi (firmware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
-vendor/firmware/WIFI_RAM_CODE_soc3_0_1a_1.bin|158e9d863205c90dd21976f2585536f37052444f
-vendor/firmware/soc3_0_patch_wmmcu_1a_1_hdr.bin|f70da024bea19fabb891fb38ebe02c1ef8d679f7
-vendor/firmware/soc3_0_ram_wifi_1a_1_hdr.bin|10913f135e89d913e2583889338b78fbf559cf43
-vendor/firmware/soc3_0_ram_wmmcu_1a_1_hdr.bin|da85456df257fb8b3da639e50fdef195d4697f8e
+# Wi-fi (firmware) - from tecno
+vendor/firmware/WIFI_RAM_CODE_soc3_0_1a_1.bin|ff309e034b5793b67b6d90915a3d06e0af47fd1f
+vendor/firmware/soc3_0_patch_wmmcu_1a_1_hdr.bin|2723eb9557ce3eda978fe15a980de5371a18a865
+vendor/firmware/soc3_0_ram_wifi_1a_1_hdr.bin|d1d50983956b02cf4159832b7e96156e5ed12fbe
+vendor/firmware/soc3_0_ram_wmmcu_1a_1_hdr.bin|39a9fe1ad0a80c4a1c998fecfdf97b29f255e66c
