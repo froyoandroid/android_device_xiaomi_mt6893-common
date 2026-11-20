@@ -13,8 +13,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 # Dalvik VM Configuration
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
-# File System
-ifeq ($(WITH_GMS),true)
+# File System: erofs for GApps builds (Infinity: WITH_GAPPS, EvoX: WITH_GMS)
+ifneq ($(filter true,$(WITH_GMS) $(WITH_GAPPS)),)
 PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE ?= erofs
 else
 PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE ?= ext4
