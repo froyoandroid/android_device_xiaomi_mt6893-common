@@ -15,3 +15,10 @@ ro.camera.notify_power_hint=true
 # vendor_init cannot set them from vendor.prop; set them system-side.
 ro.vendor.audio.dolby.dax.support=true
 ro.vendor.dolby.dax.version=DAX3_3.6.0.12_r1
+
+# System-namespace props moved from vendor.prop: vendor_init may not set
+# default_prop, so they were dropped at boot (stock vendor values).
+# APK Verity (kernel CONFIG_FS_VERITY=y, userdata f2fs has verity)
+ro.apk_verity.mode=2
+# Telephony (read by framework.jar)
+ro.telephony.sim.count=2
