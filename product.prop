@@ -1,6 +1,3 @@
-# eBPF
-ro.bpf.kver_override=5.10.239
-
 # Camera: let cameraserver report the client package (APP_NAME) and the stream
 # operating mode (OPER_MODE) to the MediaTek ATMs HAL, as stock libcameraimpl did
 # (patches/frameworks/av/0006).
