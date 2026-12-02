@@ -191,17 +191,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "TASchedtuneBoost",
-      "Path": "/dev/stune/top-app/schedtune.boost",
-      "Values": [
-        "0",
-        "40",
-        "100"
-      ],
-      "ResetOnInit": true,
-      "DefaultIndex": 0
-    },
-    {
       "Name": "DRAMOppMin",
       "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
       "Values": [
@@ -255,7 +244,7 @@
     },
     {
       "Name": "TAUclampMin",
-      "Path": "/dev/stune/top-app/schedtune.uclamp.min",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
         "65",
         "40",
