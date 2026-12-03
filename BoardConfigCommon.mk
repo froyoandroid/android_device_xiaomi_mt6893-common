@@ -92,10 +92,11 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
 # Partitions
-# TODO(gki): 131072 = 2048 * 64 (4.19 value, stock pagesize). LK does not read
-# it. lyriq uses 262144 (4096 * 64); following the 4096 page size is open for
-# frye (not part of the 2026-12-03 decisions).
-BOARD_FLASH_BLOCK_SIZE := 131072
+# BOARD_KERNEL_PAGESIZE * 64, as lyriq (GKI 6.6 mt6893). Only written to
+# META/misc_info.txt as blocksize=; no build, releasetools, fastboot or LK
+# code reads it (its last user, the NAND image-size reserve, left AOSP in
+# Android 9). The 4.19 value 131072 was 2048 * 64.
+BOARD_FLASH_BLOCK_SIZE := 262144
 BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728
 BOARD_DTBOIMG_PARTITION_SIZE := 33554432
 # GPT vendor_boot_a/b: 64 MiB each (stock MT6893_Android_scatter.txt)
