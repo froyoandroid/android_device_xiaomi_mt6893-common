@@ -1,3 +1,10 @@
+# TODO(gki): every sysfs path below is a 4.19 path (e.g.
+# /devices/platform/11015000.i2c0/...). GKI 6.12 names devices after the 6.12
+# DT (e.g. /devices/platform/soc/11015000.i2c/i2c-0/...). Rewrite this file
+# from the real 6.12 chopin sysfs (built DTB/dtbo or a booted device), using
+# lyriq sepolicy/vendor/genfs_contexts as the model. Paths are UNVERIFIED until
+# then; none were changed here on purpose (no guessing).
+
 # Display
 genfscon sysfs /devices/platform/14116000.dispsys_config/idle_state                              u:object_r:vendor_sysfs_display:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/dc_status                                u:object_r:vendor_sysfs_display:s0

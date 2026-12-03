@@ -15,6 +15,11 @@
 /data/vendor/fpdump(/.*)?                                                                              u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/gf_data(/.*)?                                                                             u:object_r:fingerprint_vendor_data_file:s0
 
+# Kernel modules (GKI 6.12): nothing to add here.
+# /vendor_dlkm(/.*)? -> vendor_file and /system_dlkm(/.*)? -> system_dlkm_file
+# come from AOSP system/sepolicy private/file_contexts; /vendor/bin/init.insmod.sh
+# -> init_insmod_sh_exec comes from device/mediatek/sepolicy_vndr. lyriq adds none.
+
 # Mfido
 /(vendor|system/vendor)/bin/fidoca_isee                                                                u:object_r:hal_mfidoca_default_exec:s0
 /(vendor|system/vendor)/bin/fidoca_mitee                                                               u:object_r:hal_mfidoca_default_exec:s0
