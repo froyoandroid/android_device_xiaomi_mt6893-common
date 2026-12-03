@@ -78,3 +78,22 @@ prebuilt_etc {
     src: "ueventd.mt6893.rc",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "init.mtkgki.rc",
+    src: "init.mtkgki.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.insmod.sh",
+    src: "init.insmod.sh",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.insmod.mt6893.cfg",
+    src: "init.insmod.mt6893.cfg",
+    vendor: true,
+}

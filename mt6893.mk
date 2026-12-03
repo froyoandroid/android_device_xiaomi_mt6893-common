@@ -20,8 +20,11 @@ else
 PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE ?= ext4
 endif
 
-# A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+# A/B (GKI: boot header v4 + vendor_boot, as lyriq)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+# Enforce generic ramdisk allow list (GKI boot ramdisk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
 PRODUCT_PACKAGES += \
     com.android.hardware.boot \
@@ -270,11 +273,14 @@ PRODUCT_PACKAGES += \
     init.batterysecret.rc \
     init.connectivity.rc \
     init.fingerprint.rc \
+    init.insmod.mt6893.cfg \
+    init.insmod.sh \
     init.mi_thermald.rc \
     init.modem.rc \
     init.mt6893.rc \
     init.mt6893.power.rc \
     init.mt6893.usb.rc \
+    init.mtkgki.rc \
     init.sensor_2_0.rc \
     ueventd.mt6893.rc
 
