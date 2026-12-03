@@ -60,9 +60,14 @@ BOARD_BOOT_HEADER_VERSION := 4
 BOARD_DTB_OFFSET := 0x07c08000
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_OFFSET := 0x00008000
-# TODO(gki): stock boot.img (header v2) uses pagesize 2048; 4096 is lyriq's GKI
-# value. mkbootimg always writes boot.img v3/v4 with 4096-byte pages; this value
-# sets the vendor_boot page size. LK acceptance of 4096 on chopin is UNVERIFIED.
+# Page size 4096 (Hark decision 2026-12-03). mkbootimg always writes boot.img
+# v3/v4 with 4096-byte pages; this value sets the vendor_boot page_size field.
+# Stock chopin LK never reads that field: vendorbootimg_decap (0x4825327c, LK
+# base 0x48200000) stores a constant 0x1000 as the page size (mov.w r4, 0x1000
+# at 0x4825329e) and aligns the vendor ramdisk and DTB offsets in vendor_boot to
+# it. So vendor_boot must use 4096 pages; 2048 (stock header v2, read from the
+# header there) would misplace them. Evidence:
+# docs/2026-12-03-hark-decisions-android.md (research-6.12/rea/hark-decisions-2026-12-03/).
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_TAGS_OFFSET := 0x07c08000
 BOARD_RAMDISK_OFFSET := 0x11088000
@@ -87,8 +92,9 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 
 # Partitions
-# TODO(gki): 131072 = 2048 * 64 (stock pagesize). lyriq uses 262144 with
-# pagesize 4096; kept at the 4.19 value until the pagesize is verified on LK.
+# TODO(gki): 131072 = 2048 * 64 (4.19 value, stock pagesize). LK does not read
+# it. lyriq uses 262144 (4096 * 64); following the 4096 page size is open for
+# frye (not part of the 2026-12-03 decisions).
 BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_BOOTIMAGE_PARTITION_SIZE := 134217728
 BOARD_DTBOIMG_PARTITION_SIZE := 33554432
