@@ -267,7 +267,6 @@ PRODUCT_COPY_FILES += \
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.mt6893 \
-    fstab.mt6893.ramdisk \
     init.batterysecret.rc \
     init.connectivity.rc \
     init.fingerprint.rc \
@@ -278,6 +277,9 @@ PRODUCT_PACKAGES += \
     init.mt6893.usb.rc \
     init.sensor_2_0.rc \
     ueventd.mt6893.rc
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/init/fstab.mt6893:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6893
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.recovery.mt6893.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6893.rc
