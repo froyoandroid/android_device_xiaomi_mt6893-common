@@ -8,6 +8,8 @@ import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.sensor_2_0.rc
 import /vendor/etc/init/hw/init.mi_thermald.rc
 import /vendor/etc/init/hw/init.fingerprint.rc
+# GKI 6.12 module loader (insmod_sh for vendor_dlkm/system_dlkm), as lyriq init.project.rc
+import /vendor/etc/init/hw/init.mtkgki.rc
 
 # init.modem.rc must be the LAST rc file because vold.post_fs_data_done is set in it
 import /vendor/etc/init/hw/init.modem.rc
