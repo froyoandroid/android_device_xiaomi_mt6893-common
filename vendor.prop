@@ -78,6 +78,7 @@ vendor.connsys.driver.ready=no
 debug.mediatek.appgamepq_compress=1
 ro.hardware.egl=meow
 ro.hardware.hwcomposer=mtk_common
+ro.vendor.composer_version=3.3
 ro.hardware.vulkan=mali
 
 # Mali r49p1 (EGL config to gralloc format, gralloc AFBC/AFRC usage)
@@ -173,6 +174,8 @@ ro.vendor.pq.mtk_scltm_support=1
 ro.vendor.pq.mtk_ultra_dimming_support=1
 ro.vendor.pq.mtk_ultra_resolution_support=1
 ro.vendor.pq.mtk_video_transition=0
+ro.vendor.mtk.pq.aidl=true
+persist.vendor.sys.pq.oddmr_dbi_support=0
 ro.vendor.smvr.p2batch.fhd=8
 ro.vendor.smvr.p2batch.hd=16
 ro.vendor.smvr.p2batch.vga=32
