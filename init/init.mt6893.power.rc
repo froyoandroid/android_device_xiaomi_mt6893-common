@@ -99,12 +99,12 @@ service vendor.gralloc-v2 /vendor/bin/hw/android.hardware.graphics.allocator-V2-
     group graphics drmrpc
     capabilities SYS_NICE
     onrestart restart surfaceflinger
-    onrestart restart vendor.hwcomposer-2-3
+    onrestart restart vendor.hwcomposer
     onrestart restart camerahalserver
     task_profiles ProcessCapacityHigh HighPerformance
     override
 
-service vendor.hwcomposer-2-3 /vendor/bin/hw/android.hardware.graphics.composer@2.3-service
+service vendor.hwcomposer /vendor/bin/hw/android.hardware.graphics.composer@3.3-service
     override
     class hal animation
     user system
