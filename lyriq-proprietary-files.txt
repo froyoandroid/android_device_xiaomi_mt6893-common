@@ -1,0 +1,25 @@
+# lyriq-sourced blobs for chopin, installed from vendor/motorola/lyriq-chopin
+# (froyoandroid/android_vendor_motorola_lyriq-chopin-private, branch gki-porting).
+# Source: Motorola Edge 40 lyriq_g-user 15 V1TLS35.73-60-3-16,
+#   github.com/moto-mt6893/proprietary_vendor_motorola_lyriq @ 0e0066ef431c9450c5135ac396eb50aa40f6c54a
+# Every entry is sha1-pinned. Extract: ./extract-files.py --only-name lyriq-chopin <lyriq dump>
+# frye decision Q3 2026-12-05 18:20; units and order: docs/2026-12-05-ion-lyriq-blob-map.md
+
+# Gralloc - AIDL IAllocator V2 + IMapper 5 stable-c (mapper.mediatek), unit 1, Hark decision 2026-12-05
+vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek|a09f065157177272c213d31bda19ef3185f1a553
+vendor/etc/gralloc/cam.xml|38d3140fb1c1faecaffb30bcd2e2c28177bf8ab9
+vendor/etc/gralloc/dpu.xml|96bc2fa0aff5b838f5ff0780de03dffaf2d2187d
+vendor/etc/gralloc/dpu_aeu.xml|e8d574f08b52281c3186591771d423fbdec0e0d6
+vendor/etc/gralloc/gpu.xml|7bb49923b6773c75c906736d9f528c4c9aa48f74
+vendor/etc/gralloc/vpu.xml|85f81eee3f887a98d404e805d31f9dae7e8affdc
+vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc|83ae5202259c2096f03cf4dca4c09097261efbfa
+vendor/etc/vintf/manifest/manifest_allocator.xml|9b76dea3c77d18a3d86a61a98576b3fb420ea096
+vendor/etc/vintf/manifest/mapper.mediatek.xml|4fdb0e542c7b1aac44d73425b4265f6501f58da4
+vendor/lib64/hw/mt6893/android.hardware.graphics.allocator-V2-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so|c3d905298cd26c053590dc28370f34eff9990c75
+vendor/lib64/hw/mt6893/mapper.mediatek.so;SYMLINK=vendor/lib64/hw/mapper.mediatek.so|d20f4f104c0a23a2a1140ff7f564f6126c0f2f32
+vendor/lib64/libged.so|5f668b5f98c995bc4ea35d4da10b5b03715b10f5
+vendor/lib64/libgpud.so|e63bf16aed3d6df02a907415ed45be23dd226e86
+vendor/lib64/libgralloc_extra.so|52171d927aec396177f249fa90dd3ca5241a4481
+vendor/lib64/libgralloc_metadata.so|ca4da6108bd2afa3ff074e176f454328dcc326cc
+vendor/lib64/libgralloctypes_mtk.so|348037d48404f425fefbf622b353699bfde8539f
+vendor/lib64/mt6893/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so|f286ba9e64da6a96e13c6f9dc5deed5e9c7f56cb

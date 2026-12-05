@@ -349,3 +349,4 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/mt6893-common/mt6893-common-vendor.mk)
+$(call inherit-product, vendor/motorola/lyriq-chopin/lyriq-chopin-vendor.mk)

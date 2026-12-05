@@ -22,7 +22,8 @@ namespace_imports = [
         'hardware/mediatek',
         'hardware/mediatek/libion_mtk',
         'hardware/mediatek/libmtkperf_client',
-        'hardware/xiaomi'
+        'hardware/xiaomi',
+        'vendor/motorola/lyriq-chopin',
 ]
 
 lib_fixups: lib_fixups_user_type = {
@@ -165,6 +166,19 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
 )
 
+# lyriq-sourced blobs (Hark decision 2026-12-05): second module, own list and
+# vendor repo (vendor/motorola/lyriq-chopin). Run it on the lyriq dump with
+# --only-name lyriq-chopin, and mt6893-common on the chopin dump with
+# --only-name mt6893-common; every lyriq entry is sha1-pinned.
+lyriq_module = ExtractUtilsModule(
+    'lyriq-chopin',
+    'motorola',
+    device_rel_path='device/xiaomi/mt6893-common',
+    lib_fixups=lib_fixups,
+    skip_main_proprietary_file=True,
+)
+lyriq_module.add_proprietary_file('lyriq-proprietary-files.txt')
+
 if __name__ == '__main__':
-    utils = ExtractUtils.device(module)
+    utils = ExtractUtils(module, [lyriq_module])
     utils.run()

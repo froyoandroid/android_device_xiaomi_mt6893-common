@@ -199,3 +199,4 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
 # Inherit the proprietary files
 include vendor/xiaomi/mt6893-common/BoardConfigVendor.mk
+include vendor/motorola/lyriq-chopin/BoardConfigVendor.mk
