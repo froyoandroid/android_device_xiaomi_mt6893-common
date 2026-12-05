@@ -214,7 +214,9 @@ vendor/lib64/libgamehdr.so
 vendor/lib64/libged.so
 vendor/lib64/libgpu_aux.so|158cbd27b1a6115c0427bf23835d68bb421c7e37
 vendor/lib64/libgralloc_extra.so|a5eec0b8b133525bac16fea98243fbaadfd5fb77
+# ION-only on 6.12: replace with lyriq vendor/lib64/libgralloc_metadata.so (sha1 ca4da6108bd2). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libgralloc_metadata.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libgralloctypes_mtk.so (sha1 348037d48404). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/libhdrvideo.so
 vendor/lib64/libmml.so
@@ -272,7 +274,9 @@ vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
 vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libtlcWidevineModularDrm.so
+# ION-only on 6.12: no lyriq equivalent (no lyriq equivalent (MIUI/MTK meta drm key install, factory only?); TODO). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/liburee_meta_drmkeyinstall.so
+# ION-only on 6.12: replace with lyriq vendor/apex/com.google.android.widevine.nonupdatable.apex (sha1 a35909bef639); Widevine HIDL -> lyriq nonupdatable Widevine apex. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libwvhidl.so
 vendor/lib64/libwvkeybox.so
 vendor/lib64/mediadrm/libwvdrmengine.so
@@ -346,21 +350,34 @@ vendor/etc/init/android.hardware.keymaster@4.0-service.mitee.rc
 vendor/etc/init/microtrust.bp_kmsetkey_ca.rc
 
 # Media
+# ION-only on 6.12: replace with lyriq vendor/bin/v3avpud-64b (sha1 74d44c29eec6); renamed: lyriq v3a vpud daemon (64-bit); needs its own init rc + sepolicy (UNVERIFIED names). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/bin/vpud
 vendor/etc/init/vpud.rc
+# ION-only on 6.12: replace with lyriq vendor/lib64/AV1SecureVdecCA.so (sha1 7b71db3f9c27). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/AV1SecureVdecCA.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/AVCSecureVdecCA.so (sha1 6ff559bcdf63). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/AVCSecureVdecCA.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/HEVCSecureVdecCA.so (sha1 08455002600c). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/HEVCSecureVdecCA.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/VP9SecureVdecCA.so (sha1 c526c930eab1). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/VP9SecureVdecCA.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libAVCSecureVencCA.so (sha1 128c3d3271d0). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libAVCSecureVencCA.so
+# ION-only on 6.12: replace with LineageOS hardware/mediatek libion_mtk (lineage-24.0 ce69d635f51d, built from source as lyriq). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libion_mtk.so
 vendor/lib/libion_ulit.so
 vendor/lib/libvcodec_oal.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libvcodec_utility_v3a.so (sha1 3e3dc6f64641); renamed v3a, 32->64-bit. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvcodec_utility.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libvcodecdrv_v3a.so (sha1 403cbf50c012); renamed v3a, 32->64-bit. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvcodecdrv.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libvcodecdrv_header_stub.so (sha1 64efa6517fdb). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvcodecdrv_header_stub.so
+# ION-only on 6.12: no lyriq equivalent (no lyriq libvpu: lyriq codec/APU stack does not use it; dependents are the 32-bit vcodec stack being replaced). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvpu.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libvpudv3a_vcodec.so (sha1 ee3c5996df91); renamed v3a, 32->64-bit. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvpud_vcodec.so
+# ION-only on 6.12: no lyriq equivalent (no lyriq libvpu (see vendor/lib/libvpu.so)). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libvpu.so
 
 # Media (C2)
@@ -396,7 +413,9 @@ vendor/lib64/libcodec2_soft_mtk_msadpcmdec.so
 # MMS
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
 vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
+# ION-only on 6.12: replace with lyriq vendor/bin/hw/vendor.mediatek.hardware.mms-service (sha1 ef541ad65f90); HIDL mms@1.6 passthrough -> AIDL mms-service (VINTF + rc + sepolicy change). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libJpgEncPipe.so (sha1 470aef3fca56). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libJpgEncPipe.so
 vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
@@ -411,31 +430,40 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
 # Mtdservice
 
 # Neural Networks
+# ION-only on 6.12: replace with lyriq vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk-legacy (sha1 bdbf2639b8ff); NN HIDL 1.3 -> AIDL shim service + libneuralnetworks_sl_driver_mtk_legacy_prebuilt. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron
 vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service
 vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc
 vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc
 vendor/etc/vintf/manifest/android.hardware.neuralnetworks@1.3-service-mtk-mdla-dsp-gpu.xml
+# ION-only on 6.12: replace with lyriq vendor/lib64/libapusys.so (sha1 7d556e82125e). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libapusys.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/APUWareApusysAidlServer.so (sha1 147fd9e46c42); HIDL -> AIDL apuware.apusys-V5 (VINTF change). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/APUWareApusysServer.so
 vendor/lib64/APUWareHmpServer.so
 vendor/lib64/APUWareUtilsServer.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/APUWareXrpAidlServer.so (sha1 4d797732141f); HIDL -> AIDL apuware.xrp-V1 (VINTF change). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/APUWareXrpServer_v2.so
 vendor/lib64/libOpenCL.so|e8814e2bafc5afb9d8d52a6db38f16ed892cdd31|382d616cc402e2e249d0b7c645307d8df082f45b
 vendor/lib64/libaiselector_cust.so
 vendor/lib64/libapu_mdw.so
 vendor/lib64/libapu_mdw_batch.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libapusys.so (sha1 7d556e82125e). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libapusys.so
+# ION-only on 6.12: no lyriq equivalent (no lyriq equivalent; no dependents in chopin; drop with the APU stack swap (TODO confirm no runtime dlopen)). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libapusys_edma.so
 vendor/lib64/libarmnn.so
 vendor/lib64/libarmnn_ndk.mtk.vndk.so
 vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
+# ION-only on 6.12: replace with LineageOS hardware/mediatek libion_mtk (lineage-24.0 ce69d635f51d, built from source as lyriq). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/mt6893/libmmagent.so (sha1 5e4cf6ecddac). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmmagent.so
 vendor/lib64/libneuron_adapter.so
 vendor/lib64/libneuron_graph_delegate.mtk.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/mt6893/libneuron_platform.vpu.so (sha1 392e26925bbe); candidate only (UNVERIFIED): lyriq neuron platform lib for mt6893. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libneuron_platform.so
 vendor/lib64/libneuron_wrapper.so
 vendor/lib64/libneuropilot_hal_utils.so
@@ -444,6 +472,7 @@ vendor/lib64/libvpu5.so
 vendor/lib64/mt6893/libaiselector.so;SYMLINK=vendor/lib64/libaiselector.so
 vendor/lib64/mt6893/libneuron_platform.vpu.so;SYMLINK=vendor/lib64/libneuron_platform.vpu.so
 vendor/lib64/mt6893/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/mt6893/libneuron_runtime.so (sha1 fdb7e28bd81f). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/mt6893/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so
 vendor/lib64/mt6893/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
