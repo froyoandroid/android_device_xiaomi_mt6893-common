@@ -252,6 +252,16 @@
       ],
       "DefaultIndex": 2,
       "ResetOnInit": true
+    },
+    {
+      "Name": "CMMgrCameraEnable",
+      "Path": "/sys/kernel/cm_mgr/dbg_cm_mgr",
+      "Values": [
+        "cm_mgr_camera_enable 1",
+        "cm_mgr_camera_enable 0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
     }
   ],
   "Actions": [
@@ -361,6 +371,24 @@
       "Node": "ThermalScene",
       "Duration": 0,
       "Value": "17"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_LOW",
+      "Node": "CMMgrCameraEnable",
+      "Duration": 0,
+      "Value": "cm_mgr_camera_enable 1"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_MID",
+      "Node": "CMMgrCameraEnable",
+      "Duration": 0,
+      "Value": "cm_mgr_camera_enable 1"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "CMMgrCameraEnable",
+      "Duration": 0,
+      "Value": "cm_mgr_camera_enable 1"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
