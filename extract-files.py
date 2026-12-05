@@ -170,12 +170,18 @@ module = ExtractUtilsModule(
 # vendor repo (vendor/motorola/lyriq-chopin). Run it on the lyriq dump with
 # --only-name lyriq-chopin, and mt6893-common on the chopin dump with
 # --only-name mt6893-common; every lyriq entry is sha1-pinned.
+# The lyriq Secure CAs link libion_mtk (source-built, hardware/mediatek/libion_mtk), as in lyriq.
+lyriq_namespace_imports = [
+        'hardware/mediatek/libion_mtk',
+]
+
 lyriq_module = ExtractUtilsModule(
     'lyriq-chopin',
     'motorola',
     device_rel_path='device/xiaomi/mt6893-common',
     lib_fixups=lib_fixups,
     skip_main_proprietary_file=True,
+    namespace_imports=lyriq_namespace_imports,
 )
 lyriq_module.add_proprietary_file('lyriq-proprietary-files.txt')
 

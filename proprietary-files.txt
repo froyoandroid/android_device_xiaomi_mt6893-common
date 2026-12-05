@@ -353,16 +353,16 @@ vendor/etc/init/microtrust.bp_kmsetkey_ca.rc
 # ION-only on 6.12: replace with lyriq vendor/bin/v3avpud-64b (sha1 74d44c29eec6); renamed: lyriq v3a vpud daemon (64-bit); needs its own init rc + sepolicy (UNVERIFIED names). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/bin/vpud
 vendor/etc/init/vpud.rc
-# ION-only on 6.12: replace with lyriq vendor/lib64/AV1SecureVdecCA.so (sha1 7b71db3f9c27). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/AV1SecureVdecCA.so
-# ION-only on 6.12: replace with lyriq vendor/lib64/AVCSecureVdecCA.so (sha1 6ff559bcdf63). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/AVCSecureVdecCA.so
-# ION-only on 6.12: replace with lyriq vendor/lib64/HEVCSecureVdecCA.so (sha1 08455002600c). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/HEVCSecureVdecCA.so
-# ION-only on 6.12: replace with lyriq vendor/lib64/VP9SecureVdecCA.so (sha1 c526c930eab1). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/VP9SecureVdecCA.so
-# ION-only on 6.12: replace with lyriq vendor/lib64/libAVCSecureVencCA.so (sha1 128c3d3271d0). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/libAVCSecureVencCA.so
+# ION-only on 6.12: replaced by lyriq vendor/lib64/AV1SecureVdecCA.so (sha1 7b71db3f9c27) in lyriq-proprietary-files.txt, see docs/2026-12-05-ion-lyriq-blob-map.md section 14
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/AV1SecureVdecCA.so
+# ION-only on 6.12: replaced by lyriq vendor/lib64/AVCSecureVdecCA.so (sha1 6ff559bcdf63) in lyriq-proprietary-files.txt, see docs/2026-12-05-ion-lyriq-blob-map.md section 14
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/AVCSecureVdecCA.so
+# ION-only on 6.12: replaced by lyriq vendor/lib64/HEVCSecureVdecCA.so (sha1 08455002600c) in lyriq-proprietary-files.txt, see docs/2026-12-05-ion-lyriq-blob-map.md section 14
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/HEVCSecureVdecCA.so
+# ION-only on 6.12: replaced by lyriq vendor/lib64/VP9SecureVdecCA.so (sha1 c526c930eab1) in lyriq-proprietary-files.txt, see docs/2026-12-05-ion-lyriq-blob-map.md section 14
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/VP9SecureVdecCA.so
+# ION-only on 6.12: replaced by lyriq vendor/lib64/libAVCSecureVencCA.so (sha1 128c3d3271d0) in lyriq-proprietary-files.txt, see docs/2026-12-05-ion-lyriq-blob-map.md section 14
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/libAVCSecureVencCA.so
 # libion_mtk is built from source: hardware/mediatek/libion_mtk (LineageOS ce69d635f51d link stub, as lyriq).
 # libion_ulit is only NEEDED by the stock libion_mtk. Kept as comments, Hark decision 2026-12-05 (T1, docs/2026-12-05-ion-lyriq-blob-map.md)
 #vendor/lib/libion_mtk.so
@@ -816,8 +816,8 @@ vendor/bin/teei_daemon
 vendor/etc/init/microtrust.rc
 vendor/etc/init/vendor.microtrust.hardware.thh@2.0-service.rc
 vendor/lib/libTEECommon.so
-vendor/lib/libgz_gp_client.so
-vendor/lib/libgz_uree.so
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/libgz_gp_client.so
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib/libgz_uree.so
 vendor/lib/libimsg_log.so
 vendor/lib/libteecli.so
 vendor/lib/libteeclientjni_isee.so
@@ -825,8 +825,8 @@ vendor/lib/libteeclientjni_isee@1.1.so
 vendor/lib/libteei_daemon_vfs.so
 vendor/lib/libthha.so;DISABLE_CHECKELF
 vendor/lib64/libTEECommon.so
-vendor/lib64/libgz_gp_client.so
-vendor/lib64/libgz_uree.so
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib64/libgz_gp_client.so
+# [Secure CA unit -> lyriq-proprietary-files.txt, frye chose b 2026-12-05 19:24] vendor/lib64/libgz_uree.so
 vendor/lib64/libimsg_log.so
 vendor/lib64/libteecli.so
 vendor/lib64/libteeclientjni_isee.so

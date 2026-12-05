@@ -23,3 +23,12 @@ vendor/lib64/libgralloc_extra.so|52171d927aec396177f249fa90dd3ca5241a4481
 vendor/lib64/libgralloc_metadata.so|ca4da6108bd2afa3ff074e176f454328dcc326cc
 vendor/lib64/libgralloctypes_mtk.so|348037d48404f425fefbf622b353699bfde8539f
 vendor/lib64/mt6893/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so|f286ba9e64da6a96e13c6f9dc5deed5e9c7f56cb
+
+# Secure CA - GenieZone secure video CAs + libgz_gp_client + libgz_uree (64-bit), unit 2, frye chose b 2026-12-05 19:24
+vendor/lib64/AV1SecureVdecCA.so|7b71db3f9c27a422d365b489955c11c42b856d1f
+vendor/lib64/AVCSecureVdecCA.so|6ff559bcdf636dd6f0b1dab4ef19784bcf731a31
+vendor/lib64/HEVCSecureVdecCA.so|08455002600c16751454c66d53db35304f6e582f
+vendor/lib64/VP9SecureVdecCA.so|c526c930eab1fd9f3ee018bded3191eed6925989
+vendor/lib64/libAVCSecureVencCA.so|128c3d3271d000fabe5bc79ed822e706be2cd4f3
+vendor/lib64/libgz_gp_client.so|26b771402f1059a128f96197fc5913ddb13d8163
+vendor/lib64/libgz_uree.so|ae7560ff517c70ab0f1eca33641e3709ad5ae9c9
