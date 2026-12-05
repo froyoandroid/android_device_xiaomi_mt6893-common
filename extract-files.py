@@ -175,10 +175,31 @@ lyriq_namespace_imports = [
         'hardware/mediatek/libion_mtk',
 ]
 
+# lyriq's own blob_fixups for the files of the display unit
+# (moto-mt6893/android_device_motorola_lyriq ddb6d3ae6802, extract-files.py:115-128).
+# The lyriq vendor repo stores the fixed-up files, so on that dump they are no-ops.
+lyriq_blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so',
+        'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so',
+    ): blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so': blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    (
+        'vendor/lib64/hw/hwcomposer.mt6893.so',
+        'vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so',
+        'vendor/lib64/libpqxmlparser.so',
+        'vendor/lib64/libsilkybrightnesscore.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+}  # fmt: skip
+
 lyriq_module = ExtractUtilsModule(
     'lyriq-chopin',
     'motorola',
     device_rel_path='device/xiaomi/mt6893-common',
+    blob_fixups=lyriq_blob_fixups,
     lib_fixups=lib_fixups,
     skip_main_proprietary_file=True,
     namespace_imports=lyriq_namespace_imports,

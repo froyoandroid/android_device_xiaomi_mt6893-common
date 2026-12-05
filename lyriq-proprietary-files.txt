@@ -32,3 +32,36 @@ vendor/lib64/VP9SecureVdecCA.so|c526c930eab1fd9f3ee018bded3191eed6925989
 vendor/lib64/libAVCSecureVencCA.so|128c3d3271d000fabe5bc79ed822e706be2cd4f3
 vendor/lib64/libgz_gp_client.so|26b771402f1059a128f96197fc5913ddb13d8163
 vendor/lib64/libgz_uree.so|ae7560ff517c70ab0f1eca33641e3709ad5ae9c9
+
+# Display - AIDL composer3 V3 HWC + composer_ext + pq_aidl V7 + libdpframework + libgpu_aux, unit 3, frye chose A 2026-12-05 19:11
+# (libgz_uree, needed by pq_aidl-impl, comes with the Secure CA unit above)
+vendor/bin/hw/android.hardware.graphics.composer@3.3-service|8071442e972a45ff71bdbeab1c71f1f3a4281a72
+vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service|8a02a2ac1002d432045d6d28d863fa7000198079
+vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc|230e23f9bdc1a5b041cf162e47b28f0742895397
+vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc|9a57a9a395b1cecf7fc65d58fa4f388ec2cbb75f
+vendor/etc/vintf/manifest/manifest_hwcomposer.xml|2da7722e377fb8f12543dd37dedd3c895505d63b
+vendor/lib64/hw/hwcomposer.mt6893.so|74770073dbba52515013996cecd479ba4fc5af4a
+vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so|c3ba61c0b4ea208f0a285c335f0b31e657c319bf
+vendor/lib64/libaal_sec.so|9ac5dc74597c92b4b96ef13e8cb0eca371d66602
+vendor/lib64/libaalservice.so|e268f5f5d2fbb6b67ee14aae32054735524babec
+vendor/lib64/libaiselector.so|5f184eadefe4c2eecd6194b37b34826f55640450
+vendor/lib64/libcomposer_ext.so|23fc5c7a40e6a2d4cc6c35e54a986dbb32f34f2b
+vendor/lib64/libgpu_aux.so|d2ded1086be364c857bf59daa44781d445a40c05
+vendor/lib64/libpqframework.so|3f09c1106f95d74c8a7122841f425c04f17387dd
+vendor/lib64/libpqhdrmetaparser.so|bfea74a35bdc10ae9d597b41566f0b2a35c654a2
+vendor/lib64/libpqsharememory.so|2fac0c0c030c8642ba4efe35ecb40d1552ba3dce
+vendor/lib64/libpqtuning.so|26bb16624a53ab07f0ae483385c934f6e3857990
+vendor/lib64/libpqxmlparser.so|62e4081e65d4c78a27e0bb2cf921dd050e7fd10d
+vendor/lib64/libsdrparser.so|172aa96e22dcd6af0b62e14d51d823a1a6ef586a
+vendor/lib64/libsilkybrightnesscore.so|bbddd0a1c44ff2e7b373385581a026bf2d0b8acf
+vendor/lib64/mt6893/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so|9868988befb39275bda4aa56b3ed4041ae57aba9
+vendor/lib64/mt6893/libmml.so;SYMLINK=vendor/lib64/libmml.so|418ef03bc1841c2d57da92cc709118c73f372975
+vendor/lib64/mt6893/libpq_sec.so;SYMLINK=vendor/lib64/libpq_sec.so|e3e2c726a8990c6bed855f221461c138801d2798
+vendor/lib64/mt6893/libpqparamparser.so;SYMLINK=vendor/lib64/libpqparamparser.so|7cb220663103d6fc85b0c1df6274ba8d7d85867f
+vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so|a2eeab7a6bf3a352c0cc641629006ac41183ef39
+vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so|8c98c5ff91026cb0b0c69ff5d03676b1b54856ea
+vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so|30b9364b9425746be83d7ff0b07ef7bf3d541ee7
+vendor/lib64/vendor.mediatek.hardware.mms-V1-ndk.so|d567b089a0c473d130deb62289f55be7ee591713
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so|9c4320041eb90deaa7555bd21fa812be324d2aec
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so|1b6a09386dd0e0cbef2a61b32bf863283893b651
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so|2b0ec271aebd54feaee7579cbe890b916ffa11fb
