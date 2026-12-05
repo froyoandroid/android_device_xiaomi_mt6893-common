@@ -84,6 +84,20 @@ BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
 # UFS host: ufshci@11270000 in the stock DTB and in 6.12 mt6893.dtsi
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=11270000.ufshci
+# UART console as stock: the stock 4.14 DTB /chosen bootargs carry
+# console=ttyS0,921600n1 (uart0, serial@11002000), the 6.12 mt6893.dtsi bootargs
+# only console=tty0. ttyS0 needs the 8250_mtk module (vendor_ramdisk); a user LK
+# also appends mtk_printk_ctrl.disable_uart=1, which mtk_printk_ctrl applies.
+# Kernel-only token: LK moves only androidboot.* into bootconfig.
+# (Hark decision 2026-12-05, docs/2026-12-05-lk-dt-boot-contract-debug-p2.md)
+BOARD_KERNEL_CMDLINE += console=ttyS0,921600n1
+# First-boot debug, opt-in (not stock, not set by lyriq):
+# - earlycon before 8250_mtk loads. GKI builds 8250 in but not the MT6577 OF
+#   earlycon match, so the generic form with the uart0 address from the DT is
+#   the only way:
+# BOARD_KERNEL_CMDLINE += earlycon=uart8250,mmio32,0x11002000
+# - unthrottled /dev/kmsg so init's early log lines reach pstore console:
+# BOARD_KERNEL_CMDLINE += printk.devkmsg=on
 
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
