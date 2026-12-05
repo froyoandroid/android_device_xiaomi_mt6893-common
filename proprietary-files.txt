@@ -363,9 +363,10 @@ vendor/lib/HEVCSecureVdecCA.so
 vendor/lib/VP9SecureVdecCA.so
 # ION-only on 6.12: replace with lyriq vendor/lib64/libAVCSecureVencCA.so (sha1 128c3d3271d0). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libAVCSecureVencCA.so
-# ION-only on 6.12: replace with LineageOS hardware/mediatek libion_mtk (lineage-24.0 ce69d635f51d, built from source as lyriq). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib/libion_mtk.so
-vendor/lib/libion_ulit.so
+# libion_mtk is built from source: hardware/mediatek/libion_mtk (LineageOS ce69d635f51d link stub, as lyriq).
+# libion_ulit is only NEEDED by the stock libion_mtk. Kept as comments, Hark decision 2026-12-05 (T1, docs/2026-12-05-ion-lyriq-blob-map.md)
+#vendor/lib/libion_mtk.so
+#vendor/lib/libion_ulit.so
 vendor/lib/libvcodec_oal.so
 # ION-only on 6.12: replace with lyriq vendor/lib64/libvcodec_utility_v3a.so (sha1 3e3dc6f64641); renamed v3a, 32->64-bit. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib/libvcodec_utility.so
@@ -456,9 +457,10 @@ vendor/lib64/libarmnn.so
 vendor/lib64/libarmnn_ndk.mtk.vndk.so
 vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
-# ION-only on 6.12: replace with LineageOS hardware/mediatek libion_mtk (lineage-24.0 ce69d635f51d, built from source as lyriq). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
-vendor/lib64/libion_mtk.so
-vendor/lib64/libion_ulit.so
+# libion_mtk is built from source: hardware/mediatek/libion_mtk (LineageOS ce69d635f51d link stub, as lyriq).
+# libion_ulit is only NEEDED by the stock libion_mtk. Kept as comments, Hark decision 2026-12-05 (T1, docs/2026-12-05-ion-lyriq-blob-map.md)
+#vendor/lib64/libion_mtk.so
+#vendor/lib64/libion_ulit.so
 # ION-only on 6.12: replace with lyriq vendor/lib64/mt6893/libmmagent.so (sha1 5e4cf6ecddac). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmmagent.so
 vendor/lib64/libneuron_adapter.so

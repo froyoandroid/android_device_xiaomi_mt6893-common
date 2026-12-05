@@ -20,6 +20,7 @@ from extract_utils.main import (
 namespace_imports = [
         'device/xiaomi/mt6893-common',
         'hardware/mediatek',
+        'hardware/mediatek/libion_mtk',
         'hardware/mediatek/libmtkperf_client',
         'hardware/xiaomi'
 ]
