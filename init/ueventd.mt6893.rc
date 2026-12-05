@@ -165,10 +165,26 @@
 # Change DMA_HEAP deice permission
 #     refs: /system/core/rootdir/uevent.rc
 #           /dev/dma_heap/system      0444   system     system
+# Heap list as lyriq (Motorola Edge 40, mt6893, GKI 6.6) ueventd.mt6893.rc: its dma-heap-era
+# blobs open these nodes (Hark decision 2026-12-05, docs/2026-12-05-ion-lyriq-blob-map.md).
+# kernel_device_modules-6.12 on mt6893 creates mtk_mm(-uncached) (system_heap) and the
+# mtk_{prot,svp,wfd}_region(-aligned) heaps (mtk_sec_heap, mt6893.dtsi dmaheap-mtk-sec-region);
+# the page-uncached, 2d_fr and *_region-uncached lines have no 6.12 mt6893 heap and stay inert.
 /dev/dma_heap/mtk_mm                        0444   system     system
 /dev/dma_heap/mtk_mm-uncached               0444   system     system
-/dev/dma_heap/mtk_prot_region-uncached      0444   system     system
+/dev/dma_heap/mtk_svp_page-uncached         0444   system     system
+/dev/dma_heap/mtk_prot_page-uncached        0444   system     system
+/dev/dma_heap/mtk_svp_region                0444   system     system
+/dev/dma_heap/mtk_svp_region-aligned        0444   system     system
 /dev/dma_heap/mtk_svp_region-uncached       0444   system     system
+/dev/dma_heap/mtk_prot_region               0444   system     system
+/dev/dma_heap/mtk_prot_region-aligned       0444   system     system
+/dev/dma_heap/mtk_prot_region-uncached      0444   system     system
+/dev/dma_heap/mtk_2d_fr_region              0444   system     system
+/dev/dma_heap/mtk_2d_fr_region-aligned      0444   system     system
+/dev/dma_heap/mtk_wfd_region                0444   system     system
+/dev/dma_heap/mtk_wfd_region-aligned        0444   system     system
+/dev/dma_heap/mtk_wfd_page-uncached         0444   system     system
 
 #touch
 /dev/touch                0660   root       system
