@@ -175,11 +175,15 @@ lyriq_namespace_imports = [
         'hardware/mediatek/libion_mtk',
 ]
 
-# lyriq's own blob_fixups for the files of the display unit
-# (moto-mt6893/android_device_motorola_lyriq ddb6d3ae6802, extract-files.py:115-128).
+# lyriq's own blob_fixups for the files of the gralloc and display units
+# (moto-mt6893/android_device_motorola_lyriq ddb6d3ae6802, extract-files.py:107-128).
 # The lyriq vendor repo stores the fixed-up files, so on that dump they are no-ops.
 lyriq_blob_fixups: blob_fixups_user_type = {
     (
+        'vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek',
+        'vendor/lib64/hw/mt6893/android.hardware.graphics.allocator-V2-mediatek.so',
+        'vendor/lib64/hw/mt6893/mapper.mediatek.so',
+        'vendor/lib64/libgpud.so',
         'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so',
         'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so',
     ): blob_fixup()
