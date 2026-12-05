@@ -5,32 +5,3 @@
 
 soong_namespace {
 }
-
-cc_library_shared {
-    name: "libgpud_shim",
-    vendor: true,
-    srcs: ["shims/gpud_shim.c"],
-    cflags: [
-        "-Wall",
-        "-Werror",
-    ],
-    arch: {
-        arm64: {
-            // GpuAux re-conversion skip for SurfaceFlinger. libgpud_shim is the first
-            // DT_NEEDED of the (64-bit only) libGLES_mali r49p1, so its two exports win
-            // over the stock libgpu_aux. Pinned blobs: see shims/gpuaux_skip.c.
-            srcs: ["shims/gpuaux_skip.c"],
-            cflags: ["-DREAL_LIB=\"libgpu_aux.so\""],
-            header_libs: [
-                "libcutils_headers",
-                "libnativebase_headers",
-                "libsystem_headers",
-            ],
-            shared_libs: [
-                "//vendor/xiaomi/mt6893-common:libgpu_aux",
-                "libdl",
-                "liblog",
-            ],
-        },
-    },
-}

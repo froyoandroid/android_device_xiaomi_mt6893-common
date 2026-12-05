@@ -32,9 +32,6 @@ lib_fixups: lib_fixups_user_type = {
 
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/lib64/egl/mt6893/libGLES_mali.so': blob_fixup()
-        .add_needed('libgpud_shim.so'),
-
     'vendor/lib64/egl/libGLESr32p1.so': blob_fixup()
         .replace_needed('libgpud.so', 'libgpud_stock.so'),
 

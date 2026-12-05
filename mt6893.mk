@@ -342,10 +342,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
-# Mali
-PRODUCT_PACKAGES += \
-    libgpud_shim
-
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/mt6893-common/mt6893-common-vendor.mk)
 $(call inherit-product, vendor/motorola/lyriq-chopin/lyriq-chopin-vendor.mk)
