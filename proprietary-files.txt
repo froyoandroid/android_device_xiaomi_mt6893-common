@@ -383,9 +383,10 @@ vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v31.so;FIX_SO
 vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v31.so;FIX_SONAME
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so|6ceaa3f8dc62e11a8ae9e3d18c6c5af3dad3fb3f
-vendor/lib64/libcodec2_mtk_venc.so
+# From agate V816.0.9.0.UKWMIXM (Gen B triple; keep pinned together)
+vendor/lib64/libcodec2_mtk_c2store.so|1532f540228912668e13346fa53075fa46088731|4fd82ad2a3831ad538f8a53c554abb2d6e469911
+vendor/lib64/libcodec2_mtk_vdec.so|f673cb93ef300db88cd7040515e184e93028657f|bfef37911c483577298d2f4f611fbc97e5b3649f
+vendor/lib64/libcodec2_mtk_venc.so|ed970fcadfdbaf7bb0583ae6b38f79afacf1d103|d1b053299e3647093f26e2aa5876f5b889c3a6c0
 vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v31.so;FIX_SONAME
 vendor/lib64/libcodec2_vpp_qt_plugin.so
