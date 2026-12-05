@@ -254,13 +254,22 @@ vendor/etc/gralloc/dpu_aeu.xml|e8d574f08b52281c3186591771d423fbdec0e0d6
 vendor/etc/gralloc/gpu.xml|7bb49923b6773c75c906736d9f528c4c9aa48f74
 vendor/etc/gralloc/vpu.xml|85f81eee3f887a98d404e805d31f9dae7e8affdc
 vendor/etc/mali_platform.config|ee54bd418a2b6cf0fc9a5be1f0ebab3573dca2ca
-vendor/lib64/egl/mt6893/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|cbd71e841f6196eace7138c76fa8a3a950ef94bd|f8d60322fbeef907eaf670e346341001bb702fc0
 vendor/lib64/hw/mt6893/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so|6a23d68e967b7584245b4b51e50bc342733fe8bb
-vendor/lib64/libgpud.so|e63bf16aed3d6df02a907415ed45be23dd226e86
 vendor/lib64/mt6893/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so|f286ba9e64da6a96e13c6f9dc5deed5e9c7f56cb
 vendor/lib64/mt6893/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_egl_properties_sysprop.so|260cb14856e9e1e19cd707088373947e8bd37b32
 vendor/lib64/mt6893/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_gralloc_properties_sysprop.so|fb17db02afd034c6b08dfa4b18463559de6deb65
 vendor/lib64/mt6893/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_mali_config_sysprops.so|48a5d794603ac52616763d26c211a6019fc1e0a0
+
+# Display (Mali) - r56p0-19eac0 (chopin)
+vendor/lib64/arm.mali.platform-V2-ndk.so|d08244625f3fbc2e098771493086712dc62ffb54
+vendor/lib64/egl/mt6893/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|4be526152609ff04782543fd992e19d65d84de35
+vendor/lib64/libgpud.so|0157ee5455bc2e4f7a23d6b9d76b0f8eccfebe19
+vendor/lib64/libgpudataproducer.so|066caca1a95645e334eab61426edf300023cdc2f
+vendor/lib64/libmali_compat_stubs.so|3f2a291d6f225f4773b9a9f4c29ec5c12bb10626
+vendor/lib64/libmali_iostream.so|1cbae7eabe07d98accb40fd4bdd57b33032fc512
+vendor/lib64/libmali_r56ext.so|87131e1b5925f7d3ab93065bf608c6cc25b486ed
+vendor/lib64/libmtk_mali_user.so|3fa9d3cc6c971abab782e6a4abe1744bf5424634
+vendor/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so|f19b434fb1b4d7cbbd58c01a5fbe0f18c65badc7
 
 # Display (Mali) - stock r32p1, OpenCL only
 vendor/lib64/egl/mt6893/libGLES_mali.so:vendor/lib64/egl/libGLESr32p1.so;FIX_SONAME|f658457ff937bbe57a1515ccea7681437451ee0a|13a0c98939de628ee013970c8032ae63e51160cf
