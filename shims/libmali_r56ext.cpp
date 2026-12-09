@@ -7,23 +7,15 @@
 #include <android/hardware/graphics/mapper/IMapper.h>
 #include <log/log.h>
 
-#include <atomic>
-#include <cstdarg>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <dlfcn.h>
-#include <elf.h>
 #include <functional>
-#include <link.h>
 #include <pthread.h>
-#include <sys/mman.h>
-#include <sys/syscall.h>
-#include <unistd.h>
 
 namespace {
 
-constexpr const char* kExtTag = "r56ext";
 constexpr const char* kMapperTag = "r56mapper5";
 
 constexpr const char* kMapper4ImplLib = "android.hardware.graphics.mapper@4.0-impl-mediatek.so";
@@ -276,189 +268,6 @@ AIMapper g_aimapper = {
                 },
         .v6 = {},
 };
-
-// Intercept libGLES_mali.so KBASE_IOCTL_GET_GPUPROPS (0x8003) and rewrite
-// KBASE_GPUPROP_RAW_GPU_ID (id 55, 4-byte uint32) from 0x9080xxxx to 0x9003xxxx
-// so Mali r56p0 userspace recognizes MT6893 Valhall Mali-G77.
-constexpr unsigned long kKbaseIoctlTypeMask = 0xff00UL;
-constexpr unsigned long kKbaseIoctlType = 0x8000UL;
-constexpr unsigned long kKbaseIoctlGetGpuPropsNr = 0x03UL;
-constexpr uint32_t kGpuPropRawGpuId = 55u;
-
-std::atomic<bool> g_gpu_id_logged{false};
-
-int hooked_ioctl(int fd, unsigned long req, ...) {
-    va_list ap;
-    va_start(ap, req);
-    void* arg = va_arg(ap, void*);
-    va_end(ap);
-
-    long rc = syscall(SYS_ioctl, fd, req, arg);
-    if ((req & kKbaseIoctlTypeMask) != kKbaseIoctlType ||
-        (req & 0xffUL) != kKbaseIoctlGetGpuPropsNr || arg == nullptr || rc < 4) {
-        return static_cast<int>(rc);
-    }
-
-    uint8_t* buf = nullptr;
-    std::memcpy(&buf, arg, sizeof(buf));
-    if (!buf) {
-        return static_cast<int>(rc);
-    }
-
-    const size_t total = static_cast<size_t>(rc);
-    size_t off = 0;
-    while (off + 4 <= total) {
-        uint32_t hdr = 0;
-        std::memcpy(&hdr, buf + off, sizeof(hdr));
-        off += 4;
-
-        const uint32_t prop_id = hdr >> 2;
-        const uint32_t type = hdr & 3u;
-        const size_t len = static_cast<size_t>(1u) << type;
-        if (off + len > total) {
-            break;
-        }
-
-        if (prop_id == kGpuPropRawGpuId && type == 2u) {
-            uint32_t val = 0;
-            std::memcpy(&val, buf + off, sizeof(val));
-            if ((val & 0xf0000000u) == 0x90000000u) {
-                const uint32_t patched = (val & 0x9f00ffffu) | 0x00030000u;
-                if (patched != val) {
-                    std::memcpy(buf + off, &patched, sizeof(patched));
-                    if (!g_gpu_id_logged.exchange(true, std::memory_order_relaxed)) {
-                        __android_log_print(ANDROID_LOG_INFO, kExtTag,
-                                            "REWRITE RAW_GPU_ID id=%u 0x%x -> 0x%x", prop_id, val,
-                                            patched);
-                    }
-                }
-            }
-        }
-
-        off += len;
-    }
-
-    return static_cast<int>(rc);
-}
-
-int patch_rela_table(uintptr_t base, uintptr_t relro_start, uintptr_t relro_end,
-                     const Elf64_Rela* rela, size_t rela_sz, const Elf64_Sym* symtab,
-                     const char* strtab, size_t page_size) {
-    if (!rela || !symtab || !strtab || rela_sz < sizeof(Elf64_Rela)) {
-        return 0;
-    }
-    int patched = 0;
-    const size_t count = rela_sz / sizeof(Elf64_Rela);
-    for (size_t i = 0; i < count; ++i) {
-        const uint64_t rtype = ELF64_R_TYPE(rela[i].r_info);
-        if (rtype != R_AARCH64_JUMP_SLOT && rtype != R_AARCH64_GLOB_DAT) {
-            continue;
-        }
-        const uint64_t sym_idx = ELF64_R_SYM(rela[i].r_info);
-        const char* sym_name = strtab + symtab[sym_idx].st_name;
-        if (std::strcmp(sym_name, "ioctl") != 0) {
-            continue;
-        }
-
-        const uintptr_t slot = base + rela[i].r_offset;
-        void* page = reinterpret_cast<void*>(slot & ~(page_size - 1));
-        if (mprotect(page, page_size, PROT_READ | PROT_WRITE) != 0) {
-            continue;
-        }
-        *reinterpret_cast<void**>(slot) = reinterpret_cast<void*>(hooked_ioctl);
-        if (relro_end > relro_start && slot >= relro_start && slot < relro_end) {
-            mprotect(page, page_size, PROT_READ);
-        }
-        ++patched;
-    }
-    return patched;
-}
-
-int phdr_callback(struct dl_phdr_info* info, size_t /*size*/, void* /*data*/) {
-    if (!info->dlpi_name || std::strstr(info->dlpi_name, "libGLES_mali.so") == nullptr) {
-        return 0;
-    }
-
-    const uintptr_t base = info->dlpi_addr;
-    const Elf64_Dyn* dyn = nullptr;
-    uintptr_t relro_start = 0;
-    uintptr_t relro_end = 0;
-
-    for (Elf64_Half i = 0; i < info->dlpi_phnum; ++i) {
-        const Elf64_Phdr& phdr = info->dlpi_phdr[i];
-        if (phdr.p_type == PT_DYNAMIC) {
-            dyn = reinterpret_cast<const Elf64_Dyn*>(base + phdr.p_vaddr);
-        } else if (phdr.p_type == PT_GNU_RELRO) {
-            relro_start = base + phdr.p_vaddr;
-            relro_end = relro_start + phdr.p_memsz;
-        }
-    }
-    if (!dyn) {
-        return 0;
-    }
-
-    auto relocate = [base](uintptr_t ptr) -> uintptr_t {
-        return (ptr != 0 && ptr < base) ? (base + ptr) : ptr;
-    };
-
-    const Elf64_Sym* symtab = nullptr;
-    const char* strtab = nullptr;
-    const Elf64_Rela* jmprel = nullptr;
-    size_t pltrelsz = 0;
-    Elf64_Xword pltrel = DT_RELA;
-    const Elf64_Rela* rela = nullptr;
-    size_t relasz = 0;
-
-    for (const Elf64_Dyn* d = dyn; d->d_tag != DT_NULL; ++d) {
-        switch (d->d_tag) {
-            case DT_SYMTAB:
-                symtab = reinterpret_cast<const Elf64_Sym*>(relocate(d->d_un.d_ptr));
-                break;
-            case DT_STRTAB:
-                strtab = reinterpret_cast<const char*>(relocate(d->d_un.d_ptr));
-                break;
-            case DT_JMPREL:
-                jmprel = reinterpret_cast<const Elf64_Rela*>(relocate(d->d_un.d_ptr));
-                break;
-            case DT_PLTRELSZ:
-                pltrelsz = d->d_un.d_val;
-                break;
-            case DT_PLTREL:
-                pltrel = d->d_un.d_val;
-                break;
-            case DT_RELA:
-                rela = reinterpret_cast<const Elf64_Rela*>(relocate(d->d_un.d_ptr));
-                break;
-            case DT_RELASZ:
-                relasz = d->d_un.d_val;
-                break;
-            default:
-                break;
-        }
-    }
-
-    const long ps = sysconf(_SC_PAGESIZE);
-    if (ps <= 0) {
-        return 0;
-    }
-    const size_t page_size = static_cast<size_t>(ps);
-
-    int patched = 0;
-    if (pltrel == DT_RELA) {
-        patched += patch_rela_table(base, relro_start, relro_end, jmprel, pltrelsz, symtab, strtab,
-                                    page_size);
-    }
-    patched += patch_rela_table(base, relro_start, relro_end, rela, relasz, symtab, strtab,
-                                page_size);
-
-    __android_log_print(ANDROID_LOG_INFO, kExtTag, "GOT patch: base=0x%lx ioctl patched=%d",
-                        static_cast<unsigned long>(base), patched);
-    return 1;
-}
-
-__attribute__((constructor)) void r56ext_init() {
-    dl_iterate_phdr(phdr_callback, nullptr);
-}
 
 }  // namespace
 
