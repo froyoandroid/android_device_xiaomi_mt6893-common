@@ -1,0 +1,3 @@
+# Mali r56p0 libGLES_mali.so probes /data/data/com.mali.testjava/mali_debug.config
+# twice on first Vulkan init inside gpuservice; silence the benign debug probe.
+dontaudit gpuservice system_data_file:dir search;

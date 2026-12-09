@@ -493,7 +493,7 @@ vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
 vendor/lib64/vendor.mediatek.hardware.power@2.0.so
 
 # Radio
-vendor/bin/ccci_mdinit
+vendor/bin/ccci_mdinit|77fc69063a2f5144538f6508e43319ce7bffb499|2569979e61d46581ee8a432c0880d2db58533204
 vendor/bin/ccci_rpcd
 vendor/bin/gsm0710muxd
 vendor/bin/hw/mtkfusionrild
