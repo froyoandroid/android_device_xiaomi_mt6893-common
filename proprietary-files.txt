@@ -262,7 +262,7 @@ vendor/lib64/mt6893/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_m
 
 # Display (Mali) - r56p0-19eac0 (chopin)
 vendor/lib64/arm.mali.platform-V2-ndk.so|d08244625f3fbc2e098771493086712dc62ffb54
-vendor/lib64/egl/mt6893/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|4be526152609ff04782543fd992e19d65d84de35|7512b84fcc78abccdbdf81a54c16cfff7d27a590
+vendor/lib64/egl/mt6893/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|4be526152609ff04782543fd992e19d65d84de35|7f89d419b0b8fd091e1c30f584a3677cd13c7df5
 vendor/lib64/libgpud.so|0157ee5455bc2e4f7a23d6b9d76b0f8eccfebe19
 vendor/lib64/libgpudataproducer.so|066caca1a95645e334eab61426edf300023cdc2f
 vendor/lib64/libmali_compat_stubs.so|3f2a291d6f225f4773b9a9f4c29ec5c12bb10626
