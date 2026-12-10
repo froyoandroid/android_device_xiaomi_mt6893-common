@@ -506,7 +506,17 @@
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,
       "StaleTimeFactor": 10.0,
-      "GpuBoost": false
+      "GpuBoost": false,
+      "HeuristicBoost_On": true,
+      "HBoostModerateJankThreshold": 2,
+      "HBoostOffMaxAvgDurRatio": 4.0,
+      "HBoostSevereJankPidPu": 0.5,
+      "HBoostSevereJankThreshold": 4,
+      "HBoostUclampMinFloorRange": [200, 480],
+      "HBoostUclampMinCeilingRange": [716, 896],
+      "JankCheckTimeFactor": 1.2,
+      "LowFrameRateThreshold": 25,
+      "MaxRecordsNum": 50
     },
     {
       "Name": "ADPF_GAME_PASSIVE",
