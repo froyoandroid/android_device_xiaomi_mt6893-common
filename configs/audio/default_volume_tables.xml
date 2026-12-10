@@ -47,11 +47,11 @@
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_SPEAKER_VOLUME_CURVE">
-    <!-- Chopin speaker music curve: quiet 1-2/25 (-43/-39 dB), lifted 28-60%, smooth convex taper -->
-        <point>1,-4600</point>
-        <point>16,-3100</point>
-        <point>36,-1700</point>
-        <point>64,-700</point>
+    <!-- Chopin speaker music curve: audible from 1/25 (-33.6 dB), lifted low end, smooth convex taper -->
+        <point>1,-3600</point>
+        <point>16,-2400</point>
+        <point>36,-1400</point>
+        <point>64,-600</point>
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_EARPIECE_VOLUME_CURVE">
