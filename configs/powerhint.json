@@ -184,7 +184,7 @@
       "Name": "GPUMinFreq",
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
-        "18",
+        "10",
         "32"
       ],
       "DefaultIndex": 1,
@@ -245,8 +245,9 @@
       "Values": [
         "17",
         "12",
-        "9",
         "10",
+        "9",
+        "30",
         "0"
       ],
       "DefaultIndex": 4,
@@ -323,13 +324,13 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "18"
+      "Value": "10"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUDVFSInterval",
       "Duration": 0,
-      "Value": "75"
+      "Value": "50"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -393,25 +394,25 @@
     {
       "PowerHint": "INTERACTION_BURST",
       "Node": "TAUclampMin",
-      "Duration": 200,
+      "Duration": 350,
       "Value": "65"
     },
     {
       "PowerHint": "INTERACTION_BURST",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 200,
+      "Duration": 350,
       "Value": "1450000"
     },
     {
       "PowerHint": "INTERACTION_BURST",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 200,
+      "Duration": 350,
       "Value": "1855000"
     },
     {
       "PowerHint": "INTERACTION_BURST",
       "Node": "CPUPrimeClusterMinFreq",
-      "Duration": 200,
+      "Duration": 350,
       "Value": "1745000"
     }
   ],
@@ -431,12 +432,12 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 100,
+      "UclampMin_Init": 256,
       "UclampMin_LoadUp": 410,
       "UclampMin_LoadReset": 512,
-      "UclampMin_High": 665,
+      "UclampMin_High": 716,
       "UclampMin_Low": 0,
-      "ReportingRateLimitNs": 16666660,
+      "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,
       "StaleTimeFactor": 10.0,
       "GpuBoost": false
