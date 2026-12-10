@@ -244,7 +244,7 @@
       "Path": "/sys/class/thermal/thermal_message/sconfig",
       "Values": [
         "17",
-        "12",
+        "42",
         "10",
         "9",
         "30",
@@ -354,13 +354,13 @@
       "PowerHint": "CAMERA_STREAMING_LOW",
       "Node": "ThermalScene",
       "Duration": 0,
-      "Value": "12"
+      "Value": "42"
     },
     {
       "PowerHint": "CAMERA_STREAMING_MID",
       "Node": "ThermalScene",
       "Duration": 0,
-      "Value": "12"
+      "Value": "42"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
