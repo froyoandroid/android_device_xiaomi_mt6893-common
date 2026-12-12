@@ -268,10 +268,7 @@
       "Name": "AdpfGamePassive",
       "Paths": [
         "<AdpfConfig>:OTHER",
-        "<AdpfConfig>:HWUI",
-        "<AdpfConfig>:APP",
-        "<AdpfConfig>:SYSUI",
-        "<AdpfConfig>:SYSTEM_UI"
+        "<AdpfConfig>:APP"
       ],
       "Values": [
         "ADPF_GAME_PASSIVE",
@@ -403,26 +400,6 @@
       "Node": "AdpfSfGame",
       "Duration": 0,
       "Value": "ADPF_SF_GAME"
-    },
-    {
-      "PowerHint": "GAME",
-      "Type": "EndHint",
-      "Value": "INTERACTION"
-    },
-    {
-      "PowerHint": "GAME",
-      "Type": "MaskHint",
-      "Value": "INTERACTION"
-    },
-    {
-      "PowerHint": "GAME",
-      "Type": "EndHint",
-      "Value": "INTERACTION_BURST"
-    },
-    {
-      "PowerHint": "GAME",
-      "Type": "MaskHint",
-      "Value": "INTERACTION_BURST"
     },
     {
       "PowerHint": "GAME",
