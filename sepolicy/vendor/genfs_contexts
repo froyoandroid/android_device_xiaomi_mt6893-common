@@ -79,3 +79,18 @@ genfscon sysfs /devices/platform/rt-pd-manager/typec/port0                      
 # dma-buf pseudo-filesystem: label its superblock so fstatfs() on dma_buf fds is no longer
 # denied against "unlabeled" (fixes the per-frame getattr storm during media playback).
 genfscon dmabuf / u:object_r:dmabuf_fs:s0
+
+# Wakeup sources and extcon on the 6.12 kernel
+genfscon sysfs /devices/platform/10026000.pwrap/10026000.pwrap:mt6359p/mt6359p-rtc/rtc/rtc0/alarmtimer  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/1101a000.i2c11/i2c-11/11-0051/power_supply/bq2597x-slave/wakeup        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/11f00000.i2c5/i2c-5/5-0034/mt6360-chg.1.auto/wakeup                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/cp_qc30/wakeup                                                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-03/wakeup                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-06/wakeup                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-07/wakeup                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/wakeup                        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1101d000.spi6/spi_master/spi6/spi6.0/wakeup                        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11201000.usb0/11200000.xhci0/wakeup                                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1400e000.dsi/wakeup                                                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/usbpd_pm/wakeup                                                        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/14800000.dp_tx/extcon                                              u:object_r:sysfs_extcon:s0
