@@ -162,6 +162,9 @@ PRODUCT_COPY_FILES += \
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/vendor_ramdisk.modules.load.recovery:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.load.recovery
+
 # Light
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
