@@ -107,7 +107,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     DEVICE_MODULES_PATH=$(abspath $(TARGET_KERNEL_SOURCE)-device-modules) \
     DEVICE_MODULES_REL_DIR=../$(notdir $(TARGET_KERNEL_SOURCE))-device-modules \
     KBUILD_CONNFEM_ENABLED=yes \
-    LOCAL_MTK_GPU_VERSION=mali_avalon_r49p1_mt6893 \
+    LOCAL_MTK_GPU_VERSION=mali_avalon_r56p0_mt6893 \
     MTK_PLATFORM_VERSION=mt6893
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/vendor.modules.load))

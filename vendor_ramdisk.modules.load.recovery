@@ -137,13 +137,13 @@ thermal_monitor.ko
 clk-mt6893-pg.ko
 mtk-spmi-pmic.ko
 mt6315-regulator.ko
-mali_mgm_mt6893_r49.ko
-mali_prot_alloc_mt6893_r49.ko
+mali_mgm_mt6893_r56.ko
+mali_prot_alloc_mt6893_r56.ko
 mtk_gpufreq_mt6893.ko
 mtk_qos.ko
 mtk_gpu_qos.ko
 ged.ko
-mali_kbase_mt6893_r49.ko
+mali_kbase_mt6893_r56.ko
 mtk_eem.ko
 mcupm.ko
 CPU_DVFS.ko
