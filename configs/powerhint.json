@@ -257,6 +257,7 @@
         "0",
         "10",
         "40",
+        "65",
         "100"
       ],
       "DefaultIndex": 0,
@@ -313,6 +314,59 @@
         ""
       ],
       "Type": "Property"
+    },
+    {
+      "Name": "ThermalScene",
+      "Path": "/sys/class/thermal/thermal_message/sconfig",
+      "Values": [
+        "17",
+        "42",
+        "10",
+        "9",
+        "30",
+        "0"
+      ],
+      "DefaultIndex": 4,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "AdpfGamePassive",
+      "Paths": [
+        "<AdpfConfig>:OTHER",
+        "<AdpfConfig>:APP"
+      ],
+      "Values": [
+        "ADPF_GAME_PASSIVE",
+        "ADPF_DEFAULT"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true,
+      "Type": "Event"
+    },
+    {
+      "Name": "AdpfSfGame",
+      "Paths": [
+        "<AdpfConfig>:SURFACEFLINGER"
+      ],
+      "Values": [
+        "ADPF_SF_GAME",
+        "ADPF_DEFAULT"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true,
+      "Type": "Event"
+    },
+    {
+      "Name": "AdpfGameTag",
+      "Paths": [
+        "<AdpfConfig>:GAME"
+      ],
+      "Values": [
+        "ADPF_DEFAULT"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Type": "Event"
     }
   ],
   "Actions": [
@@ -556,6 +610,35 @@
       "Value": "51"
     },
     {
+      "PowerHint": "INTERACTION",
+      "Type": "DoHint",
+      "Value": "INTERACTION_BURST"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "TAUclampMin",
+      "Duration": 350,
+      "Value": "65"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPUEfficiencyClusterMinFreq",
+      "Duration": 350,
+      "Value": "1450000"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPUMidClusterMinFreq",
+      "Duration": 350,
+      "Value": "1855000"
+    },
+    {
+      "PowerHint": "INTERACTION_BURST",
+      "Node": "CPUSuperClusterMinFreq",
+      "Duration": 350,
+      "Value": "1820000"
+    },
+    {
       "PowerHint": "ML_ACC",
       "Node": "PMQoSCpuDmaLatency",
       "Duration": 2000,
@@ -590,6 +673,58 @@
       "Node": "TAUclampMin",
       "Duration": 2000,
       "Value": "100"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "ThermalScene",
+      "Duration": 0,
+      "Value": "9"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "AdpfGamePassive",
+      "Duration": 0,
+      "Value": "ADPF_GAME_PASSIVE"
+    },
+    {
+      "PowerHint": "GAME",
+      "Node": "AdpfSfGame",
+      "Duration": 0,
+      "Value": "ADPF_SF_GAME"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "EndHint",
+      "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "MaskHint",
+      "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_LOW",
+      "Node": "ThermalScene",
+      "Duration": 0,
+      "Value": "42"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_MID",
+      "Node": "ThermalScene",
+      "Duration": 0,
+      "Value": "42"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "ThermalScene",
+      "Duration": 0,
+      "Value": "17"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "ThermalScene",
+      "Duration": 0,
+      "Value": "10"
     }
   ]
 }
