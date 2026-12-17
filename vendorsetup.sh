@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# Infinity-X general patches (vendor/infinity-x-general-patches), applied with
+# Infinity-X general patches (patches, from android_patches), applied with
 # the apply_patch() mechanism of akifakif32/android_device_oneplus_sm8350-common.
 # Auto-sourced by build/envsetup.sh. Add a line below for each new patch.
 
-PATCH_DIR="vendor/infinity-x-general-patches"
+PATCH_DIR="patches"
 
 apply_patch() {
     local target_dir=$1
