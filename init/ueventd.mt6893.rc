@@ -167,6 +167,8 @@
 #           /dev/dma_heap/system      0444   system     system
 /dev/dma_heap/mtk_mm                        0444   system     system
 /dev/dma_heap/mtk_mm-uncached               0444   system     system
+/dev/dma_heap/mtk_prot_region              0444   system     system
+/dev/dma_heap/mtk_prot_region-aligned      0444   system     system
 /dev/dma_heap/mtk_prot_region-uncached      0444   system     system
 /dev/dma_heap/mtk_svp_region-uncached       0444   system     system
 
@@ -184,3 +186,12 @@
 #elliptic sensor
 /dev/elliptic0            0644   system     system
 /dev/elliptic1            0644   system     system
+
+# Sensor hub
+/dev/hf_manager           0660   system     system
+
+# Voice wakeup
+/dev/vow                  0640   media      media
+
+# Touch features (double tap to wake)
+/dev/xiaomi-touch         0660   system     system
