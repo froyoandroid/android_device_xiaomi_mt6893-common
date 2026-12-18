@@ -35,3 +35,6 @@ type vendor_ultrasound_ctl_socket, file_type;
 
 # MiTEE firmware partition (mitee.img;AB, written by update_engine on A/B OTA)
 type mitee_block_device, dev_type;
+
+# VM
+type vendor_proc_vm, fs_type, proc_type;

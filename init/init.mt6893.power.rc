@@ -25,6 +25,14 @@ on init
     chmod 0664 /dev/cpuset/surfaceflinger/tasks
     chmod 0664 /dev/cpuset/surfaceflinger/cgroup.procs
 
+    # VM
+    write /proc/sys/vm/dirty_expire_centisecs 3000
+    write /proc/sys/vm/dirty_background_ratio 10
+    write /proc/sys/vm/min_free_kbytes 27386
+    write /proc/sys/vm/lowmem_reserve_ratio "0 0 0"
+    write /proc/sys/vm/percpu_pagelist_high_fraction 430
+    write /proc/sys/vm/compaction_proactiveness 0
+
     # cpuidle governor
     write /sys/devices/system/cpu/cpuidle/current_governor teo
 
@@ -108,6 +116,9 @@ on property:sys.boot_completed=1
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
+
+    # Wake kswapd earlier
+    write /proc/sys/vm/watermark_scale_factor 200
 
     # Keep Vproc/Vproc_sram powered through MCDI cluster and mcusys off
     write /proc/mtk_lpm/cpuidle/control/buck_mode 0

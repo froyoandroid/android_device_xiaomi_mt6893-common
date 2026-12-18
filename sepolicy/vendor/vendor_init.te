@@ -3,3 +3,7 @@ rw_dir_file(vendor_init, sysfs_leds)
 
 # ro.vendor.smvr.* are set from vendor.prop at boot
 set_prop(vendor_init, vendor_mtk_smvr_prop)
+
+# VM tuning
+allow vendor_init vendor_proc_vm:file w_file_perms;
+allow vendor_init proc_percpu_pagelist_high_fraction:file w_file_perms;
