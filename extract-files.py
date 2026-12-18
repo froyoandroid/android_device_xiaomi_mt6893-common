@@ -62,18 +62,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('on property:ro.vendor.mtk_nn_baseline_support=1',
                        'on boot && property:ro.vendor.mtk_nn_baseline_support=1'),
 
-    ('vendor/bin/hw/android.hardware.gnss-service.mediatek', 'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so'): blob_fixup()
-        .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
-
     'vendor/bin/mnld': blob_fixup()
-        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
-        .replace_needed('libmnl.so', 'libmnl_mtk.so'),
+        .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so')
+        .replace_needed('libmnl.so', 'libmnl-mtk.so'),
 
     'vendor/lib64/libaalservice.so': blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
-
-    'vendor/lib64/mt6893/libmnl_mtk.so': blob_fixup()
-        .add_needed('libcutils.so'),
 
     ('vendor/lib/libteei_daemon_vfs.so', 'vendor/lib64/libteei_daemon_vfs.so'): blob_fixup()
         .add_needed('liblog.so'),
