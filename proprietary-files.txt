@@ -156,11 +156,11 @@ vendor/lib64/soundfx/libswvqe.so
 vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so
 vendor/lib64/vendor.dolby.hardware.dms@2.0.so
 
-# Bluetooth
-vendor/firmware/BT_FW.cfg
-vendor/lib64/libbluetooth_mtk.so
-vendor/lib64/libbluetooth_mtk_pure.so
-vendor/lib64/libbt-vendor.so
+# Bluetooth - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/firmware/BT_FW.cfg|76af0b140eeba580216774bef26e8cc737f04530
+vendor/lib64/libbluetooth_mtk.so|54273e2e5f9478962e06b25984e0cb3059e39824
+vendor/lib64/libbluetooth_mtk_pure.so|571485c24d4cdeeba4db6f355215eb8fac4765e2
+vendor/lib64/libbt-vendor.so|f2375f0d42715ae9aba5c3b6629fa001b6a2c295
 
 # Bluetooth (firmware) - from tecno
 vendor/firmware/soc3_0_ram_bt_1a_1_hdr.bin|30cd0245d7a5ed072f25dc4e63bb732425e936a0
