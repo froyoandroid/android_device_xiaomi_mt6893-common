@@ -78,6 +78,11 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib/libteei_daemon_vfs.so', 'vendor/lib64/libteei_daemon_vfs.so'): blob_fixup()
         .add_needed('liblog.so'),
 
+    # The 6.12 kernel registers utos as a child of /soc, so the platform
+    # device is soc:utos.
+    'vendor/etc/init/microtrust.rc': blob_fixup()
+        .regex_replace('/sys/bus/platform/devices/utos/', '/sys/bus/platform/devices/soc:utos/'),
+
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
 
