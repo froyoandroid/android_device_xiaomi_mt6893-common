@@ -557,13 +557,6 @@ vendor/etc/libnfc-hal-st.conf
 vendor/etc/libnfc-nci.conf
 vendor/firmware/st21nfc_fw.bin
 
-# NVRAM
-vendor/lib/libconnfem.so
-vendor/lib/libcustom_nvram.so
-vendor/lib/libfile_op.so
-vendor/lib/libnvram.so
-vendor/lib/libnvram_sec.so
-
 # NVRAM - from lyriq_g-user 15 V1TLS35.73-60-3-16
 vendor/bin/hw/vendor.mediatek.hardware.nvram-service|3db1494588bd060c2c639b13d87fd3ff078c4924
 vendor/bin/nvram_daemon|983e0a87defa20ec846718f23f4e82cb1fe5ea16
