@@ -235,10 +235,9 @@
         <transport>hwbinder</transport>
         <fqname>@1.0::INetdagent/default</fqname>
     </hal>
-    <hal format="hidl">
+    <hal format="aidl">
         <name>vendor.mediatek.hardware.nvram</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.1::INvram/default</fqname>
+        <fqname>INvram/default</fqname>
     </hal>
     <hal format="hidl">
         <name>vendor.mediatek.hardware.pq</name>
