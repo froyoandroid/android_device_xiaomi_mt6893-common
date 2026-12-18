@@ -342,6 +342,9 @@ vendor/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so|f19b434fb1b4d7cbbd58c01
 vendor/lib64/egl/mt6893/libGLES_mali.so:vendor/lib64/egl/libGLESr32p1.so;FIX_SONAME|f658457ff937bbe57a1515ccea7681437451ee0a|13a0c98939de628ee013970c8032ae63e51160cf
 vendor/lib64/libgpud.so:vendor/lib64/libgpud_stock.so;FIX_SONAME|94f740ca3419457b830429b079059bab9195a9ad|d1b84b9bf91ba8411741f7a41bfd3caa248f9815
 
+# Display (Mali) - firmware
+vendor/firmware/valhall-1691526.wa|3d5a73e19c66ccb1058383c1e069f1a2f9240bd3
+
 # DRM
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
