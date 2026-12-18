@@ -348,6 +348,7 @@ vendor/bin/hw/android.hardware.keymaster@4.0-service.mitee
 vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc
 vendor/etc/init/android.hardware.keymaster@4.0-service.mitee.rc
 vendor/etc/init/microtrust.bp_kmsetkey_ca.rc
+vendor/lib64/hw/kmsetkey.beanpod.so
 
 # Media
 vendor/lib/AV1SecureVdecCA.so
