@@ -5,39 +5,78 @@
 vendor/lib/libaedv.so
 vendor/lib64/libaedv.so
 
-# Audio
-vendor/lib/hw/audio.r_submix.mt6893.so
-vendor/lib/hw/sound_trigger.primary.default.so
-vendor/lib/libMtkSpeechEnh.so
-vendor/lib/lib_iir.so
-vendor/lib/lib_speech_enh.so
-vendor/lib/libalsautils.so:vendor/lib/libalsautils-v30.so;FIX_SONAME
-vendor/lib/libaudiocompensationfilter_vendor.so
-vendor/lib/libaudiocompensationfilterc.so
-vendor/lib/libaudiocomponentengine_vendor.so
-vendor/lib/libaudiocomponentenginec.so
-vendor/lib/libaudiocustparam_vendor.so
-vendor/lib/libaudiodcrflt_vendor.so
-vendor/lib/libaudiofmtconv.so
-vendor/lib/libaudioloudc.so
-vendor/lib/libaudioprimarydevicehalifclient.so
-vendor/lib/libaudiotoolkit_vendor.so
-vendor/lib/libaurisysdemo.so
-vendor/lib/libbessound_hd_mtk_vendor.so
-vendor/lib/libblisrc32_vendor.so
-vendor/lib/libcvsd_mtk.so
-vendor/lib/libmsbc_mtk.so
-vendor/lib/libmtklimiter_vendor.so
-vendor/lib/libmtkshifter_vendor.so
-vendor/lib/libnxp_extamp_intf.so
-vendor/lib/librt_extamp_intf.so
-vendor/lib/libspeech_enh_lib.so;FIX_SONAME
-vendor/lib/libspeechparser_vendor.so
-vendor/lib/libvow_ap_test_aa.so
-vendor/lib/libvow_ap_test_ha.so
-vendor/lib/libvow_ap_test_hh.so
-vendor/lib/libvow_ap_test_nn.so
-vendor/lib/vendor.mediatek.hardware.audio@7.1.so
+# Audio - from lyriq_g-user 15 V1TLS35.73-60-3-16
+system/lib64/av-audio-types-aidl-V1-ndk.so|79ff290f9d56130fe354d173ed72e04e793456ae
+system_ext/bin/hw/android.hardware.audio.parameter_parser.service|8e41e77353db335847849d87f81d741fc88aa405
+system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc|dc0bb2accce3904ad1fe9b63890ea2208f5e352f
+vendor/bin/hw/android.hardware.audio.service-aidl.mediatek|dcc05eeb5829c3ee11d0e5a913a6b5502d587886
+vendor/etc/ap_gain.bin|6e0745a445ae078576edd996accad1f61baa7a7a
+vendor/etc/ap_gain_mmul.bin|d9aeba199707171f74ce56ce6ed3ab8896501041
+vendor/etc/init/android.hardware.audio.service-aidl.mediatek.rc|0c36ae30602652efddcfb2d2a73def84a24afd05
+vendor/etc/vintf/manifest/android.hardware.audio.effect.service-aidl.xml|23a35e805568569988ddad64843e5aa87e6af7b4
+vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml:vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.mediatek.xml|dfeead0fe267bb6e14a3467f34b1e78a0f671a40
+vendor/etc/vintf/manifest/motorola.hardware.audio.radar2.xml|75c18fc7d64b069da485fbf5b2bee38ca7e51227
+vendor/firmware/aw882xx_acf.bin|0eb0729f57678e02faf405c2093ae3e6a0498eea
+vendor/lib64/android.hardware.audio.core-impl-mediatek.so|a2ba7f77c98640111252089fb2eafc55d03a1441
+vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so|ae2b539675991f71ea9d61f2bf89787aaa847aa7
+vendor/lib64/hw/android.hardware.soundtrigger3-impl.so|435d1b5f595013ecb08d1ba723b68450e52e923a
+vendor/lib64/hw/audio.primary.mt6893.so|48ac63cca2cbf988590005362868ad570bf98c98
+vendor/lib64/hw/audio.r_submix.mt6893.so|d72b025f94c9fb17a6ee2baa676968937e98c85a
+vendor/lib64/hw/audio.usb.default.so|4d2dc14ba3e05768e583a026b06991390beaa426
+vendor/lib64/hw/audio_radar.primary.default.so|28e3ab31211315763a524ca901e2f0370a5ca343
+vendor/lib64/hw/motorola.hardware.audio.radar2-impl.so|24f0e6477c6b1aeb77ae33c13972405e38825120
+vendor/lib64/hw/sound_trigger.primary.default.so|d00e38923bf017a8aa4dfc8347a4d956e956e398
+vendor/lib64/hw/vendor.mediatek.hardware.audio-impl.so|73bc49cbab48c11ef7f35f2b356905946f173e79
+vendor/lib64/libMtkSpeechEnh.so|ccc63c1e4295252b18f671d91d3157e6ae1bd682
+vendor/lib64/libMtkSpeechEnh_swb.so|8bf8e09e8dd188cca5d50814d4d957930e17de88
+vendor/lib64/lib_iir.so|b32612c38e0d2a4427b37ff8e99a2b0b23e209bf
+vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-stock.so;FIX_SONAME|80490987382b605ced213907a8422772b9c75700
+vendor/lib64/libaualgo_arp_wrapper.so|6885e503ba3044ad341caf73be4b73f3fad3bd2e
+vendor/lib64/libaualgo_azp_wrapper.so|71e8a993d11d50ac292b2ad337068d1a005d4b9a
+vendor/lib64/libaualgo_foundation.so|a8429b281ad899d4150e2bce9a66b84a06783f22
+vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_conversion_common_ndk_prebuilt.so;FIX_SONAME|64f2ee20c575040658a69a9a5956f07cbfb8fa86
+vendor/lib64/libaudio_param_parser-vnd.so|760cd33ff6d06615919adf7eeaf06e5e67def274
+vendor/lib64/libaudiocompensationfilter_vendor.so|956395857894adb366a0617b114c762ee383b1b6
+vendor/lib64/libaudiocompensationfilterc.so|68c2cdbfbacb432c64da1a81e9aa2e5c87ae7375
+vendor/lib64/libaudiocomponentengine_vendor.so|4ba77d1526ec059cdb85732278be4a4ecc55b61b
+vendor/lib64/libaudiocomponentenginec.so|d565e5aaa0e3697f867d6dae3f38334e8e28cb82
+vendor/lib64/libaudiocustparam_vendor.so|eb7242560598a4afb8b634e8017ada820ba01974
+vendor/lib64/libaudiodcrflt_vendor.so|54cc355c31a941f171325adc7b9890ac8db4d3aa
+vendor/lib64/libaudiofmtconv.so|512888e8a62e30ba60a7c80479aad0003281f84e
+vendor/lib64/libaudioloudc.so|e17c1aff7c109124b400665c838dbb7562c3c094
+vendor/lib64/libaudiopolicyconfigxml_mtk_vendor.so|4aab47cbc91a44e898f3b28a3cf3dd63756ee92f
+vendor/lib64/libaudioprimarydevicehalifclient.so|c82c489266aaaf64d107bcccac6f44f540d0cd3b
+vendor/lib64/libaudiotoolkit_vendor.so|e5373f028ceb3930438ad32b1d2a0140adfc2d43
+vendor/lib64/libaurisysdemo.so|8c1ea8a3f0a96927fe978eeeb22302be3ddaa7f4
+vendor/lib64/libawinicsmartpaparse.so|82b778fd6e68b65803a306c6eaa3a4d6e6fd938d
+vendor/lib64/libbessound_hd_mtk_vendor.so|8467486a3ef641d23c2ad809f8e8640dd9cad42c
+vendor/lib64/libblisrc32_vendor.so|3d2ff40c460944eb9cff03e47305b6f29f4a1ec2
+vendor/lib64/libcvsd_mtk.so|5f5e18fe14b753dbb95e93f6c485e42c7c779b9f
+vendor/lib64/libmsbc_mtk.so|e94f9a7b1f35edec8e29b108cc2db407834fca4c
+vendor/lib64/libmtklimiter_vendor.so|9958f52df47cbc90b1992626c0f64be0baa953fe
+vendor/lib64/libmtkshifter_vendor.so|13147ec2d406c3d982ee523937fa11cba568874f
+vendor/lib64/libmtkspparser.so|03447b46125f04be11ea79b4cc3e2f0519b6bea0
+vendor/lib64/libnxp_extamp_intf.so|5f90f4f2465efba0f066024e53f134482ae8370a
+vendor/lib64/librt_extamp_intf.so|4d84c3ae86bd9cec9a82ab3d40ebb4b5dd8a4e5e
+vendor/lib64/libspeech_enh_lib.so;FIX_SONAME|e7cb9a2232698f5366732d6219b2be9642ed4f5f
+vendor/lib64/libspeechparser_vendor.so|47400ce5cb613c5be347d6ce0419154bc0869616
+vendor/lib64/libvow_ap_test_aa.so|018b6f4dfdd65c995a4e40e126fd813ee954f6d8
+vendor/lib64/libvow_ap_test_dd.so|98705402a15aa34a6ffa759f7f94edc5e635e457
+vendor/lib64/libvow_ap_test_ha.so|44410e4874a79b6fcf5d5a6f77febdcaf266ae52
+vendor/lib64/libvow_ap_test_hh.so|15feb7f51f4a1e520ac0230fdbb4f3cc7e0bdb40
+vendor/lib64/libvow_ap_test_nn.so|860a1ca1b62362d993ef476938181dd432ae2c3d
+vendor/lib64/libvow_ap_test_trip_aa.so|55969e55af118df4dda48b0b0348cf48ca869dbc
+vendor/lib64/libvow_ap_test_trip_dd.so|5dea03ce852bd1a8afd8b271fc90ded5079afb4d
+vendor/lib64/libvow_ap_test_trip_ha.so|7966f3ffa7f42215f1c82ebc9dbc97a2270f9542
+vendor/lib64/libvow_ap_test_trip_hh.so|ff3bc67a8b68e5e4ba5c45844fbd3713e3e2f6db
+vendor/lib64/libvow_ap_test_trip_nn.so|98937973e039ad9afe051edfbfbba75f5ca9ce8f
+vendor/lib64/libvow_ap_test_vaca_aa.so|8ac4b7d9a775d19983d62db54687b895dbed50c4
+vendor/lib64/libvow_ap_test_vaca_dd.so|3779f7e26befad153bf571828002417e3d5ba6a6
+vendor/lib64/libvow_ap_test_vaca_ha.so|be431e9898044ed6a7b83bdbb65114f365832534
+vendor/lib64/libvow_ap_test_vaca_hh.so|5e2b1d5ad079ee460de66a7497b29302c50c11f3
+vendor/lib64/libvow_ap_test_vaca_nn.so|e2cdc6ca5d2b1afb454a44997d24c0814ecbfbf4
+vendor/lib64/libvow_comp_test.so|48fef04edbc8a672b3a82ea6fd7b07100e967eb6
+vendor/lib64/motorola.hardware.audio.radar2-V1-ndk.so|adb6d79712ea3b5e19020aef3651a38da316ec6c
 
 # Audio Configs
 vendor/etc/audio_param/BtInfo_AudioParam.xml
@@ -69,7 +108,6 @@ vendor/etc/audio_param/RingbackVolUI_AudioParam.xml
 vendor/etc/audio_param/RingbackVolUI_ParamUnitDesc.xml
 vendor/etc/audio_param/RingbackVol_ParamUnitDesc.xml
 vendor/etc/audio_param/SmartPa_AudioParam.xml
-vendor/etc/audio_param/SmartPa_ParamUnitDesc.xml
 vendor/etc/audio_param/SoundEnhancement_AudioParam.xml
 vendor/etc/audio_param/SoundEnhancement_ParamUnitDesc.xml
 vendor/etc/audio_param/SpeechDMNR_ParamUnitDesc.xml
@@ -130,6 +168,36 @@ vendor/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml
 vendor/etc/audio_param/Volume_AudioParam.xml
 vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
+# Audio Configs - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/etc/aualgo/aualgo_arp.conf|8053975bc2b9607305c7fdcfc0df3c9052f714ee
+vendor/etc/aualgo/aualgo_azp.conf|4f57d7cf1fcc5937b06996e3a1d652429793c32f
+vendor/etc/audio_em.xml|0434ee3faea7c00fcde9e3db4b6bc1d53604abd1
+vendor/etc/audio_param/CRSVolUI_AudioParam.xml|9ebb395dbbe90ccd80cff221a6d4cc56b6510a69
+vendor/etc/audio_param/CRSVolUI_ParamUnitDesc.xml|af941e39aec3b50e557ce022a3e8eba2b03b139c
+vendor/etc/audio_param/CRSVol_AudioParam.xml|8edef9a70c248c3d69d494895ecc2d49d302ce4e
+vendor/etc/audio_param/CRSVol_ParamUnitDesc.xml|6259c180b5d9951b43c0b55b3e6218ceea13c35d
+vendor/etc/audio_param/Codec_AudioParam.xml|b20c94fa2bc1eb22deaef717f452a6a6aaa2fd79
+vendor/etc/audio_param/Codec_ParamUnitDesc.xml|f082df8fcd868bb1652348a5fee817ea820fcfee
+vendor/etc/audio_param/Power_AudioParam.xml|6853631c3ee690bfb9f212b18e88748e7c5e28bc
+vendor/etc/audio_param/Power_ParamUnitDesc.xml|df42a3180dee5e5bd9f5fdefe67cbe1a966fd302
+vendor/etc/audio_param/RecordGainBoost_AudioParam.xml|ed5ca37f742e47a02c5d0e24eb7866c5e58ff70a
+vendor/etc/audio_param/RecordGainBoost_ParamUnitDesc.xml|b852129ddc7abe94ff4a337afda114df84aab2d9
+vendor/etc/audio_param/SpeechAcousticShock_AudioParam.xml|c7839787221f3bc160702c1ecb07ef1d39a63083
+vendor/etc/audio_param/SpeechAcousticShock_ParamUnitDesc.xml|e6aa0c0630a788a71c99935c6972403d3b036ac2
+vendor/etc/audio_param/SpeechGainBoost_AudioParam.xml|ed5ca37f742e47a02c5d0e24eb7866c5e58ff70a
+vendor/etc/audio_param/SpeechGainBoost_ParamUnitDesc.xml|964e223b7d0d08168c9bbc957440fc2a82b53ec3
+vendor/etc/audio_param/VoIPv2GainBoost_AudioParam.xml|ed5ca37f742e47a02c5d0e24eb7866c5e58ff70a
+vendor/etc/audio_param/VoIPv2GainBoost_ParamUnitDesc.xml|def9af5a5d5c9e4d78966b1152acdb3ce2269b67
+vendor/etc/audio_param/VoWCommonSetting_AudioParam.xml|e56d33ae7032ed1e878f81ec1808d2aca773b6f9
+vendor/etc/audio_param/VoWCommonSetting_ParamUnitDesc.xml|d93bc0aff49a84d826507f429556f9f9e0cb67c5
+vendor/etc/audio_param/VoWCompatibilityCode_AudioParam.xml|8ac41f54e769337b4ee52e12d28cc35666b33cb4
+vendor/etc/audio_param/VoWCompatibilityCode_ParamUnitDesc.xml|e6dfe1e664eab2926ce05b6fdf846c9b4d794c0b
+vendor/etc/aurisys_config.xml|15eae9eab839de7f8ec113a2c8b459e6ae451c8b
+vendor/etc/aurisys_config_hifi3_B100.xml|ec6e82cc103aa42684207114960985eb88a76708
+vendor/etc/aurisys_config_rv.xml|aab8dec4350e3d3ce5815b9ad189a50b4fa8adfa
+vendor/etc/smartpa_param/AW_DSP.bin|16398adff4312813ce33403a8d92f1a1046fa75e
+vendor/etc/smartpa_param_b/AW_DSP.bin|9d2eb2774f6b87d47126a2b875321bd8d92fe02e
+
 # Audio (Dolby)
 vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
 vendor/etc/dolby/dax-default.xml
@@ -162,12 +230,17 @@ vendor/lib64/libbluetooth_mtk.so|54273e2e5f9478962e06b25984e0cb3059e39824
 vendor/lib64/libbluetooth_mtk_pure.so|571485c24d4cdeeba4db6f355215eb8fac4765e2
 vendor/lib64/libbt-vendor.so|f2375f0d42715ae9aba5c3b6629fa001b6a2c295
 
+# Bluetooth (A2DP) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/etc/vintf/manifest/bluetooth_audio.xml:vendor/etc/vintf/manifest/bluetooth_audio_mtk.xml|bf2e655376c476bfc2e5687715d0cbd23b66f882
+vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so|b022c4b4891f25d830c722362598b4a524f46c0f
+vendor/lib64/libbluetooth_audio_session_aidl_mtk.so|6b733e32945492f9e65dbde6316176a46c56b84e
+
 # Bluetooth (firmware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
 vendor/firmware/soc3_0_ram_bt_1a_1_hdr.bin|874f00097811d98edaf141d02ab57e706443af0c
 
 # Camera
 vendor/lib/libbwc.so
-vendor/lib64/libbwc.so
+vendor/lib64/libbwc.so|8a1f902a912c04403340aae52640f78cee125f73
 
 # Connectivity
 vendor/bin/conninfra_loader
