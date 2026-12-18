@@ -475,6 +475,7 @@ vendor/lib64/hw/vendor.mediatek.hardware.nvram-impl.so|b2a2d684bbb456d09cd5863c9
 vendor/lib64/libconnfem.so|38cb19d14f25ef95e9fedb688ec9857e57ea8e07
 vendor/lib64/libcustom_nvram.so|fac8a808e9827126a297dc5a9dccc66ac6c24171
 vendor/lib64/libfile_op.so|16db5b9ffe2f7f08a3941de93f3c45af3972b733
+vendor/lib64/libhwm.so|183c00012bbcc5affb53254b5669334a759b4e3d
 vendor/lib64/libnvram.so|ccee308af82cfa93cd300b81d57cd8ecabee150b
 vendor/lib64/libnvram_sec.so|3f9d54f5a8a6f4a93eccf71597b91eb31f79e5be
 vendor/lib64/vendor.mediatek.hardware.nvram-V1-ndk.so|f207d2a12d1c4b2825f602b8abe55cf7514ae6a5
@@ -763,7 +764,6 @@ vendor/etc/elliptic_sensor.xml
 vendor/firmware/remoteproc_scp
 vendor/lib64/hw/sensors.elliptic.so:vendor/lib64/hw/sensors.elliptic@2.0.so
 vendor/lib64/libhfmanager.so
-vendor/lib64/libhwm.so
 vendor/lib64/libksensor.so
 vendor/lib64/libnotifyaudiohal.so;FIX_SONAME
 
