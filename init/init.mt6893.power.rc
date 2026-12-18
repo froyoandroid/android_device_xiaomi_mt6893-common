@@ -127,3 +127,6 @@ service vendor.hwcomposer-2-3 /vendor/bin/hw/android.hardware.graphics.composer@
     capabilities SYS_NICE
     onrestart restart surfaceflinger
     task_profiles ProcessCapacityHigh HighPerformance
+
+    # Keep Vproc/Vproc_sram powered through MCDI cluster and mcusys off
+    write /proc/mtk_lpm/cpuidle/control/buck_mode 0
