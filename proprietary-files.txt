@@ -460,25 +460,24 @@ vendor/etc/libnfc-nci.conf
 vendor/firmware/st21nfc_fw.bin
 
 # NVRAM
-vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
-vendor/bin/nvram_daemon
-vendor/etc/init/nvram_daemon.rc
-vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
 vendor/lib/libconnfem.so
 vendor/lib/libcustom_nvram.so
 vendor/lib/libfile_op.so
 vendor/lib/libnvram.so
 vendor/lib/libnvram_sec.so
-vendor/lib/vendor.mediatek.hardware.nvram@1.0.so
-vendor/lib/vendor.mediatek.hardware.nvram@1.1.so
-vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
-vendor/lib64/libconnfem.so
-vendor/lib64/libcustom_nvram.so
-vendor/lib64/libfile_op.so
-vendor/lib64/libnvram.so
-vendor/lib64/libnvram_sec.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
+
+# NVRAM - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/bin/hw/vendor.mediatek.hardware.nvram-service|3db1494588bd060c2c639b13d87fd3ff078c4924
+vendor/bin/nvram_daemon|983e0a87defa20ec846718f23f4e82cb1fe5ea16
+vendor/etc/init/nvram_daemon.rc|02c739c622f871b7ec801755f64d063eee91ba77
+vendor/etc/init/vendor.mediatek.hardware.nvram-sevice.rc|e51b11b2212ee3b30752e92adf4bf32bd619c855
+vendor/lib64/hw/vendor.mediatek.hardware.nvram-impl.so|b2a2d684bbb456d09cd5863c9c909f7a73aee63f
+vendor/lib64/libconnfem.so|38cb19d14f25ef95e9fedb688ec9857e57ea8e07
+vendor/lib64/libcustom_nvram.so|fac8a808e9827126a297dc5a9dccc66ac6c24171
+vendor/lib64/libfile_op.so|16db5b9ffe2f7f08a3941de93f3c45af3972b733
+vendor/lib64/libnvram.so|ccee308af82cfa93cd300b81d57cd8ecabee150b
+vendor/lib64/libnvram_sec.so|3f9d54f5a8a6f4a93eccf71597b91eb31f79e5be
+vendor/lib64/vendor.mediatek.hardware.nvram-V1-ndk.so|f207d2a12d1c4b2825f602b8abe55cf7514ae6a5
 
 # Power
 vendor/lib64/vendor.mediatek.hardware.power@2.0.so
