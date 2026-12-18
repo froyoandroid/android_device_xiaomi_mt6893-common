@@ -171,6 +171,15 @@
 /dev/dma_heap/mtk_prot_region-aligned      0444   system     system
 /dev/dma_heap/mtk_prot_region-uncached      0444   system     system
 /dev/dma_heap/mtk_svp_region-uncached       0444   system     system
+/dev/dma_heap/mtk_svp_region                0444   system     system
+/dev/dma_heap/mtk_svp_region-aligned        0444   system     system
+/dev/dma_heap/mtk_svp_page-uncached         0444   system     system
+/dev/dma_heap/mtk_prot_page-uncached        0444   system     system
+/dev/dma_heap/mtk_2d_fr_region              0444   system     system
+/dev/dma_heap/mtk_2d_fr_region-aligned      0444   system     system
+/dev/dma_heap/mtk_wfd_region                0444   system     system
+/dev/dma_heap/mtk_wfd_region-aligned        0444   system     system
+/dev/dma_heap/mtk_wfd_page-uncached         0444   system     system
 
 #touch
 /dev/touch                0660   root       system
