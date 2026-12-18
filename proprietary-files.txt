@@ -755,6 +755,10 @@ vendor/lib/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 
+# Secure element - from TheMuppets proprietary_vendor_motorola_lyriq
+vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek|84b19a1f878dc4bf4a870b4f74bcda2e9113f376
+vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc|0c6f07a2b8522a52e23d3a20151c0360a7c441c6
+
 # Sensors
 vendor/etc/elliptic_sensor.xml
 vendor/firmware/remoteproc_scp
