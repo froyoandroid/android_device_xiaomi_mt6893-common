@@ -1,0 +1,18 @@
+# cs35l41-cal: one-shot vendor helper that writes the factory CS35L41 speaker calibration
+# from /mnt/vendor/persist/audio/cs35l41_cal.bin into the wm_adsp "DSP1 Protection cd" ALSA
+# controls.
+type vendor_cs35l41_cal, domain;
+type vendor_cs35l41_cal_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_cs35l41_cal)
+
+# /mnt/vendor (mnt_vendor_file) -> /mnt/vendor/persist (persist_data_file)
+# -> audio/cs35l41_cal.bin (vendor_persist_audio_file)
+allow vendor_cs35l41_cal mnt_vendor_file:dir search;
+allow vendor_cs35l41_cal persist_data_file:dir search;
+allow vendor_cs35l41_cal vendor_persist_audio_file:dir search;
+allow vendor_cs35l41_cal vendor_persist_audio_file:file { open read };
+
+# tinyalsa mixer_open(): open("/dev/snd/controlC<n>", O_RDWR) + SNDRV_CTL_IOCTL_* on each card
+allow vendor_cs35l41_cal audio_device:dir search;
+allow vendor_cs35l41_cal audio_device:chr_file { open read write ioctl };

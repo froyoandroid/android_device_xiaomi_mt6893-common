@@ -863,7 +863,6 @@ vendor/firmware/remoteproc_scp
 vendor/lib64/hw/sensors.elliptic.so:vendor/lib64/hw/sensors.elliptic@2.0.so
 vendor/lib64/libhfmanager.so
 vendor/lib64/libksensor.so
-vendor/lib64/libnotifyaudiohal.so;FIX_SONAME
 
 # Sotor
 vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service

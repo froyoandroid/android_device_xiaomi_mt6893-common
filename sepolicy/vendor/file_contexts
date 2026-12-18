@@ -1,3 +1,9 @@
+# Audio
+/(vendor|system/vendor)/bin/cs35l41-cal                                                                u:object_r:vendor_cs35l41_cal_exec:s0
+/(vendor|system/vendor)/bin/ultrasound-ctl                                                             u:object_r:vendor_ultrasound_ctl_exec:s0
+/dev/socket/vendor_ultrasound_ctl                                                                      u:object_r:vendor_ultrasound_ctl_socket:s0
+/mnt/vendor/persist/audio(/.*)?                                                                        u:object_r:vendor_persist_audio_file:s0
+
 # Batterysecret
 /(vendor|system/vendor)/bin/batterysecret                                                              u:object_r:vendor_batterysecret_exec:s0
 

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ultrasound-ctl configuration.
+  Every value below is the stock MIUI V14.0.6.0.TKPMIXM vendor/lib64/hw/audio.primary.mt6893.so behaviour, decoded with
+  Ghidra 12.2 (Ghidra address = ELF vaddr + 0x100000). Mixer path names
+  refer to /vendor/etc/audio_device.xml (the kctls and their values live there, not here); timing parameters come from
+  /vendor/etc/audio_param/Ultrasound_AudioParam.xml (stock loadUltrasoundParam 0x246194).
+-->
+<ultrasound_ctl>
+    <!-- Mixer paths and card (audio_device.xml) -->
+    <param name="audio_device_xml" value="/vendor/etc/audio_device.xml" />
+    <!-- UltrasoundUsecaseTable[0].name, static init 0x244e54; speaker variant used by setEngineMode 0x24a808 -->
+    <param name="usecase" value="ultrasound-proximity" />
+    <param name="usecase_speaker" value="ultrasound-proximity-speaker" />
+    <!-- startInternal 0x24a010/0x24a03c (getOutputTurnOnSeq "PLAYBACK7"), stopInternal 0x24ac14/0x24ac64 -->
+    <param name="path_playback" value="PLAYBACK7_TO_ADDA_DL" />
+    <param name="path_playback_2in1" value="PLAYBACK7_TO_I2S3" />
+    <param name="path_capture" value="ADDA_TO_CAPTURE5" />
+ <!-- Route policy: "hal" = run only while the HAL-owned earpiece route is up (never write it)
+         "own" = stock out-of-call behaviour, the controller applies route_output/own_input itself. -->
+    <param name="route_policy" value="hal" />
+    <param name="route_output" value="receiver_output" />
+    <param name="route_block" value="headphone_output" />
+    <param name="own_input" value="builtin_Mic_Mic1" />
+
+    <!-- UltrasoundUsecaseTable[0] UltrasoundDeviceConfig (0x244e54): period_ms 10, rate_in 48000, rate_out 48000,
+         ch_in 2, ch_out 2, target_out_channel 0; formats 0 = S16_LE (open 0x248d8c param_config words 4/5) -->
+    <param name="period_ms" value="10" />
+    <param name="rate_in" value="48000" />
+    <param name="rate_out" value="48000" />
+    <param name="channels_in" value="2" />
+    <param name="channels_out" value="2" />
+    <param name="format_in" value="0" />
+    <param name="format_out" value="0" />
+    <param name="target_out_channel" value="0" />
+
+    <!-- PCMs by /proc/asound/pcm name (keypcmCapture5 / keypcmPlayback7 / keypcmUltra, startInternal 0x24a140..0x24a3d4).
+         Flags: Capture_5 0x1000000b = PCM_IN|PCM_MMAP|PCM_NOIRQ|PCM_MONOTONIC (0x24a19c), Playback_7 0xb (0x24a1ac),
+         SCP_ULTRA_Playback 0x8 = PCM_OUT|PCM_MONOTONIC (0x24a440). Configs: capture {ch_in, rate_in, period_ms*rate_in/1000,
+         2}, playback {2, rate_out, 0x400, 2} (0x24a704..0x24a730), ultra {ch_in, rate_in, period_ms*rate_in/1000, 2};
+         start_threshold 0, stop_threshold 0xffffffff, S16_LE on all three. -->
+    <param name="pcm_capture" value="Capture_5" />
+    <param name="pcm_capture_flags" value="0x1000000b" />
+    <param name="pcm_playback" value="Playback_7" />
+    <param name="pcm_playback_flags" value="0xb" />
+    <param name="pcm_playback_channels" value="2" />
+    <param name="pcm_playback_period_size" value="1024" />
+    <param name="pcm_ultra" value="SCP_ULTRA_Playback" />
+    <param name="pcm_ultra_flags" value="0x8" />
+    <param name="pcm_period_count" value="2" />
+    <param name="pcm_stop_threshold" value="0xffffffff" />
+
+    <!-- Kernel controls (mtk-scp-ultra-platform-driver.c, elliptic_mixer_controls.c) -->
+    <param name="ctl_param_config" value="mtk_scp_ultra_param_config" />
+    <param name="ctl_gain_config" value="mtk_scp_ultra_gain_config" />
+    <param name="ctl_engine_state" value="mtk_scp_ultra_engine_state" />
+    <param name="ctl_rx_port" value="Ultrasound Rx Port" />
+    <param name="ctl_suspend" value="Ultrasound Suspend" />
+    <param name="ctl_rampdown" value="Ultrasound RampDown" />
+    <param name="ctl_custom_setting_1" value="Ultrasound Custom Setting 1" />
+    <!-- engine_state values written by the stock HAL: ON 0 (open 0x249130), START 1 (0x24a4cc), STOP 2 (0x24a9d8),
+         OFF 3 (closeInternal); = SCP_ULTRA_STATE_* of the kernel driver -->
+    <param name="engine_on" value="0" />
+    <param name="engine_start" value="1" />
+    <param name="engine_stop" value="2" />
+    <param name="engine_off" value="3" />
+    <!-- Custom Setting 1: 2 for AUDIO_DEVICE_IN_BUILTIN_MIC (0x24a1f0..0x24a20c, the default input of
+         beforePhoneCallRouting 0x247f58), 1 otherwise -->
+    <param name="custom_setting_1_builtin_mic" value="2" />
+ <!-- Analog gains: stock computes them from its MTK gain tables (updateAnalogGain 0x2469d8).
+         Not shipped: add mic_gain / receiver_gain params to send mtk_scp_ultra_gain_config. -->
+
+    <!-- Ultrasound_AudioParam.xml: ParamTree path -> param_id, then 2in1_speaker / ultrasound_rampdown_delay /
+         delay_start_duration / mute_duration (loadUltrasoundParam 0x246194, offsets 0x38c..0x398) -->
+    <param name="audio_param_xml" value="/vendor/etc/audio_param/Ultrasound_AudioParam.xml" />
+    <param name="audio_param_path" value="Common" />
+
+    <!-- acquire_wake_lock(PARTIAL_WAKE_LOCK) while a usecase is enabled (EnableEngineAndUsecase 0x2454e0) -->
+    <param name="wake_lock" value="ultrasound_ctl" />
+</ultrasound_ctl>

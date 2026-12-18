@@ -1,7 +1,5 @@
-# Elliptic ultrasound proximity talks to the audio HAL
-hal_client_domain(hal_sensors_default, hal_audio)
-binder_call(hal_sensors_default, hal_audio_default)
-allow hal_sensors_default hal_audio_hwservice:hwservice_manager find;
-
-# /dev/elliptic[0-1]
+# Elliptic ultrasound proximity sub-HAL (sensors.elliptic@2.0.so): the sub-HAL reads/writes
+# /dev/elliptic[0-1]; libnotifyaudiohal.so forwards its "key=value" requests to the
+# ultrasound-ctl daemon over the vendor_ultrasound_ctl init socket.
 allow hal_sensors_default vendor_elliptic_device:chr_file rw_file_perms;
+unix_socket_connect(hal_sensors_default, vendor_ultrasound_ctl, vendor_ultrasound_ctl)

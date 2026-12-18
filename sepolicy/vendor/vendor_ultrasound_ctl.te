@@ -1,0 +1,26 @@
+# ultrasound-ctl: tinyalsa controller of the SCP ultrasound engine for the Elliptic
+# proximity sub-HAL. A plain domain, not a HAL server: system/sepolicy private/hal_audio.te
+# forbids audio_device to every halserverdomain except hal_audio_server/hal_omx_server.
+type vendor_ultrasound_ctl, domain;
+type vendor_ultrasound_ctl_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_ultrasound_ctl)
+
+# requests from libnotifyaudiohal.so in the sensors Multi-HAL (init socket vendor_ultrasound_ctl)
+allow vendor_ultrasound_ctl self:unix_stream_socket { accept listen read write getattr setopt shutdown };
+
+# tinyalsa: /dev/snd/controlC<n> (mixer, events) and pcmC<n>D<d>p/c (Playback_7, Capture_5, SCP_ULTRA_Playback)
+allow vendor_ultrasound_ctl audio_device:dir r_dir_perms;
+allow vendor_ultrasound_ctl audio_device:chr_file rw_file_perms;
+
+# card / PCM lookup by name: /proc/asound/cards, /proc/asound/pcm
+allow vendor_ultrasound_ctl proc_asound:dir r_dir_perms;
+allow vendor_ultrasound_ctl proc_asound:file r_file_perms;
+
+# /vendor/etc/ultrasound_ctl.xml, audio_device.xml, audio_param/Ultrasound_AudioParam.xml
+allow vendor_ultrasound_ctl vendor_configs_file:dir r_dir_perms;
+allow vendor_ultrasound_ctl vendor_configs_file:file r_file_perms;
+
+# partial wake lock while the usecase is enabled (stock acquire_wake_lock); rc grants BLOCK_SUSPEND
+allow vendor_ultrasound_ctl sysfs_wake_lock:file rw_file_perms;
+allow vendor_ultrasound_ctl self:global_capability2_class_set block_suspend;

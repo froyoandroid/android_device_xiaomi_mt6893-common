@@ -1,0 +1,21 @@
+# cs35l41-cal: apply the factory CS35L41 speaker calibration.
+
+on post-fs-data
+    # Stock init.mt6893.rc L203 mode/owner. The factory file comes from MIUI (persist survives ROM
+    # flashes); nothing writes it on this build. restorecon gives files created under
+    # MIUI the vendor_persist_audio_file label.
+    mkdir /mnt/vendor/persist/audio 0755 system system
+    restorecon_recursive /mnt/vendor/persist/audio
+
+service vendor.cs35l41-cal /vendor/bin/cs35l41-cal
+    user system
+    group audio
+    disabled
+    oneshot
+
+# The lyriq AIDL audio HAL (vendor.audio-hal-aidl, prebuilt) sets no property after the
+# audio_device.xml preload, so start on its running state; the helper itself waits (bounded)
+# for the DSP1 Protection controls, which wm_adsp adds after the firmware load. A HAL restart
+# runs it again; rewriting the same values is a no-op in cs_dsp.
+on property:init.svc.vendor.audio-hal-aidl=running
+    start vendor.cs35l41-cal

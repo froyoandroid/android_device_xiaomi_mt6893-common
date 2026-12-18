@@ -1,0 +1,49 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Elliptic ultrasound proximity on the lyriq AIDL audio HAL:
+// - libnotifyaudiohal: source replacement for the stock HIDL libnotifyaudiohal.so loaded by the stock
+//   sensors.elliptic@2.0.so sub-HAL; same two C exports, forwards "key=value" to ultrasound-ctl.
+// - ultrasound-ctl: tinyalsa controller for the SCP ultrasound engine (stock UltrasoundOutOfCallController
+//   sequence). A separate daemon because system/sepolicy forbids HAL servers other than audio/omx to open
+//   audio_device (private/hal_audio.te neverallow).
+
+cc_library_shared {
+    name: "libnotifyaudiohal",
+    vendor: true,
+    srcs: ["notify.cpp"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    version_script: "libnotifyaudiohal.map.txt",
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+}
+
+cc_binary {
+    name: "ultrasound-ctl",
+    vendor: true,
+    srcs: ["ultrasound_ctl.c"],
+    init_rc: ["ultrasound_ctl.rc"],
+    shared_libs: [
+        "libcutils",
+        "libexpat",
+        "liblog",
+        "libtinyalsa",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+prebuilt_etc {
+    name: "ultrasound_ctl.xml",
+    vendor: true,
+    src: "ultrasound_ctl.xml",
+}

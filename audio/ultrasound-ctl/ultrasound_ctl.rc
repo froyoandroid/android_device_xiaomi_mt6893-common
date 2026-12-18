@@ -1,0 +1,11 @@
+# ultrasound-ctl: SCP ultrasound engine controller for the Elliptic proximity sub-HAL,
+# group audio: /dev/snd/* is 0660 system audio (system/core ueventd.rc); wakelock + BLOCK_SUSPEND: the stock
+# HAL held a partial wake lock while the usecase was enabled. The sensors Multi-HAL (libnotifyaudiohal.so)
+# connects to the socket; it is system:system like the multihal service (user system).
+service vendor.ultrasound-ctl /vendor/bin/ultrasound-ctl
+    class hal
+    user system
+    group system audio wakelock
+    capabilities BLOCK_SUSPEND
+    socket vendor_ultrasound_ctl seqpacket 0660 system system
+    task_profiles ServiceCapacityLow

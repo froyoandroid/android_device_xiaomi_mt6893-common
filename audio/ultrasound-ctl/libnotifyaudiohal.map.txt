@@ -1,0 +1,8 @@
+# Exported ABI = the two C symbols of the stock libnotifyaudiohal.so that sensors.elliptic@2.0.so imports.
+{
+  global:
+    elliptic_notify_audio_hal;
+    elliptic_ultrasound_supported;
+  local:
+    *;
+};

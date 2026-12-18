@@ -24,8 +24,14 @@ type sysfs_haptic, fs_type, sysfs_type;
 # fstatfs(dma_buf_fd) (the DMA_BUF_MAGIC validation the GPU/media stack runs per frame) is denied.
 type dmabuf_fs, fs_type;
 
+# CS35L41 factory speaker calibration (/mnt/vendor/persist/audio)
+type vendor_persist_audio_file, file_type, data_file_type;
+
 # Sensors (Elliptic ultrasound proximity)
 type vendor_elliptic_device, dev_type;
+
+# ultrasound-ctl control socket
+type vendor_ultrasound_ctl_socket, file_type;
 
 # MiTEE firmware partition (mitee.img;AB, written by update_engine on A/B OTA)
 type mitee_block_device, dev_type;

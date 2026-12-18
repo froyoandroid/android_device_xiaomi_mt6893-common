@@ -95,6 +95,12 @@ PRODUCT_PACKAGES += \
     LunarisDolby \
     MtkInCallService
 
+PRODUCT_PACKAGES += \
+    cs35l41-cal \
+    libnotifyaudiohal \
+    ultrasound-ctl \
+    ultrasound_ctl.xml
+
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc) \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_a2dp_offload_disabled.xml \

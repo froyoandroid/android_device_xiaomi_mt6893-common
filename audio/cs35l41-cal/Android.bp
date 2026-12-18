@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// CS35L41 factory calibration helper:
+// writes CAL_R / CAL_STATUS / CAL_CHECKSUM from /mnt/vendor/persist/audio/cs35l41_cal.bin
+// into the "DSP1 Protection cd" and "RCV DSP1 Protection cd" wm_adsp controls.
+
+cc_binary {
+    name: "cs35l41-cal",
+    vendor: true,
+    srcs: ["cs35l41_cal.c"],
+    init_rc: ["cs35l41_cal.rc"],
+    shared_libs: [
+        "liblog",
+        "libtinyalsa",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
