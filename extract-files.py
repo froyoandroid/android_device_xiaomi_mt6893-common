@@ -83,6 +83,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/init/microtrust.rc': blob_fixup()
         .regex_replace('/sys/bus/platform/devices/utos/', '/sys/bus/platform/devices/soc:utos/'),
 
+    # Start the soter HAL on demand through hwservicemanager.
+    'vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc': blob_fixup()
+        .regex_replace('    group system\n',
+                       '    group system\n'
+                       '    interface vendor.microtrust.hardware.soter@1.0::ISoter default\n'
+                       '    disabled\n'),
+
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
 

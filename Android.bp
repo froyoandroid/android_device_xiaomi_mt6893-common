@@ -25,3 +25,13 @@ cc_library_shared {
         "liblog",
     ],
 }
+
+// The soter rc declares its HIDL interface for on-demand start, and
+// host_init_verifier only accepts interfaces from hidl_interface or
+// prebuilt_hidl_interfaces modules. The interface ships as a blob.
+prebuilt_hidl_interfaces {
+    name: "hidl_vendor_microtrust_hardware_soter_interface",
+    interfaces: [
+        "vendor.microtrust.hardware.soter@1.0::ISoter",
+    ],
+}
