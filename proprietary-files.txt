@@ -745,12 +745,10 @@ vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendo
 vendor/etc/elliptic_sensor.xml
 vendor/firmware/remoteproc_scp
 vendor/lib64/hw/sensors.elliptic.so:vendor/lib64/hw/sensors.elliptic@2.0.so
-vendor/lib64/hw/sensors.mt6893.so
 vendor/lib64/libhfmanager.so
 vendor/lib64/libhwm.so
 vendor/lib64/libksensor.so
 vendor/lib64/libnotifyaudiohal.so;FIX_SONAME
-vendor/lib64/libsensor_custom.so
 
 # Sotor
 vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service
