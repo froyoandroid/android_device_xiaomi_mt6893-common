@@ -48,7 +48,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libOpenCL.so': blob_fixup()
         .binary_regex_replace(b'/system/vendor/lib64/egl/libGLES_mali.so', b'/system/vendor/lib64/egl/libGLESr32p1.so'),
 
-    ('vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron', 'vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so'): blob_fixup()
+    ('vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron', 'vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so'): blob_fixup()
         .add_needed('libbase_shim.so'),
 
     'vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml': blob_fixup()
@@ -89,9 +89,6 @@ blob_fixups: blob_fixups_user_type = {
                        '    group system\n'
                        '    interface vendor.microtrust.hardware.soter@1.0::ISoter default\n'
                        '    disabled\n'),
-
-    'vendor/bin/hw/mtkfusionrild': blob_fixup()
-        .add_needed('libutils-v32.so'),
 
     'vendor/lib/librt_extamp_intf.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
