@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -193,8 +195,15 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/soundfx/libswdapaidl.so',
         'vendor/lib64/soundfx/libswgamedapaidl.so',
     ): blob_fixup()
-        .replace_needed('android.hardware.audio.effect-V3-ndk.so', 'android.hardware.audio.effect-V2-ndk.so')
-        .replace_needed('android.media.audio.common.types-V4-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
+        .replace_needed('libaudio_aidl_conversion_common_ndk_prebuilt.so', 'libaudio_aidl_conversion_common_ndk_prebuilt-v4.so'),
+    (
+        'vendor/lib64/soundfx/libswdapaidl.so',
+        'vendor/lib64/soundfx/libswgamedapaidl.so',
+    ): blob_fixup()
+        .binary_regex_replace(
+            re.escape(bytes.fromhex('fd7bbda9f50b00f9f44f02a9fd030091020c40f901200091044040f903e00191')),
+            bytes.fromhex('20008052c0035fd6f44f02a9fd030091020c40f901200091044040f903e00191'),
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
