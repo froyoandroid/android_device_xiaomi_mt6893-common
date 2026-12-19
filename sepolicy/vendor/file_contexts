@@ -127,3 +127,7 @@
 
 # Relocated from /data/vendor_de/md (AOSP 14+ vold.te neverallow on vendor_userdir_file)
 /data/vendor/md(/.*)?                                                                                  u:object_r:data_vendor_de_md_file:s0
+
+# libpqhdrmetaparser and libsdrparser link the renamed libmml-v35; both sit in
+# the GLES closure through libgpu_aux and libdpframework.
+/vendor/lib(64)?/libmml-v35\.so    u:object_r:same_process_hal_file:s0
