@@ -188,6 +188,13 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libdpframework-mms.so': blob_fixup()
         .replace_needed('libaiselector.so', 'libaiselector-mms.so'),
 
+    (
+        'vendor/lib64/soundfx/libdlbvolaidl.so',
+        'vendor/lib64/soundfx/libswdapaidl.so',
+        'vendor/lib64/soundfx/libswgamedapaidl.so',
+    ): blob_fixup()
+        .replace_needed('android.hardware.audio.effect-V3-ndk.so', 'android.hardware.audio.effect-V2-ndk.so')
+        .replace_needed('android.media.audio.common.types-V4-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
