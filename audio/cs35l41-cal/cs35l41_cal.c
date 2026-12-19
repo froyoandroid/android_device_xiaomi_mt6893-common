@@ -27,6 +27,13 @@
  * cs35l41 regmap (val_format_endian = REGMAP_ENDIAN_BIG, cs35l41-lib.c).
  *
  * No re-calibration: the factory file is only read.
+ *
+ * The amp gain is set here too. The stock audio_device.xml preload sets
+ * "Analog PCM Volume" 17 (bottom) and "RCV Analog PCM Volume" 16 (top), but on
+ * this build both read back 0 (0.5 dB, the AMP_GAIN_CTRL reset value) once the
+ * amps are up, which leaves the speakers about 17 dB quiet. The value sticks
+ * once written after the controls exist (it survives DSP power-up and firmware
+ * reloads), so write it with the calibration.
  */
 
 #define LOG_TAG "cs35l41-cal"
@@ -72,6 +79,7 @@ struct amp {
     const char *label;  /* log only */
     const char *prefix; /* component name_prefix + " ", "" for none (chopin-audio.dtsi) */
     int32_t cal_r;
+    int gain; /* "Analog PCM Volume", stock audio_device.xml preload value */
 };
 
 static void sleep_ms(unsigned int ms) {
@@ -251,10 +259,32 @@ static int apply_amp(struct mixer *mixer, const struct amp *a) {
     return 0;
 }
 
+static int set_gain(struct mixer *mixer, const struct amp *a) {
+    char name[CTL_NAME_MAX];
+    struct mixer_ctl *ctl;
+    int ret;
+
+    snprintf(name, sizeof(name), "%sAnalog PCM Volume", a->prefix);
+    ctl = mixer_get_ctl_by_name(mixer, name);
+    if (!ctl) {
+        ALOGE("%s: control missing", name);
+        return -ENOENT;
+    }
+
+    ret = mixer_ctl_set_value(ctl, 0, a->gain);
+    if (ret < 0) {
+        ALOGE("%s = %d: write failed (%d, %s)", name, a->gain, ret, strerror(errno));
+        return ret;
+    }
+
+    ALOGI("%s amp: %s %d", a->label, name, mixer_ctl_get_value(ctl, 0));
+    return 0;
+}
+
 int main(void) {
     struct amp amps[2] = {
-            {.label = "left (bottom, @0x40)", .prefix = ""},
-            {.label = "right (top, @0x42)", .prefix = "RCV "},
+            {.label = "left (bottom, @0x40)", .prefix = "", .gain = 17},
+            {.label = "right (top, @0x42)", .prefix = "RCV ", .gain = 16},
     };
     struct mixer *mixer = NULL;
     unsigned int waited = 0;
@@ -278,6 +308,8 @@ int main(void) {
 
     for (int i = 0; i < 2; i++) {
         if (apply_amp(mixer, &amps[i]) < 0)
+            ret = 1;
+        if (set_gain(mixer, &amps[i]) < 0)
             ret = 1;
     }
 
