@@ -544,8 +544,6 @@ vendor/lib64/APUWareUtilsServer.so
 vendor/lib64/APUWareXrpServer_v2.so
 vendor/lib64/libOpenCL.so|e8814e2bafc5afb9d8d52a6db38f16ed892cdd31|382d616cc402e2e249d0b7c645307d8df082f45b
 vendor/lib64/libaiselector_cust.so
-vendor/lib64/libapu_mdw.so
-vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
 vendor/lib64/libapusys_edma.so
 vendor/lib64/libarmnn.so
@@ -562,9 +560,6 @@ vendor/lib64/libneuron_wrapper.so
 vendor/lib64/libneuropilot_hal_utils.so
 vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so;FIX_SONAME
 vendor/lib64/libvpu5.so
-vendor/lib64/mt6893/libneuron_platform.vpu.so;SYMLINK=vendor/lib64/libneuron_platform.vpu.so
-vendor/lib64/mt6893/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so
-vendor/lib64/mt6893/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so
 vendor/lib64/mt6893/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
@@ -573,6 +568,13 @@ vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 vendor/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
+
+# Neural Networks (runtime and APU middleware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/lib64/libapu_mdw.so|70598da1409f9df50c87cb5e6d7fb98fabb70cbd
+vendor/lib64/libapu_mdw_batch.so|d7ca0e604dcffec1e79b3f717a5d51a18a76224f
+vendor/lib64/mt6893/libneuron_platform.vpu.so;SYMLINK=vendor/lib64/libneuron_platform.vpu.so|392e26925bbe188abad351b11de4c32c36e732fe
+vendor/lib64/mt6893/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so|dee0076d7374b65eb020d4b3b8b26281fad777c4
+vendor/lib64/mt6893/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so|fdb7e28bd81f0e87c395343bb02ed2decb8a5902
 
 # NFC
 vendor/etc/libnfc-hal-st.conf
