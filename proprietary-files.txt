@@ -253,9 +253,7 @@ vendor/firmware/soc3_0_ram_mcu_1a_1_hdr.bin|4b2f1bf4f5fbee9ee8495024bddc0d5dc32e
 vendor/lib64/hw/consumerir.common.so
 
 # Display
-vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
 vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
-vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib/egl/egl.cfg
 vendor/lib64/egl/libGLES_meow.so
@@ -263,9 +261,6 @@ vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
 vendor/lib64/egl/libMEOW_qt.so
 vendor/lib64/egl/libMEOW_trace.so
-vendor/lib64/hw/hwcomposer.mt6893.so
-vendor/lib64/hw/mt6893/android.hardware.graphics.allocator@4.0-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
-vendor/lib64/hw/mt6893/android.hardware.graphics.mapper@4.0-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
@@ -276,26 +271,18 @@ vendor/lib64/libaal_mtk.so
 vendor/lib64/libaalservice.so
 vendor/lib64/libaispq.so
 vendor/lib64/libappgamepq.so
-vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdre.so
 vendor/lib64/libgamehdr.so
-vendor/lib64/libged.so
-vendor/lib64/libgpu_aux.so|158cbd27b1a6115c0427bf23835d68bb421c7e37
-vendor/lib64/libgralloc_extra.so|a5eec0b8b133525bac16fea98243fbaadfd5fb77
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/libhdrvideo.so
-vendor/lib64/libmml.so
 vendor/lib64/libpq_cust_base.so
 vendor/lib64/libpqframework.so
-vendor/lib64/libpqparamparser.so
 vendor/lib64/libscltm.so
 vendor/lib64/libudf.so
 vendor/lib64/mt6893/arm.graphics-V1-ndk_platform.so;SYMLINK=vendor/lib64/arm.graphics-V1-ndk_platform.so
 vendor/lib64/mt6893/arm.graphics-ndk_platform.so;SYMLINK=vendor/lib64/arm.graphics-ndk_platform.so
-vendor/lib64/mt6893/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/mt6893/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so
-vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.1.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.10.so
@@ -310,6 +297,37 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.6.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.7.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.8.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
+
+# Display (composer, gralloc) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
+vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+vendor/etc/cust_silky_brightness.xml
+vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
+vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
+vendor/etc/vintf/manifest/manifest_allocator.xml
+vendor/etc/vintf/manifest/manifest_hwcomposer.xml
+vendor/etc/vintf/manifest/mapper.mediatek.xml
+vendor/lib64/hw/hwcomposer.mt6893.so
+vendor/lib64/hw/mt6893/android.hardware.graphics.allocator-V2-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so
+vendor/lib64/hw/mt6893/mapper.mediatek.so;SYMLINK=vendor/lib64/hw/mapper.mediatek.so
+vendor/lib64/libaiselector.so
+vendor/lib64/libcomposer_ext.so
+vendor/lib64/libged.so
+vendor/lib64/libgpu_aux.so
+vendor/lib64/libgralloc_extra.so
+vendor/lib64/libpqxmlparser.so
+vendor/lib64/libsilkybrightnesscore.so
+vendor/lib64/mt6893/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
+vendor/lib64/mt6893/libmml.so;SYMLINK=vendor/lib64/libmml.so
+vendor/lib64/mt6893/libpqparamparser.so;SYMLINK=vendor/lib64/libpqparamparser.so
+vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
+
+# Display (MDP blit stack for mms) - stock, renamed beside the lyriq display stack
+vendor/lib64/mt6893/libaiselector.so:vendor/lib64/libaiselector-mms.so;FIX_SONAME
+vendor/lib64/mt6893/libdpframework.so:vendor/lib64/libdpframework-mms.so;FIX_SONAME
 
 # Display (Thread unwinding)
 vendor/lib/libladder.so
@@ -542,7 +560,6 @@ vendor/lib64/libneuron_wrapper.so
 vendor/lib64/libneuropilot_hal_utils.so
 vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so;FIX_SONAME
 vendor/lib64/libvpu5.so
-vendor/lib64/mt6893/libaiselector.so;SYMLINK=vendor/lib64/libaiselector.so
 vendor/lib64/mt6893/libneuron_platform.vpu.so;SYMLINK=vendor/lib64/libneuron_platform.vpu.so
 vendor/lib64/mt6893/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so
 vendor/lib64/mt6893/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so

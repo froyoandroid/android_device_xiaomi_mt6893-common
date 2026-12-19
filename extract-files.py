@@ -154,6 +154,34 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/lib64/libsdrparser.so'): blob_fixup()
         .replace_needed('libmml.so', 'libmml-v35.so'),
 
+
+    (
+        'vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek',
+        'vendor/lib64/hw/mt6893/android.hardware.graphics.allocator-V2-mediatek.so',
+        'vendor/lib64/hw/mt6893/mapper.mediatek.so',
+        'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so',
+    ): blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+
+    'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so': blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+
+    (
+        'vendor/lib64/hw/hwcomposer.mt6893.so',
+        'vendor/lib64/libpqxmlparser.so',
+        'vendor/lib64/libsilkybrightnesscore.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+
+    # The display stack's libdpframework lacks the DpAsyncBlitStream
+    # setSrcConfig/setDstConfig overloads mms calls, so mms keeps the stock
+    # blit stack under its own names.
+    'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so': blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework-mms.so'),
+
+    'vendor/lib64/libdpframework-mms.so': blob_fixup()
+        .replace_needed('libaiselector.so', 'libaiselector-mms.so'),
+
 }  # fmt: skip
 
 module = ExtractUtilsModule(

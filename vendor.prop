@@ -88,6 +88,7 @@ vendor.connsys.driver.ready=no
 debug.mediatek.appgamepq_compress=1
 ro.hardware.egl=meow
 ro.hardware.hwcomposer=mtk_common
+ro.vendor.composer_version=3.3
 ro.hardware.vulkan=mali
 
 # Mali r49p1 (EGL config to gralloc format, gralloc AFBC/AFRC usage)
