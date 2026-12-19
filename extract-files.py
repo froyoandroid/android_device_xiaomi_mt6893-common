@@ -67,7 +67,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libmnl.so', 'libmnl-mtk.so'),
 
     'vendor/lib64/libaalservice.so': blob_fixup()
-        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
+        .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so'),
 
     ('vendor/lib/libteei_daemon_vfs.so', 'vendor/lib64/libteei_daemon_vfs.so'): blob_fixup()
         .add_needed('liblog.so'),
@@ -172,6 +172,12 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsilkybrightnesscore.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+
+    # libgz_uree here lacks the FF-A calls the PQ service makes; it keeps its
+    # own copy beside the one the secure codecs use.
+    'vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
+        .replace_needed('libgz_uree.so', 'libgz_uree-pq.so'),
 
     # The display stack's libdpframework lacks the DpAsyncBlitStream
     # setSrcConfig/setDstConfig overloads mms calls, so mms keeps the stock
