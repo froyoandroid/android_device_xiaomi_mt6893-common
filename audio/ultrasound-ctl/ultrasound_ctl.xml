@@ -18,7 +18,7 @@
     <param name="path_capture" value="ADDA_TO_CAPTURE5" />
  <!-- Route policy: "hal" = run only while the HAL-owned earpiece route is up (never write it)
          "own" = stock out-of-call behaviour, the controller applies route_output/own_input itself. -->
-    <param name="route_policy" value="hal" />
+    <param name="route_policy" value="own" />
     <param name="route_output" value="receiver_output" />
     <param name="route_block" value="headphone_output" />
     <param name="own_input" value="builtin_Mic_Mic1" />
