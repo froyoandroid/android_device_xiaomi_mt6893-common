@@ -1,0 +1,21 @@
+# init.btmac.sh: reads the factory BT address from the nvram partition
+# (read-only) and publishes it as vendor.bt.macaddr.
+type vendor_btmac, domain;
+type vendor_btmac_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_btmac)
+
+# /vendor/bin/sh, toybox_vendor (dd xxd tr grep cut sed sha256sum log) and
+# toolbox (setprop); the applet symlinks are vendor_file.
+allow vendor_btmac vendor_shell_exec:file rx_file_perms;
+allow vendor_btmac vendor_toolbox_exec:file rx_file_perms;
+allow vendor_btmac vendor_file:dir search;
+allow vendor_btmac vendor_file:lnk_file read;
+
+# READ-ONLY access to /dev/block/by-name/nvram (-> sdcNN, nvram_device).
+# No write/append is granted, so the domain cannot modify the partition.
+allow vendor_btmac block_device:dir search;
+allow vendor_btmac nvram_device:lnk_file read;
+allow vendor_btmac nvram_device:blk_file { getattr open read };
+
+set_prop(vendor_btmac, vendor_bt_mac_prop)

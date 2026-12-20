@@ -79,3 +79,16 @@ prebuilt_etc {
     src: "ueventd.mt6893.rc",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.btmac.sh",
+    src: "init.btmac.sh",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.btmac.rc",
+    src: "init.btmac.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}

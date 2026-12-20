@@ -314,6 +314,8 @@ PRODUCT_PACKAGES += \
     fstab.mt6893 \
     fstab.mt6893.ramdisk \
     init.batterysecret.rc \
+    init.btmac.rc \
+    init.btmac.sh \
     init.connectivity.rc \
     init.fingerprint.rc \
     init.mi_thermald.rc \

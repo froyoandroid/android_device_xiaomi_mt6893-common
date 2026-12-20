@@ -37,3 +37,6 @@ vendor.sys.thermal.data.path                u:object_r:vendor_thermal_prop:s0
 
 # SMVR (slow motion)
 ro.vendor.smvr.                              u:object_r:vendor_mtk_smvr_prop:s0
+
+# Bluetooth
+vendor.bt.macaddr                           u:object_r:vendor_bt_mac_prop:s0 exact string

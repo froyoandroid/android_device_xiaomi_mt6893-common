@@ -1,0 +1,2 @@
+# libbluetooth_mtk.so (patched) reads the BT address published by init.btmac.sh
+get_prop(mtk_hal_bluetooth, vendor_bt_mac_prop)

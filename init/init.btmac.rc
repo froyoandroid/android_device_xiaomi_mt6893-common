@@ -1,0 +1,14 @@
+# Publish the factory BT address as vendor.bt.macaddr before the BT HAL starts.
+# The HAL (vendor.bluetooth-default.mediatek) is "class hal", started by
+# "class_start hal" in "on boot"; post-fs-data always runs before boot, and
+# exec_start blocks until the script has exited.
+# init.btmac.sh only READS /dev/block/by-name/nvram; it writes nothing.
+
+service vendor.btmac /vendor/bin/init.btmac.sh ${ro.boot.serialno:-none}
+    user system
+    group system
+    oneshot
+    disabled
+
+on post-fs-data
+    exec_start vendor.btmac

@@ -46,6 +46,10 @@ blob_fixups: blob_fixups_user_type = {
 
     'vendor/lib64/egl/libGLESr32p1.so': blob_fixup()
         .replace_needed('libgpud.so', 'libgpud_stock.so'),
+    'vendor/lib64/libbluetooth_mtk.so': blob_fixup()
+        .binary_regex_replace(rb'ro\.boot\.btmacaddr\x00', b'vendor.bt.macaddr\x00')
+        .binary_regex_replace(b'\x1a\x1a\x00\x94\x5d\x19\x00\x94\x08\x6b\x53\x79',
+                              b'\x1a\x1a\x00\x94\x1f\x20\x03\xd5\x08\x6b\x53\x79'),
 
     'vendor/lib64/libOpenCL.so': blob_fixup()
         .binary_regex_replace(b'/system/vendor/lib64/egl/libGLES_mali.so', b'/system/vendor/lib64/egl/libGLESr32p1.so'),
