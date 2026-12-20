@@ -1,0 +1,3 @@
+# krfcommd binds the RFCOMM L2CAP PSM in the kernel. The Bluetooth stack
+# is in userspace and never uses kernel RFCOMM sockets.
+dontaudit kernel self:capability net_bind_service;

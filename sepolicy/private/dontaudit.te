@@ -1,2 +1,6 @@
-dontaudit mediacodeclist_generator vendor_default_prop:file { read };
+dontaudit mediacodeclist_generator vendor_default_prop:file r_file_perms;
 dontaudit mediaswcodec misctrl_prop:file { read };
+
+# surfaceflinger enumerates every property area at startup; areas the
+# domain cannot read are skipped.
+dontaudit surfaceflinger property_type:file r_file_perms;
