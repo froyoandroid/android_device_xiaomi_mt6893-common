@@ -177,7 +177,6 @@ on post-fs-data
 
     # Panel color calibration: the display driver reads display_calib.mcr from persist
     mkdir /mnt/vendor/persist/display 0770 system system
-    write /sys/class/mi_display/disp-DSI-0/calib 1
 
     #Create Camera Dip Debug Folder
     mkdir /data/vendor/dipdebug
@@ -589,14 +588,14 @@ on boot
     chmod 0664 /sys/class/leds/lcd-backlight/brightness
     chown system system /sys/class/leds/lcd-backlight/brightness
 
-    chmod 0664 /sys/class/mi_display/disp_feature/doze_brightness
-    chown system system /sys/class/mi_display/disp_feature/doze_brightness
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/doze_brightness
+    chown system system /sys/class/mi_display/disp-DSI-0/doze_brightness
     
-    chmod 0664 /sys/class/mi_display/disp_feature/brightness_clone
-    chown system system /sys/class/mi_display/disp_feature/brightness_clone   
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/brightness_clone
+    chown system system /sys/class/mi_display/disp-DSI-0/brightness_clone   
 
-    chmod 0664 /sys/class/mi_display/disp_feature/dc_status
-    chown system system /sys/class/mi_display/disp_feature/dc_status
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/dc_status
+    chown system system /sys/class/mi_display/disp-DSI-0/dc_status
 
     chmod 0664 /sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param
     chown system system /sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param
@@ -821,10 +820,3 @@ on property:vendor.audio.voice.receiver.status=on
 
 on property:vendor.audio.voice.receiver.status=off
     write /sys/class/thermal/thermal_message/voice_receiver_state 10001
-
-# Color modes: natural and boosted use the panel sRGB, saturated the full gamut
-on property:persist.sys.sf.native_mode=0
-    write /sys/class/drm/card0-DSI-1/disp_param 0x300000
-
-on property:persist.sys.sf.native_mode=1
-    write /sys/class/drm/card0-DSI-1/disp_param 0xF00000
