@@ -1,0 +1,7 @@
+# mpe_main reaches the sensor service through the AIDL ISensorManager
+binder_use(mnld)
+allow mnld fwk_sensor_service:service_manager find;
+
+# Probes system-namespace props (ro.product.is_prc, gps.conf, ...) that
+# vendor policy cannot label
+dontaudit mnld default_prop:file r_file_perms;
