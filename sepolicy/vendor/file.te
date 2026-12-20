@@ -38,3 +38,6 @@ type mitee_block_device, dev_type;
 
 # VM
 type vendor_proc_vm, fs_type, proc_type;
+
+# Low power mode control
+type vendor_proc_lpm, fs_type, proc_type;

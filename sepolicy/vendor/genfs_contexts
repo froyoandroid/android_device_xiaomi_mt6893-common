@@ -93,3 +93,6 @@ genfscon sysfs /devices/virtual/input/input5/wakeup                             
 genfscon proc /sys/vm/min_free_kbytes                                                                             u:object_r:vendor_proc_vm:s0
 genfscon proc /sys/vm/lowmem_reserve_ratio                                                                        u:object_r:vendor_proc_vm:s0
 genfscon proc /sys/vm/compaction_proactiveness                                                                    u:object_r:vendor_proc_vm:s0
+
+# Low power mode control
+genfscon proc /mtk_lpm/cpuidle/control/buck_mode                                                    u:object_r:vendor_proc_lpm:s0

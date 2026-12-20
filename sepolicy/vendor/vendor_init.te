@@ -7,3 +7,6 @@ set_prop(vendor_init, vendor_mtk_smvr_prop)
 # VM tuning
 allow vendor_init vendor_proc_vm:file w_file_perms;
 allow vendor_init proc_percpu_pagelist_high_fraction:file w_file_perms;
+
+# Low power mode: keep the buck in normal mode during idle
+allow vendor_init vendor_proc_lpm:file w_file_perms;
