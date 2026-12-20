@@ -168,6 +168,26 @@ static void no_end(void *ud, const XML_Char *el) {
 /* audio_device.xml: <card name=/>, <path name= value=turnon|turnoff> <kctl name= value=/> </path> */
 static struct mixer_path *g_cur_path;
 
+/*
+ * audio_device.xml carries a few hundred paths and the ultrasound ones sit at
+ * the end, so keep only the paths this config names instead of the first
+ * MAX_ITEMS.
+ */
+static bool path_wanted(const char *name) {
+    static const char *const keys[] = {
+        "usecase", "usecase_speaker", "path_playback", "path_playback_2in1",
+        "path_capture", "route_output", "route_block", "own_input",
+    };
+
+    for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); i++) {
+        const char *v = cfg(keys[i]);
+
+        if (v && !strcmp(v, name))
+            return true;
+    }
+    return false;
+}
+
 static void ad_start(void *ud, const XML_Char *el, const XML_Char **a) {
     const char *n, *v;
 
@@ -180,7 +200,8 @@ static void ad_start(void *ud, const XML_Char *el, const XML_Char **a) {
         n = attr(a, "name");
         v = attr(a, "value");
         g_cur_path = NULL;
-        if (n && v && g_npaths < MAX_ITEMS && (!strcmp(v, "turnon") || !strcmp(v, "turnoff"))) {
+        if (n && v && g_npaths < MAX_ITEMS && path_wanted(n) &&
+            (!strcmp(v, "turnon") || !strcmp(v, "turnoff"))) {
             g_cur_path = &g_paths[g_npaths++];
             snprintf(g_cur_path->name, NAME_LEN, "%s", n);
             g_cur_path->turnon = !strcmp(v, "turnon");
