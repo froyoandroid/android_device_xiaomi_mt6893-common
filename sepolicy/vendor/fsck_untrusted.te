@@ -1,1 +1,5 @@
 r_dir_file(fsck_untrusted, sysfs_usb_nonplat)
+
+# fsck.ntfs: BLKBSZSET on the vold block node, getattr on /dev/fuse
+allowxperm fsck_untrusted vold_device:blk_file ioctl 0x1271;
+allow fsck_untrusted fuse_device:chr_file getattr;

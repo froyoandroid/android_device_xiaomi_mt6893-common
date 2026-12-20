@@ -1,0 +1,2 @@
+# mount.ntfs (ntfs-3g) runs in the vold domain: BLKROGET and BLKBSZSET
+allowxperm vold vold_device:blk_file ioctl { 0x125e 0x1271 };
