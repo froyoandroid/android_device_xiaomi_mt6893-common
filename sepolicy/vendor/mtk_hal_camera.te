@@ -18,3 +18,15 @@ allow mtk_hal_camera proc_stat:file r_file_perms;
 # Debug-dump path probes (/data/local/tmp, /data/user); not needed
 dontaudit mtk_hal_camera shell_data_file:dir search;
 dontaudit mtk_hal_camera system_data_file:dir search;
+
+# MMQoS bandwidth node: the MediaTek policy only grants write
+allow mtk_hal_camera sysfs_camera_max_bw:file getattr;
+
+# fstat() on gralloc metadata buffers shared by the allocator
+allow mtk_hal_camera hal_graphics_allocator_default_tmpfs:file getattr;
+
+# The N3D stereo node reads a zygote_config_prop property
+get_prop(mtk_hal_camera, zygote_config_prop)
+
+# libutils tracing stats trace_marker before writing to it
+dontaudit mtk_hal_camera debugfs_trace_marker:file getattr;
