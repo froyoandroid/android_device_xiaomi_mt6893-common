@@ -17,7 +17,8 @@
     <param name="path_playback_2in1" value="PLAYBACK7_TO_I2S3" />
     <param name="path_capture" value="ADDA_TO_CAPTURE5" />
  <!-- Route policy: "hal" = run only while the HAL-owned earpiece route is up (never write it)
-         "own" = stock out-of-call behaviour, the controller applies route_output/own_input itself. -->
+         "own" = stock out-of-call behaviour, the controller applies route_output/own_input itself
+         (startForceUseReceiver/startInputDevice, startInternal 0x24a5c0), only while no HAL stream is open. -->
     <param name="route_policy" value="own" />
     <param name="route_output" value="receiver_output" />
     <param name="route_block" value="headphone_output" />
@@ -64,6 +65,8 @@
     <param name="engine_start" value="1" />
     <param name="engine_stop" value="2" />
     <param name="engine_off" value="3" />
+    <!-- RECOVERY 4: written by doRecovery (0x24b418); the kernel also reports it after an SCP reset -->
+    <param name="engine_recovery" value="4" />
     <!-- Custom Setting 1: 2 for AUDIO_DEVICE_IN_BUILTIN_MIC (0x24a1f0..0x24a20c, the default input of
          beforePhoneCallRouting 0x247f58), 1 otherwise -->
     <param name="custom_setting_1_builtin_mic" value="2" />

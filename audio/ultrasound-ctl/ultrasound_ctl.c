@@ -18,6 +18,11 @@
  * Route ownership: the lyriq AIDL HAL owns every codec route (receiver_output, mics). With
  * route_policy "hal" this daemon never writes those controls: it runs the engine only while the HAL's
  * earpiece route is up (in-call proximity, the stock in-call behaviour) and stops when it drops.
+ * With "own" it also applies route_output/own_input itself, the way the stock controller's
+ * startForceUseReceiver/startInputDevice (startInternal 0x24a5c0) take a reference on them, but only
+ * while no HAL stream is open on the card. Each control is given back to the value it had before,
+ * and only while it still holds the value written here; a HAL stream that starts meanwhile takes the
+ * route over (earpiece) or gets it back (speaker playback, capture) before the engine goes on.
  */
 #define LOG_TAG "ultrasound-ctl"
 
@@ -25,11 +30,13 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
+#include <signal.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <time.h>
 #include <unistd.h>
@@ -37,6 +44,7 @@
 #include <cutils/sockets.h>
 #include <expat.h>
 #include <log/log.h>
+#include <sound/asound.h>
 #include <tinyalsa/asoundlib.h>
 
 #include "ultrasound_ctl_protocol.h"
@@ -46,6 +54,7 @@
 #define MAX_KCTL 32
 #define NAME_LEN 128
 #define WAIT_EVENT_MS 1000
+#define RECOVER_RETRY_MS 5000
 
 /* ------------------------------------------------------------------ config tables */
 
@@ -350,6 +359,7 @@ static int find_pcm(int card, const char *name) {
 static struct mixer *g_mixer;      /* writes (server thread, under g_lock) */
 static struct mixer *g_evmixer;    /* event subscription (watch thread) */
 static int g_card = -1;
+static int g_ctl_fd = -1;          /* PCM_INFO queries (stream use by the HAL) */
 
 static int set_ctl_int(const char *name, long value) {
     struct mixer_ctl *ctl;
@@ -397,6 +407,24 @@ static bool ctl_equals(struct mixer *m, const char *name, const char *value) {
     return mixer_ctl_get_value(ctl, 0) == atoi(value);
 }
 
+/* current value as audio_device.xml writes it: enum string or the first integer */
+static bool ctl_read(struct mixer *m, const char *name, char *out, size_t len) {
+    struct mixer_ctl *ctl = name ? mixer_get_ctl_by_name(m, name) : NULL;
+    const char *s;
+
+    if (!ctl)
+        return false;
+    if (mixer_ctl_get_type(ctl) == MIXER_CTL_TYPE_ENUM) {
+        s = mixer_ctl_get_enum_string(ctl, mixer_ctl_get_value(ctl, 0));
+        if (!s)
+            return false;
+        snprintf(out, len, "%s", s);
+    } else {
+        snprintf(out, len, "%d", mixer_ctl_get_value(ctl, 0));
+    }
+    return true;
+}
+
 /* audio_device.xml ApplyDeviceTurnon/TurnoffSequenceByName equivalent */
 static void apply_path(const char *name, bool turnon) {
     const struct mixer_path *p = find_path(name, turnon);
@@ -421,6 +449,183 @@ static bool path_is_up(struct mixer *m, const char *name) {
     return true;
 }
 
+/* ------------------------------------------------------------------ HAL streams */
+
+#define HAL_PLAYBACK 1
+#define HAL_CAPTURE 2
+
+static int g_own_dev[3] = {-1, -1, -1};   /* pcm_capture, pcm_playback, pcm_ultra */
+static unsigned int g_dac_ctls[MAX_ITEMS];
+static int g_ndac;
+static int g_last_busy = -1;
+
+static const char *playback_path(void);
+
+static void find_own_pcms(void) {
+    static const char *const keys[] = {"pcm_capture", "pcm_playback", "pcm_ultra"};
+
+    for (int i = 0; i < 3; i++)
+        g_own_dev[i] = find_pcm(g_card, cfg(keys[i]));
+}
+
+/*
+ * Every other switch into the sinks of the ultrasound playback path ("ADDA_DL_CH1 DL7_CH1" ->
+ * "ADDA_DL_CH1 *"): when one is on, the HAL plays through the same DAC (earpiece, voice call).
+ */
+static void find_dac_ctls(void) {
+    const struct mixer_path *p = find_path(playback_path(), true);
+    unsigned int n = mixer_get_num_ctls(g_mixer);
+
+    g_ndac = 0;
+    for (unsigned int i = 0; p && i < n && g_ndac < MAX_ITEMS; i++) {
+        const char *name = mixer_ctl_get_name(mixer_get_ctl(g_mixer, i));
+        bool ours = false, sink = false;
+
+        if (!name)
+            continue;
+        for (int k = 0; k < p->n; k++) {
+            size_t len = strcspn(p->k[k].name, " ");
+
+            if (!strcmp(name, p->k[k].name))
+                ours = true;
+            else if (p->k[k].name[len] == ' ' && !strncmp(name, p->k[k].name, len + 1))
+                sink = true;
+        }
+        if (sink && !ours)
+            g_dac_ctls[g_ndac++] = i;
+    }
+    ALOGI("%d HAL switches share the ultrasound playback sink", g_ndac);
+}
+
+static bool hal_uses_dac(void) {
+    for (int i = 0; i < g_ndac; i++)
+        if (mixer_ctl_get_value(mixer_get_ctl(g_mixer, g_dac_ctls[i]), 0) > 0)
+            return true;
+    return false;
+}
+
+/*
+ * PCMs held open by anyone but this daemon (HAL streams, voice call hostless links, BT CVSD):
+ * HAL_PLAYBACK / HAL_CAPTURE bits. The stock controller knows the HAL's routing from inside the HAL
+ * (calUsndOnOffState 0x2483a4: routing, phone call, wired headset); outside it, an open substream
+ * is the HAL using the card.
+ */
+static int hal_busy(void) {
+    int dev = -1, busy = 0;
+
+    if (g_ctl_fd < 0)
+        return 0;
+    while (ioctl(g_ctl_fd, SNDRV_CTL_IOCTL_PCM_NEXT_DEVICE, &dev) == 0 && dev >= 0) {
+        if (dev == g_own_dev[0] || dev == g_own_dev[1] || dev == g_own_dev[2])
+            continue;
+        for (int s = SNDRV_PCM_STREAM_PLAYBACK; s <= SNDRV_PCM_STREAM_CAPTURE; s++) {
+            struct snd_pcm_info info;
+
+            memset(&info, 0, sizeof(info));
+            info.device = (unsigned int)dev;
+            info.stream = s;
+            if (ioctl(g_ctl_fd, SNDRV_CTL_IOCTL_PCM_INFO, &info) == 0 &&
+                info.subdevices_avail < info.subdevices_count)
+                busy |= s == SNDRV_PCM_STREAM_PLAYBACK ? HAL_PLAYBACK : HAL_CAPTURE;
+        }
+    }
+    if (busy != g_last_busy) {
+        ALOGI("HAL streams:%s%s%s", busy & HAL_PLAYBACK ? " playback" : "",
+              busy & HAL_CAPTURE ? " capture" : "", busy ? "" : " none");
+        g_last_busy = busy;
+    }
+    return busy;
+}
+
+/* ------------------------------------------------------------------ own route (route_policy own) */
+
+struct owned_ctl {
+    char name[NAME_LEN];
+    char ours[NAME_LEN];       /* value written here */
+    char saved[NAME_LEN];      /* value before it */
+    bool input;                /* own_input (mic) control, else route_output */
+    bool held;                 /* written here and not given back yet */
+    unsigned int round;
+};
+
+static struct owned_ctl g_own[MAX_KCTL * 2];
+static int g_nown;
+static unsigned int g_own_round;
+static bool g_own_route_applied;
+
+static struct owned_ctl *own_find(const char *name) {
+    for (int i = 0; i < g_nown; i++)
+        if (!strcmp(g_own[i].name, name))
+            return &g_own[i];
+    if (g_nown >= (int)(sizeof(g_own) / sizeof(g_own[0])))
+        return NULL;
+    memset(&g_own[g_nown], 0, sizeof(g_own[0]));
+    snprintf(g_own[g_nown].name, NAME_LEN, "%s", name);
+    return &g_own[g_nown++];
+}
+
+static bool own_held(void) {
+    for (int i = 0; i < g_nown; i++)
+        if (g_own[i].held)
+            return true;
+    return false;
+}
+
+/* turnon of route_output + own_input, remembering what each control held before */
+static void own_apply(void) {
+    const char *names[2] = {cfg("route_output"), cfg("own_input")};
+
+    g_own_round++;
+    for (int j = 0; j < 2; j++) {
+        const struct mixer_path *p = find_path(names[j], true);
+
+        if (!p) {
+            ALOGW("path %s turnon not in audio_device.xml", names[j] ? names[j] : "(null)");
+            continue;
+        }
+        for (int i = 0; i < p->n; i++) {
+            struct owned_ctl *o = own_find(p->k[i].name);
+            char cur[NAME_LEN];
+
+            if (!o || o->round == g_own_round || !ctl_read(g_mixer, o->name, cur, sizeof(cur)))
+                continue;
+            /* a control still held from the last time keeps the value from before that */
+            if (!o->held || strcmp(cur, o->ours))
+                snprintf(o->saved, NAME_LEN, "%s", cur);
+            snprintf(o->ours, NAME_LEN, "%s", p->k[i].value);
+            o->input = j == 1;
+            o->held = true;
+            o->round = g_own_round;
+            set_ctl_str(g_mixer, o->name, o->ours);
+        }
+    }
+    g_own_route_applied = true;
+}
+
+/*
+ * Give the own route back. A control the HAL has changed since is left alone. With the HAL playing
+ * through the DAC (earpiece, voice call) the receiver route is the HAL's now and stays as it is; mic
+ * controls wait while a HAL capture runs and are given back once it ends (usnd_update).
+ */
+static void own_release(int busy, bool dac) {
+    for (int i = 0; i < g_nown; i++) {
+        struct owned_ctl *o = &g_own[i];
+
+        if (!o->held)
+            continue;
+        if (!ctl_equals(g_mixer, o->name, o->ours) || (!o->input && dac)) {
+            o->held = false;
+            continue;
+        }
+        if (o->input && (busy & HAL_CAPTURE))
+            continue;
+        if (strcmp(o->saved, o->ours))
+            set_ctl_str(g_mixer, o->name, o->saved);
+        o->held = false;
+    }
+    g_own_route_applied = false;
+}
+
 /* ------------------------------------------------------------------ state machine (stock mUsndState) */
 
 enum usnd_state { USND_CLOSED = 0, USND_OPENED = 1, USND_STARTED = 2, USND_STOPPED = 3 };
@@ -429,7 +634,8 @@ static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static enum usnd_state g_state = USND_CLOSED;
 static int g_enabled;                  /* HandleUsecaseRequest reference: 0/1 (one usecase) */
 static struct pcm *g_pcm_cap, *g_pcm_pb, *g_pcm_ultra;
-static bool g_own_route_applied;
+static bool g_recover;                 /* engine lost to an SCP reset: reopen it */
+static struct timespec g_recover_at;
 static struct timespec g_mute_at;      /* muteUsndAsyncRequest(true) deadline, tv_sec 0 = none */
 static struct timespec g_start_at;     /* delayStartUsndAsyncRequest deadline, tv_sec 0 = none */
 static long g_rampdown_ms, g_delay_start_ms, g_mute_ms, g_two_in_one;
@@ -491,14 +697,26 @@ static bool route_policy_own(void) {
     return p && !strcmp(p, "own");
 }
 
-/* calUsndOnOffState (0x2483a4) for a controller outside the HAL: run only while the earpiece route is up
- * and the headphone route is not (stock: no wired headset/headphone, receiver output). */
-static bool route_ok(void) {
+/*
+ * calUsndOnOffState (0x2483a4) for a controller outside the HAL: never with the headphone route up
+ * (stock: no wired headset/headphone); run on the HAL's earpiece route when it is up, else on the
+ * own route, which is only taken while no HAL stream is open. Stock waits the same way for the HAL's
+ * output routing (waitingOutOn, beforeOutputDeviceRouting 0x2478a8) and never runs its speaker usecase
+ * here: setEngineMode (0x24a808) picks Mode 951 only when 2in1_speaker != 0 (Common: 0).
+ *
+ * BT and USB: stock stops the engine when one connects (updateDeviceConnectionState 0x24851c) and
+ * starts it again after delay_start_duration (SCO) or on the next update (USB); it does not keep it
+ * off while they are used. Their streams do not reach this card except BT CVSD and voice call links,
+ * which are HAL streams here.
+ */
+static bool route_ok(int busy) {
     if (path_is_up(g_mixer, cfg("route_block")))
         return false;
-    if (route_policy_own())
+    if (g_own_route_applied)
         return true;
-    return path_is_up(g_mixer, cfg("route_output"));
+    if (path_is_up(g_mixer, cfg("route_output")))
+        return true;
+    return route_policy_own() && !busy;
 }
 
 static struct pcm *open_pcm(const char *name_key, const char *flags_key, unsigned int channels,
@@ -558,11 +776,8 @@ static void usnd_start(void) {
         !cfg_long("pcm_playback_period_size", &pb_period))
         return;
     g_state = USND_STARTED;
-    if (route_policy_own() && !path_is_up(g_mixer, cfg("route_output"))) {
-        apply_path(cfg("route_output"), true);
-        apply_path(cfg("own_input"), true);
-        g_own_route_applied = true;
-    }
+    if (route_policy_own() && !g_own_route_applied && !path_is_up(g_mixer, cfg("route_output")))
+        own_apply();
     apply_path(playback_path(), true);
     apply_path(cfg("path_capture"), true);
     g_pcm_cap = open_pcm("pcm_capture", "pcm_capture_flags", (unsigned int)ch_in, (unsigned int)rate_in,
@@ -579,8 +794,10 @@ static void usnd_start(void) {
     deadline_in(&g_mute_at, g_mute_ms > 0 ? g_mute_ms : 0);
     g_pcm_ultra = open_pcm("pcm_ultra", "pcm_ultra_flags", (unsigned int)ch_in, (unsigned int)rate_in,
                            (unsigned int)(period_ms * rate_in / 1000));
-    if (g_pcm_ultra && cfg_long("engine_start", &v))
-        set_ctl_int(cfg("ctl_engine_state"), v);
+    if (g_pcm_ultra && cfg_long("engine_start", &v) && set_ctl_int(cfg("ctl_engine_state"), v) != 0) {
+        ALOGE("engine start refused, reopening it");
+        g_recover = true;
+    }
     ALOGI("started (ultra pcm %s)", g_pcm_ultra ? "running" : "failed");
 }
 
@@ -609,9 +826,9 @@ static void usnd_stop(bool rampdown, bool suspend) {
     apply_path(playback_path(), false);
     apply_path(cfg("path_capture"), false);
     if (g_own_route_applied) {
-        apply_path(cfg("own_input"), false);
-        apply_path(cfg("route_output"), false);
-        g_own_route_applied = false;
+        int busy = hal_busy();
+
+        own_release(busy, busy && hal_uses_dac());
     }
     ALOGI("stopped");
 }
@@ -644,6 +861,8 @@ static int usnd_open(void) {
     ctl = mixer_get_ctl_by_name(g_mixer, cfg("ctl_param_config"));
     if (!ctl || mixer_ctl_set_array(ctl, pc, sizeof(pc)) != 0) {
         ALOGE("mtk_scp_ultra_param_config not support");
+        set_ctl_int(cfg("ctl_rx_port"), 0);
+        apply_path(cfg("usecase"), false);
         return -EIO;
     }
     if (!cfg_long("engine_on", &on) || set_ctl_int(cfg("ctl_engine_state"), on) != 0) {
@@ -672,9 +891,70 @@ static void usnd_close(void) {
         set_ctl_int(cfg("ctl_engine_state"), off);
 }
 
+/*
+ * Stock doRecovery (0x24b418) on startup and stop: suspend and rampdown off, Rx Port 0 (hub sensor
+ * off), engine_recovery (the kernel stops a started engine, then sends OFF), the ultrasound paths off.
+ * Leaves nothing running behind a previous instance that died. g_lock held or single-threaded.
+ */
+static void usnd_force_off(void) {
+    long v;
+
+    set_ctl_int(cfg("ctl_suspend"), 0);
+    set_ctl_str(g_mixer, cfg("ctl_rampdown"), "0");
+    set_ctl_int(cfg("ctl_rx_port"), 0);
+    if (cfg_long("engine_recovery", &v))
+        set_ctl_int(cfg("ctl_engine_state"), v);
+    apply_path(playback_path(), false);
+    apply_path(cfg("path_capture"), false);
+    apply_path(cfg("usecase"), false);
+    apply_path(cfg("usecase_speaker"), false);
+}
+
+/*
+ * SCP reset: the kernel stops the memifs, then refuses every engine state but ON until the engine
+ * is opened again, and reports engine_recovery as its state. Close and open it again, as the stock
+ * HAL does after doRecovery. g_lock held.
+ */
+static void usnd_recover(void) {
+    g_recover = false;
+    if (g_state == USND_CLOSED || !g_enabled)
+        return;
+    ALOGW("engine lost (SCP reset), reopening");
+    usnd_close();
+    if (usnd_open() != 0) {
+        g_recover = true;
+        deadline_in(&g_recover_at, RECOVER_RETRY_MS);
+        return;
+    }
+    g_recover_at.tv_sec = 0;
+}
+
+static bool engine_lost(void) {
+    struct mixer_ctl *ctl = mixer_get_ctl_by_name(g_mixer, cfg("ctl_engine_state"));
+    long rec;
+
+    return ctl && cfg_long("engine_recovery", &rec) && mixer_ctl_get_value(ctl, 0) == rec;
+}
+
 /* updateUltrasoundStateInternal (0x248abc) with the route rule of route_ok(); g_lock held */
 static void usnd_update(bool from_route_change) {
-    bool want = g_state != USND_CLOSED && route_ok();
+    int busy = hal_busy();
+    bool want;
+
+    if (g_own_route_applied && busy) {
+        if (hal_uses_dac()) {
+            ALOGI("HAL took the earpiece route");
+            own_release(busy, true);
+        } else if (g_state == USND_STARTED) {
+            ALOGI("HAL stream started, giving the route back");
+            usnd_stop(true, true);
+        } else {
+            own_release(busy, false);
+        }
+    }
+    if (!g_own_route_applied && !busy && own_held())
+        own_release(0, false);
+    want = g_state != USND_CLOSED && route_ok(busy);
 
     if (want && g_state != USND_STARTED) {
         if (!from_route_change || g_delay_start_ms <= 0) {
@@ -755,15 +1035,39 @@ static void *watch_thread(void *arg) {
             set_ctl_str(g_mixer, cfg("ctl_rampdown"), "0");
             set_ctl_int(cfg("ctl_suspend"), 0);
         }
+        if (g_state != USND_CLOSED && !g_recover && engine_lost())
+            g_recover = true;
+        if (g_recover && (g_recover_at.tv_sec == 0 || deadline_passed(&g_recover_at)))
+            usnd_recover();
         if (g_start_at.tv_sec && deadline_passed(&g_start_at)) {
             g_start_at.tv_sec = 0;
-            if (g_state != USND_CLOSED && g_state != USND_STARTED && route_ok())
+            if (g_state != USND_CLOSED && g_state != USND_STARTED && route_ok(hal_busy()))
                 usnd_start();
         }
         if (g_state != USND_CLOSED)
             usnd_update(true);
+        else if (own_held() && !hal_busy())
+            own_release(0, false);
         pthread_mutex_unlock(&g_lock);
     }
+    return NULL;
+}
+
+/* SIGTERM from init's shutdown sequence: give everything back first (ctl.stop is a SIGKILL, see main) */
+static void *signal_thread(void *arg) {
+    sigset_t *set = arg;
+    int sig = 0;
+
+    sigwait(set, &sig);
+    pthread_mutex_lock(&g_lock);
+    ALOGI("signal %d, shutting down", sig);
+    usnd_close();
+    if (own_held())
+        own_release(hal_busy(), hal_uses_dac());
+    usnd_force_off();
+    if (g_enabled)
+        wake_lock(false);
+    _exit(0);
     return NULL;
 }
 
@@ -794,7 +1098,9 @@ static bool load_config(const char *path) {
 
 int main(int argc, char **argv) {
     const char *conf = argc > 1 ? argv[1] : DEFAULT_CONFIG;
-    pthread_t th;
+    static sigset_t sigs;
+    char dev[32];
+    pthread_t th, sth;
     int lfd;
 
     if (!load_config(conf))
@@ -808,6 +1114,38 @@ int main(int argc, char **argv) {
     g_evmixer = mixer_open((unsigned int)g_card);
     if (!g_mixer || !g_evmixer) {
         ALOGE("mixer_open(%d) failed", g_card);
+        return 1;
+    }
+    snprintf(dev, sizeof(dev), "/dev/snd/controlC%d", g_card);
+    g_ctl_fd = open(dev, O_RDONLY | O_CLOEXEC);
+    if (g_ctl_fd < 0)
+        ALOGW("%s: %s, HAL streams are not tracked", dev, strerror(errno));
+    find_own_pcms();
+    find_dac_ctls();
+
+    /*
+     * A previous instance may have been killed with the engine running or the own route applied:
+     * with no HAL stream open, an earpiece or mic route that is still up is its leftover.
+     */
+    usnd_force_off();
+    wake_lock(false);
+    if (route_policy_own() && !hal_busy()) {
+        const char *keys[2] = {"route_output", "own_input"};
+
+        for (int i = 0; i < 2; i++) {
+            if (!path_is_up(g_mixer, cfg(keys[i])))
+                continue;
+            ALOGI("%s up with no HAL stream, turning it off", cfg(keys[i]));
+            apply_path(cfg(keys[i]), false);
+        }
+    }
+
+    sigemptyset(&sigs);
+    sigaddset(&sigs, SIGTERM);
+    sigaddset(&sigs, SIGINT);
+    pthread_sigmask(SIG_BLOCK, &sigs, NULL);
+    if (pthread_create(&sth, NULL, signal_thread, &sigs) != 0) {
+        ALOGE("signal thread: %s", strerror(errno));
         return 1;
     }
     lfd = android_get_control_socket(ULTRASOUND_CTL_SOCKET);
