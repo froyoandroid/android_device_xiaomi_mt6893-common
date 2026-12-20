@@ -98,6 +98,7 @@
 /vendor/lib(64)?/libcom\.xiaomi\.pluginutils\.so                                                      u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmiai_deblur\.so                                                                   u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmiai_portraitsupernight\.so                                                       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libion_camshim\.so                                                                    u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmialgo_ie_capture\.so                                                             u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmialgo_utils\.so                                                                  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmialgoengine\.so                                                                  u:object_r:same_process_hal_file:s0
