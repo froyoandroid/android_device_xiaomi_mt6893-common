@@ -281,6 +281,42 @@ static int set_gain(struct mixer *mixer, const struct amp *a) {
     return 0;
 }
 
+/*
+ * Keep both DSPs booted between streams. audio_device.xml sets the preload
+ * switches, but like the gain they do not stick on this build, so every stream
+ * after a standby powers the DSPs up from scratch and downloads the firmware
+ * again (about 1.4 s for both amps, which delays every sound after a pause).
+ * Setting the switch loads the firmware once and keeps it booted; that first
+ * load also adds the Protection controls polled for below.
+ */
+static void set_preload(const struct amp *amps) {
+    for (unsigned int card = 0; card < MAX_CARDS; card++) {
+        struct mixer *mixer = mixer_open(card);
+        int found = 0;
+
+        if (!mixer)
+            continue;
+        for (int i = 0; i < 2; i++) {
+            char name[CTL_NAME_MAX];
+            struct mixer_ctl *ctl;
+
+            snprintf(name, sizeof(name), "%sDSP1 Preload Switch", amps[i].prefix);
+            ctl = mixer_get_ctl_by_name(mixer, name);
+            if (!ctl)
+                continue;
+            found = 1;
+            if (mixer_ctl_set_value(ctl, 0, 1) < 0)
+                ALOGE("%s = 1: write failed (%s)", name, strerror(errno));
+            else
+                ALOGI("%s amp: %s %d", amps[i].label, name, mixer_ctl_get_value(ctl, 0));
+        }
+        mixer_close(mixer);
+        if (found)
+            return;
+    }
+    ALOGE("DSP1 Preload Switch controls not found");
+}
+
 int main(void) {
     struct amp amps[2] = {
             {.label = "left (bottom, @0x40)", .prefix = "", .gain = 17},
@@ -291,6 +327,7 @@ int main(void) {
     int ret = 0;
 
     read_cal_file(amps);
+    set_preload(amps);
 
     for (;;) {
         mixer = open_mixer_with_controls(amps);
