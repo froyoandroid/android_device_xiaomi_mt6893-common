@@ -205,6 +205,16 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libdpframework-mms.so': blob_fixup()
         .replace_needed('libaiselector.so', 'libaiselector-mms.so'),
 
+    # imgIon_getHandle() and imgIon_getPA() import the destination buffer with a
+    # raw ioctl(ION_IOC_IMPORT), which has no device to go to on this kernel.
+    # Call ion_custom_ioctl() there instead: in camerahalserver that resolves to
+    # the camera ION shim, which serves the import from the dma-buf fd.
+    'vendor/lib64/libJpgEncPipe.so': blob_fixup()
+        .binary_regex_replace(b'\xa1\x20\x89\x52\x01\x01\xb8\x72\xf4\x09\x00\x94',
+                              b'\xa1\x20\x89\x52\x01\x01\xb8\x72\xf8\x09\x00\x94')
+        .binary_regex_replace(b'\xa1\x20\x89\x52\x01\x01\xb8\x72\xa7\x09\x00\x94',
+                              b'\xa1\x20\x89\x52\x01\x01\xb8\x72\xab\x09\x00\x94'),
+
     (
         'vendor/lib64/soundfx/libdlbvolaidl.so',
         'vendor/lib64/soundfx/libswdapaidl.so',
