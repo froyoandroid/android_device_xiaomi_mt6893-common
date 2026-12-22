@@ -1,6 +1,6 @@
 on early-init
-    # PELT halflife 8 ms
-    write /proc/sys/kernel/sched_pelt_multiplier 4
+    # PELT halflife 32 ms
+    write /proc/sys/kernel/sched_pelt_multiplier 1
 
 on init
     # update cpus for cpuset cgroup
