@@ -891,12 +891,15 @@ vendor/lib64/vendor.microtrust.hardware.soter@1.0.so
 vendor/lib64/vendor.xiaomi.hardware.soterservice@1.0.so
 
 # Tether Offload
-vendor/bin/hw/tetheroffloadservice
 vendor/bin/netdagent
 vendor/etc/init/netdagent.rc
-vendor/etc/init/tetheroffloadservice.rc
 vendor/lib64/libforkexecwrap.so
 vendor/lib64/libifcutils_mtk.so
+
+# Tether Offload - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/bin/hw/tetheroffloadservice
+vendor/etc/init/android.hardware.tetheroffload-V1-service.rc
+vendor/etc/vintf/manifest/android.hardware.tetheroffload-V1-service.xml
 
 # Thermal
 vendor/bin/thermal
