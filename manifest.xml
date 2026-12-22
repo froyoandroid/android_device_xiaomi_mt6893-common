@@ -142,6 +142,11 @@
         <transport>hwbinder</transport>
         <fqname>@1.6::IMms/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mms</name>
+        <version>1</version>
+        <fqname>IMms/default</fqname>
+    </hal>
     <hal format="hidl">
         <name>vendor.mediatek.hardware.mtkpower</name>
         <transport>hwbinder</transport>

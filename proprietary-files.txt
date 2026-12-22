@@ -288,10 +288,12 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
 # Display (composer, gralloc) - from lyriq_g-user 15 V1TLS35.73-60-3-16
 vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek
 vendor/bin/hw/android.hardware.graphics.composer@3.3-service
+vendor/bin/hw/vendor.mediatek.hardware.mms-service
 vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service
 vendor/etc/cust_silky_brightness.xml
 vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
 vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
+vendor/etc/init/vendor.mediatek.hardware.mms-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
 vendor/etc/vintf/manifest/manifest_allocator.xml
 vendor/etc/vintf/manifest/manifest_hwcomposer.xml
