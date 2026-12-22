@@ -553,7 +553,6 @@ vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
 vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
-vendor/lib64/libmmagent.so
 vendor/lib64/libneuron_adapter.so
 vendor/lib64/libneuron_graph_delegate.mtk.so
 vendor/lib64/libneuron_platform.so
@@ -571,8 +570,11 @@ vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 
 # Neural Networks (runtime and APU middleware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/bin/hw/vendor.mediatek.hardware.mmagent-service
+vendor/etc/init/vendor.mediatek.hardware.mmagent-service.rc
 vendor/lib64/libapu_mdw.so|70598da1409f9df50c87cb5e6d7fb98fabb70cbd
 vendor/lib64/libapu_mdw_batch.so|d7ca0e604dcffec1e79b3f717a5d51a18a76224f
+vendor/lib64/mt6893/libmmagent.so;SYMLINK=vendor/lib64/libmmagent.so
 vendor/lib64/mt6893/libneuron_platform.vpu.so;SYMLINK=vendor/lib64/libneuron_platform.vpu.so|392e26925bbe188abad351b11de4c32c36e732fe
 vendor/lib64/mt6893/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so|dee0076d7374b65eb020d4b3b8b26281fad777c4
 vendor/lib64/mt6893/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so|fdb7e28bd81f0e87c395343bb02ed2decb8a5902

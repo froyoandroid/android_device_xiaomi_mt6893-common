@@ -142,6 +142,11 @@
         <transport>hwbinder</transport>
         <fqname>@1.1::IMMAgent/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mmagent</name>
+        <version>1</version>
+        <fqname>IMMAgent/default</fqname>
+    </hal>
     <hal format="hidl">
         <name>vendor.mediatek.hardware.mms</name>
         <transport>hwbinder</transport>
