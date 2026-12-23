@@ -546,50 +546,9 @@
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUBlockBoost",
+      "Node": "GpuMinFreq",
       "Duration": 0,
-      "Value": "101"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUSuperClusterMinFreq",
-      "Duration": 0,
-      "Value": "2284000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUMidClusterMinFreq",
-      "Duration": 0,
-      "Value": "2200000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "CPUEfficiencyClusterMinFreq",
-      "Duration": 0,
-      "Value": "1800000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "TAUclampMin",
-      "Duration": 0,
-      "Value": "40"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "FGUclampMin",
-      "Duration": 0,
-      "Value": "20"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 0,
-      "Value": "51"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Type": "EndHint",
-      "Value": "INTERACTION"
+      "Value": "10"
     },
     {
       "PowerHint": "INTERACTION",
