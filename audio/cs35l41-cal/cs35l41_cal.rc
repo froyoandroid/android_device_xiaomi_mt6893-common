@@ -15,7 +15,7 @@ service vendor.cs35l41-cal /vendor/bin/cs35l41-cal
 
 # The lyriq AIDL audio HAL (vendor.audio-hal-aidl, prebuilt) sets no property after the
 # audio_device.xml preload, so start on its running state; the helper itself waits (bounded)
-# for the DSP1 Protection controls, which wm_adsp adds after the firmware load. A HAL restart
-# runs it again; rewriting the same values is a no-op in cs_dsp.
+# for the "DSP Set CAL_Z" controls. A HAL restart runs it again; rewriting the same values is
+# harmless.
 on property:init.svc.vendor.audio-hal-aidl=running
     start vendor.cs35l41-cal
