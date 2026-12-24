@@ -225,6 +225,12 @@ static int set_gain(struct mixer *mixer, const struct amp *a) {
  * after a standby powers the DSPs up from scratch and downloads the firmware
  * again (about 1.4 s for both amps, which delays every sound after a pause).
  * Setting the switch loads the firmware once and keeps it booted.
+ *
+ * The firmware is picked by "DSP1 Firmware", which the xml sets to Protection
+ * but which also does not stick: left at its default (MBC/VSS) the preload
+ * requests cs35l41-dsp1-mbc-vss.wmfw, which is not shipped, the DSP never
+ * starts and the speakers stay silent. Select Protection first; the driver
+ * only accepts the change while the DSP is not booted.
  */
 static void set_preload(const struct amp *amps) {
     for (unsigned int card = 0; card < MAX_CARDS; card++) {
@@ -236,6 +242,11 @@ static void set_preload(const struct amp *amps) {
         for (int i = 0; i < 2; i++) {
             char name[CTL_NAME_MAX];
             struct mixer_ctl *ctl;
+
+            snprintf(name, sizeof(name), "%sDSP1 Firmware", amps[i].prefix);
+            ctl = mixer_get_ctl_by_name(mixer, name);
+            if (ctl && mixer_ctl_set_enum_by_string(ctl, "Protection") < 0)
+                ALOGE("%s = Protection: write failed (%s)", name, strerror(errno));
 
             snprintf(name, sizeof(name), "%sDSP1 Preload Switch", amps[i].prefix);
             ctl = mixer_get_ctl_by_name(mixer, name);
