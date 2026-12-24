@@ -7,6 +7,6 @@
     <!-- Check the proximity sensor before waking the screen -->
     <bool name="config_proximityCheckOnWake">true</bool>
 
-    <!-- Charging control (toggle via battery/input_suspend) -->
+    <!-- Charging control (bypass via mtk_charger current_cmd) -->
     <bool name="config_chargingControlEnabled">true</bool>
 </resources>

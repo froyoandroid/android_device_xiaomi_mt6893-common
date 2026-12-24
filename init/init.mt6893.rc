@@ -589,6 +589,9 @@ on boot
     write /proc/sys/vm/dirty_writeback_centisecs 300
     chmod 0660 /sys/power/autosleep
 
+    chmod 0664 /proc/mtk_battery_cmd/current_cmd
+    chown system system /proc/mtk_battery_cmd/current_cmd
+
     chmod 0664 /sys/class/leds/lcd-backlight/brightness
     chown system system /sys/class/leds/lcd-backlight/brightness
 
