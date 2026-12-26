@@ -71,7 +71,7 @@ struct amp {
     const char *label;  /* log only */
     const char *prefix; /* component name_prefix + " ", "" for none (chopin-audio.dtsi) */
     int32_t cal_r;
-    int gain; /* "AMP PCM Gain", stock audio_device.xml preload value */
+    int gain; /* "AMP PCM Gain", same as the audio_device.xml preload */
 };
 
 static void sleep_ms(unsigned int ms) {
@@ -267,8 +267,8 @@ static void set_preload(const struct amp *amps) {
 
 int main(void) {
     struct amp amps[2] = {
-            {.label = "left (bottom, @0x40)", .prefix = "", .gain = 17},
-            {.label = "right (top, @0x42)", .prefix = "RCV ", .gain = 16},
+            {.label = "left (bottom, @0x40)", .prefix = "", .gain = 20},
+            {.label = "right (top, @0x42)", .prefix = "RCV ", .gain = 20},
     };
     struct mixer *mixer = NULL;
     unsigned int waited = 0;
