@@ -31,6 +31,18 @@ apply_patch() {
     fi
 }
 
+apply_patch "system/core" "../../$PATCH_DIR/system/core/0001-libutils-rate-limit-RefBase-explicit-destruction-bac.patch"
+apply_patch "system/core" "../../$PATCH_DIR/system/core/0002-fastbootd-Always-return-false-for-GetDeviceLockStatus.patch"
+apply_patch "system/fs/fs_mgr" "../../../$PATCH_DIR/system/fs/fs_mgr/0001-libfs_avb-Allow-LKs-patched-with-kaeru-to-boot-on-AOSP.patch"
+apply_patch "device/lineage/sepolicy" "../../../$PATCH_DIR/device/lineage/sepolicy/0001-sepolicy-Guard-adbroot-policy-behind-non-user-builds.patch"
+apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0001-Revert-codec2-Extend-the-queue-empty-work-hack-to-MT.patch"
+apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0003-libmediaplayerservice-Accept-fractional-I-frame-intervals.patch"
+apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0004-libcameraservice-Keep-Xiaomi-custom-stream-sizes-unrounded.patch"
+apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0005-media-Snap-time-lapse-timestamps-to-the-capture-rate.patch"
+apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0006-libcameraservice-Report-client-and-operating-mode-to.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0001-CameraServiceProxy-Optionally-hold-CAMERA_STREAMING_MID.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0002-GameManagerService-Hold-FIXED_PERFORMANCE-for-games-in-performance-mode.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0003-AdbRootService-Skip-adbroot_service-lookup-on-user-b.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0001-SystemUI-Read-the-colored-status-bar-icons-setting-o.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0002-SystemUI-Pick-the-variable-date-format-once-per-layo.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0003-SystemUI-Apply-the-shade-header-insets-again-once-it.patch"
