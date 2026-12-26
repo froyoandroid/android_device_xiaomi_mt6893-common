@@ -349,6 +349,9 @@ ro.surface_flinger.set_touch_timer_ms=300
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 
+# Suspend
+suspend.max_sleep_time_millis=40000
+
 # TEE
 ro.hardware.kmsetkey=beanpod
 ro.hardware.wechat=beanpod
