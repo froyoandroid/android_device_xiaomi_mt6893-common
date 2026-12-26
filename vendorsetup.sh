@@ -54,6 +54,7 @@ apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0007-DisplayRefr
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0008-DisplayModeDirector-Watch-the-global-battery-saver-r.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0010-Looper-Look-for-an-interrupt-before-asking-for-the-c.patch"
 apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0011-boot-Compile-the-frame-input-and-binder-paths-ahead-.patch"
+apply_patch "frameworks/base" "../../$PATCH_DIR/frameworks/base/0012-wm-Remove-the-back-preview-picture-when-SystemUI-die.patch"
 apply_patch "vendor/apn" "../../$PATCH_DIR/vendor/apn/0001-ID-Drop-the-RAT-restriction-from-the-IMS-APNs.patch"
 apply_patch "frameworks/opt/telephony" "../../../$PATCH_DIR/Mediatek/frameworks/opt/telephony/0001-ServiceStateTracker-Report-NR-as-the-voice-network-i.patch"
 apply_patch "packages/apps/DeviceDiagnostics" "../../../$PATCH_DIR/packages/apps/DeviceDiagnostics/0001-DeviceDiagnostics-Don-t-call-the-storage-lifetime-ba.patch"
