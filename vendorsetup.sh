@@ -35,6 +35,7 @@ apply_patch "system/core" "../../$PATCH_DIR/system/core/0001-libutils-rate-limit
 apply_patch "system/core" "../../$PATCH_DIR/system/core/0002-fastbootd-Always-return-false-for-GetDeviceLockStatus.patch"
 apply_patch "system/fs/fs_mgr" "../../../$PATCH_DIR/system/fs/fs_mgr/0001-libfs_avb-Allow-LKs-patched-with-kaeru-to-boot-on-AOSP.patch"
 apply_patch "device/lineage/sepolicy" "../../../$PATCH_DIR/device/lineage/sepolicy/0001-sepolicy-Guard-adbroot-policy-behind-non-user-builds.patch"
+apply_patch "frameworks/native" "../../$PATCH_DIR/frameworks/native/0001-libui-Skip-SMPTE-2094-50-reads-the-mapper-does-not-list.patch"
 apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0001-Revert-codec2-Extend-the-queue-empty-work-hack-to-MT.patch"
 apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0003-libmediaplayerservice-Accept-fractional-I-frame-intervals.patch"
 apply_patch "frameworks/av" "../../$PATCH_DIR/frameworks/av/0004-libcameraservice-Keep-Xiaomi-custom-stream-sizes-unrounded.patch"
