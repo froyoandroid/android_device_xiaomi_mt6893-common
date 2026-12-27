@@ -47,6 +47,10 @@
     <param name="pcm_playback_channels" value="2" />
     <param name="pcm_playback_period_size" value="1024" />
     <param name="pcm_ultra" value="SCP_ULTRA_Playback" />
+    <!-- PCMs the HAL keeps open that do not use the ultrasound route. VOW_Capture is the MT6359 voice
+         wakeup stream the HAL holds for as long as a hotword model is loaded ("Hey Google"); counting it
+         as a HAL stream keeps the own route, and so proximity outside calls, off for good. -->
+    <param name="pcm_ignore" value="VOW_Capture" />
     <param name="pcm_ultra_flags" value="0x8" />
     <param name="pcm_period_count" value="2" />
     <param name="pcm_stop_threshold" value="0xffffffff" />

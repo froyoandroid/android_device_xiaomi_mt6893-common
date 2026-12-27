@@ -455,6 +455,8 @@ static bool path_is_up(struct mixer *m, const char *name) {
 #define HAL_CAPTURE 2
 
 static int g_own_dev[3] = {-1, -1, -1};   /* pcm_capture, pcm_playback, pcm_ultra */
+#define MAX_IGNORE_DEV 4
+static int g_ignore_dev[MAX_IGNORE_DEV] = {-1, -1, -1, -1};   /* pcm_ignore */
 static unsigned int g_dac_ctls[MAX_ITEMS];
 static int g_ndac;
 static int g_last_busy = -1;
@@ -464,8 +466,24 @@ static const char *playback_path(void);
 static void find_own_pcms(void) {
     static const char *const keys[] = {"pcm_capture", "pcm_playback", "pcm_ultra"};
 
+    const char *ignore = cfg("pcm_ignore");
+    char list[NAME_LEN * MAX_IGNORE_DEV], *save = NULL, *tok;
+    int n = 0;
+
     for (int i = 0; i < 3; i++)
         g_own_dev[i] = find_pcm(g_card, cfg(keys[i]));
+    if (!ignore)
+        return;
+    snprintf(list, sizeof(list), "%s", ignore);
+    for (tok = strtok_r(list, " ,", &save); tok && n < MAX_IGNORE_DEV; tok = strtok_r(NULL, " ,", &save))
+        g_ignore_dev[n++] = find_pcm(g_card, tok);
+}
+
+static bool pcm_ignored(int dev) {
+    for (int i = 0; i < MAX_IGNORE_DEV; i++)
+        if (g_ignore_dev[i] >= 0 && g_ignore_dev[i] == dev)
+            return true;
+    return false;
 }
 
 /*
@@ -516,7 +534,7 @@ static int hal_busy(void) {
     if (g_ctl_fd < 0)
         return 0;
     while (ioctl(g_ctl_fd, SNDRV_CTL_IOCTL_PCM_NEXT_DEVICE, &dev) == 0 && dev >= 0) {
-        if (dev == g_own_dev[0] || dev == g_own_dev[1] || dev == g_own_dev[2])
+        if (dev == g_own_dev[0] || dev == g_own_dev[1] || dev == g_own_dev[2] || pcm_ignored(dev))
             continue;
         for (int s = SNDRV_PCM_STREAM_PLAYBACK; s <= SNDRV_PCM_STREAM_CAPTURE; s++) {
             struct snd_pcm_info info;
