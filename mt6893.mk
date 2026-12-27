@@ -199,6 +199,7 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/proc/mtk_
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0 0)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,0 1)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
+BYPASS_CHARGE_SUPPORTED := true
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
