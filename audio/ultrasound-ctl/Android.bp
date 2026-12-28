@@ -28,9 +28,14 @@ cc_library_shared {
 cc_binary {
     name: "ultrasound-ctl",
     vendor: true,
-    srcs: ["ultrasound_ctl.c"],
+    srcs: [
+        "ultrasound_ctl.c",
+        "vow_hal.cpp",
+    ],
     init_rc: ["ultrasound_ctl.rc"],
     shared_libs: [
+        "android.hardware.audio.core-V2-ndk",
+        "libbinder_ndk",
         "libcutils",
         "libexpat",
         "liblog",

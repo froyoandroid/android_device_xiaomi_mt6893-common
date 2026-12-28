@@ -41,3 +41,6 @@ type vendor_proc_vm, fs_type, proc_type;
 
 # Low power mode control
 type vendor_proc_lpm, fs_type, proc_type;
+
+# VOW keyword model state
+type sysfs_vow, fs_type, sysfs_type;

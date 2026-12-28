@@ -26,6 +26,8 @@
  */
 #define LOG_TAG "ultrasound-ctl"
 
+#include "vow_hal.h"
+
 #include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -851,6 +853,39 @@ static void usnd_stop(bool rampdown, bool suspend) {
     ALOGI("stopped");
 }
 
+/*
+ * Stock open() turns VOW off through the HAL while the usecase is open and closeInternal() turns it
+ * back on (setForceDisableVoiceWakeUpForUsnd), since the capture shares the PMIC mic path and pads
+ * with VOW. Do the same, and only while a keyword model is loaded: with no model the HAL keeps VOW
+ * off anyway, and turning it on at close would start it with nothing to listen for.
+ */
+static bool g_vow_paused;
+
+static bool vow_model_loaded(void) {
+    char buf[16] = {0};
+    int fd = open("/sys/class/misc/vow/vow_ModelLoaded", O_RDONLY | O_CLOEXEC);
+    ssize_t n;
+
+    if (fd < 0)
+        return false;
+    n = read(fd, buf, sizeof(buf) - 1);
+    close(fd);
+    return n > 0 && strtol(buf, NULL, 10) > 0;
+}
+
+static void vow_pause(void) {
+    if (!g_vow_paused && vow_model_loaded() && vow_hal_set(false) == 0)
+        g_vow_paused = true;
+}
+
+static void vow_resume(void) {
+    if (!g_vow_paused)
+        return;
+    g_vow_paused = false;
+    if (vow_model_loaded())
+        vow_hal_set(true);
+}
+
 /* open (0x248d8c); g_lock held, state CLOSED */
 static int usnd_open(void) {
     long v[9], on;
@@ -889,6 +924,7 @@ static int usnd_open(void) {
         apply_path(cfg("usecase"), false);
         return -EIO;
     }
+    vow_pause();
     g_state = USND_OPENED;
     return 0;
 }
@@ -907,6 +943,7 @@ static void usnd_close(void) {
     apply_path(cfg("usecase_speaker"), false);
     if (cfg_long("engine_off", &off))
         set_ctl_int(cfg("ctl_engine_state"), off);
+    vow_resume();
 }
 
 /*

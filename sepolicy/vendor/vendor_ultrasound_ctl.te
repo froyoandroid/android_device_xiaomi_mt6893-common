@@ -21,6 +21,13 @@ allow vendor_ultrasound_ctl proc_asound:file r_file_perms;
 allow vendor_ultrasound_ctl vendor_configs_file:dir r_dir_perms;
 allow vendor_ultrasound_ctl vendor_configs_file:file r_file_perms;
 
+# MTK_VOW_ENABLE to the audio HAL around the usecase (IModule setVendorParameters)
+binder_use(vendor_ultrasound_ctl)
+hal_client_domain(vendor_ultrasound_ctl, hal_audio)
+
+# /sys/class/misc/vow/vow_ModelLoaded
+allow vendor_ultrasound_ctl sysfs_vow:file r_file_perms;
+
 # partial wake lock while the usecase is enabled (stock acquire_wake_lock); rc grants BLOCK_SUSPEND
 allow vendor_ultrasound_ctl sysfs_wake_lock:file rw_file_perms;
 allow vendor_ultrasound_ctl self:global_capability2_class_set block_suspend;

@@ -98,3 +98,6 @@ genfscon proc /sys/vm/compaction_proactiveness                                  
 
 # Low power mode control
 genfscon proc /mtk_lpm/cpuidle/control/buck_mode                                                    u:object_r:vendor_proc_lpm:s0
+
+# VOW keyword model state for ultrasound-ctl
+genfscon sysfs /devices/virtual/misc/vow/vow_ModelLoaded                                           u:object_r:sysfs_vow:s0
