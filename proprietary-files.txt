@@ -491,7 +491,6 @@ vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|
 vendor/lib/libvcodec_oal.so|db95450ca8995bf243b397d4cbb81714fe92785a|43f4da7d0a206808796879b7a48209108e788298
 vendor/lib/libvcodec_utility_v3a.so|fc3caa19161a1c644a9a07b9287c567f1b18afe0|04d9ae1de8c7f268b2a933cfe5785f15e824f33c
 vendor/lib/libvcodecdrv_header_stub.so|ba1b90fb0cd8ec3fe8b533d9127b638096f56138
-vendor/lib/libvcodecdrv_v3a.so|d4792059a7691140096c5f292a0edcbadc0af955
 vendor/lib/libvpudv3a_vcodec.so|e08d10a549f574cce04acc00e0e0c565209d8919
 vendor/lib64/libaiselector.so:vendor/lib64/libaiselector-v35.so;FIX_SONAME|5f184eadefe4c2eecd6194b37b34826f55640450|9642d07d67e95b7578e0b3df2fe67587bb9a3067
 vendor/lib64/libcodec2_fsr.so|bdec04b87d089d7b850b570d2a3a393a623930c1
@@ -513,6 +512,12 @@ vendor/lib64/mt6893/libpq_sec.so;SYMLINK=vendor/lib64/libpq_sec.so|e3e2c726a8990
 vendor/lib64/mt6893/libpqparamparser.so:vendor/lib64/libpqparamparser-v35.so;FIX_SONAME|7cb220663103d6fc85b0c1df6274ba8d7d85867f|8524ab67e1c8c590b7c26ceaf06f86524c6f871d
 vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so|30b9364b9425746be83d7ff0b07ef7bf3d541ee7
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so|9c4320041eb90deaa7555bd21fa812be324d2aec
+
+# Media (VDEC) - from chopin V14.0.6.0.TKPMIXM
+vendor/lib/libvcodecdrv.so:vendor/lib/libvcodecdrv_stock.so;FIX_SONAME|f25b79f29f6ed8c3f8c46daa63b19a19064334d3|d24928bed7843898e9eb9527417e834574c4e3eb
+
+# Media (VDEC) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/lib/libvcodecdrv_v3a.so:vendor/lib/libvcodecdrv_lyriq.so;FIX_SONAME|d4792059a7691140096c5f292a0edcbadc0af955|e8e90c1d429faa080cf50fadcb51154bc86b847c
 
 # Mlipay
 

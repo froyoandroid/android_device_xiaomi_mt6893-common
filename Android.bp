@@ -26,6 +26,23 @@ cc_library_shared {
     ],
 }
 
+cc_library_shared {
+    name: "libvcodecdrv_v3a",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["shims/libvcodecdrv_v3a.c"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+}
+
 // The soter rc declares its HIDL interface for on-demand start, and
 // host_init_verifier only accepts interfaces from hidl_interface or
 // prebuilt_hidl_interfaces modules. The interface ships as a blob.

@@ -44,6 +44,19 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('__aeabi_memset')
         .clear_symbol_version('__gnu_Unwind_Find_exidx'),
 
+    # libvcodecdrv_v3a.so is a shim that loads both video drivers and
+    # exports eVDecDrvQueryCapability and eVEncDrvQueryCapability, which
+    # the drivers also call themselves. Mark them DF_SYMBOLIC so that those
+    # calls stay inside the driver.
+    'vendor/lib/libvcodecdrv_lyriq.so': blob_fixup()
+        .binary_regex_replace(re.escape(bytes.fromhex('1e00000008000000fbffff6f01000000')),
+                              bytes.fromhex('1e0000000a000000fbffff6f01000000')),
+
+    'vendor/lib/libvcodecdrv_stock.so': blob_fixup()
+        .replace_needed('libvcodec_utility.so', 'libvcodec_utility_v3a.so')
+        .binary_regex_replace(re.escape(bytes.fromhex('1e00000008000000fbffff6f01000000')),
+                              bytes.fromhex('1e0000000a000000fbffff6f01000000')),
+
     'vendor/lib64/egl/libGLESr32p1.so': blob_fixup()
         .replace_needed('libgpud.so', 'libgpud_stock.so'),
     'vendor/lib64/libbluetooth_mtk.so': blob_fixup()
