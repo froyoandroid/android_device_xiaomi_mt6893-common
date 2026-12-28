@@ -2,13 +2,19 @@
 /*
  * libvcodecdrv_v3a.so for the v3a vpud (libvpudv3a_vcodec.so).
  *
- * Decoding goes to the stock 32-bit libvcodecdrv.so of this platform,
- * installed as libvcodecdrv_stock.so: its secure H.264 decoder lays out the
- * instance and frame data the way the secure decoder TA in this firmware
- * expects. Encoding stays on the v3a driver the vpud shipped with,
- * installed as libvcodecdrv_lyriq.so.
+ * The v3a driver the vpud shipped with is installed as
+ * libvcodecdrv_lyriq.so. It keeps every encoder and every clear decoder,
+ * and sees exactly the calls the vpud makes, untranslated.
  *
- * The stock driver predates the v3a interface in two places:
+ * Secure decoders go to the stock 32-bit libvcodecdrv.so of this platform,
+ * installed as libvcodecdrv_stock.so: its secure decoders lay out the
+ * instance and frame data the way the secure decoder TAs in this firmware
+ * expect. Each decoder handle is owned by the driver that created it, and
+ * every call on a handle goes to its owner; handles this library does not
+ * know belong to the v3a driver.
+ *
+ * The stock driver predates the v3a interface in two places, translated
+ * for the decoders it owns only:
  *  - VDEC_DRV_FRAMEBUF_T is 0x1d0 bytes instead of 0x1e0. The secure memory
  *    handle is a u32 at +0x84 instead of a u64 at +0x88, the u32 at +0x98
  *    moves to +0x8c, and everything from the plane array on (0x140 bytes)
@@ -16,15 +22,19 @@
  *    driver as per instance shadow copies, and mapped back to the caller's
  *    own buffer whenever the driver returns one.
  *  - eVDecDrvQueryCapability returns VDEC_DRV_QUERY_VIDEO_FORMAT_T without
- *    u4MaxBitDepth at +0x20, mtk_video_fmt entries of 12 bytes instead of 16
- *    and mtk_codec_framesizes entries of 36 bytes instead of 40, and names
- *    HEVC 'H265' and VC-1 'WVC1', which the v3a driver does not list.
+ *    u4MaxBitDepth at +0x20.
  *
  * Both drivers are opened RTLD_LOCAL, and both are marked DF_SYMBOLIC by
  * extract-files so that their own calls to eVDecDrvQueryCapability and
  * eVEncDrvQueryCapability bind inside themselves rather than to this
  * library. The query wrappers also pass a call that comes from inside one
  * of the drivers straight to that driver, untranslated.
+ *
+ * eVDecDrvQueryCapability takes no handle. The vpud asks for the video
+ * format (1) and the frame layout (4) of a decoder while it initialises
+ * it, right after calls on that decoder's handle from the same thread, so
+ * those two go to the driver that owns the handle last used on the calling
+ * thread. Every other query goes to the v3a driver.
  *
  * Secure (SVP) decoding is gated by vendor.vcodecdrv_v3a.sec, read when a
  * decoder is created. An instance is secure when it is created with one of
@@ -34,7 +44,7 @@
  *  1 - create and initialise them, but fail every decode call,
  *  2 - decode, up to vendor.vcodecdrv_v3a.sec_frames calls per instance
  *      (default 1), then fail every further decode call.
- * Refused calls never reach the stock driver. Clear decoders are unaffected.
+ * Refused calls never reach the stock driver. Clear decoders never reach it.
  *
  * Based on the rosemary shim by Firmank (Firmank123/device_xiaomi_rosemary
  * 996ab41, 4412dd8, a69be12).
@@ -63,7 +73,7 @@ typedef uintptr_t uptr;
 #define DRV_FAIL 1
 
 #define STOCK_LIB "libvcodecdrv_stock.so"
-#define VENC_LIB "libvcodecdrv_lyriq.so"
+#define V3A_LIB "libvcodecdrv_lyriq.so"
 
 /* VDEC_DRV_FRAMEBUF_T */
 #define V3A_FB_SIZE 0x1e0
@@ -79,19 +89,13 @@ typedef uintptr_t uptr;
 
 /* eVDecDrvQueryCapability types */
 #define VDEC_QUERY_VIDEO_FORMAT 1
-#define VDEC_QUERY_SUPPORTED_FORMATS 5
-#define VDEC_QUERY_FRAME_SIZES 6
-#define VDEC_CAP_ENTRIES 128
+#define VDEC_QUERY_FRAME_LAYOUT 4
 #define VDEC_MAX_BIT_DEPTH 10
 
 /* eVDecDrvGetParam / eVDecDrvSetParam types */
 #define VDEC_GET_DISP_FRAME_BUFFER 2
 #define VDEC_GET_FREE_FRAME_BUFFER 3
 #define VDEC_SET_CALLBACK 20
-
-#define FOURCC_H265 0x35363248u /* 'H265' */
-#define FOURCC_HEVC 0x43564548u /* 'HEVC' */
-#define FOURCC_WVC1 0x31435657u /* 'WVC1' */
 
 /* VDEC_DRV_VIDEO_FORMAT_T values eVDecDrvCreate treats as SVP */
 #define VDEC_FORMAT_H264_SEC 29
@@ -130,7 +134,6 @@ struct fb_slot {
 struct vdec_inst {
     uptr handle;
     u32 format;
-    int secure;
     int sec_mode;
     unsigned long sec_frames;
     unsigned long sec_decoded;
@@ -141,30 +144,38 @@ struct vdec_inst {
     struct fb_slot slots[MAX_FB_SLOTS];
 };
 
+/* Decoders owned by the stock driver. Any other handle is the v3a driver's. */
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct vdec_inst *g_inst[MAX_INSTANCES];
+
+/* The decoder handle last used on this thread, for eVDecDrvQueryCapability. */
+static __thread uptr t_handle;
 
 struct drv_range {
     const char *name;
     uptr lo, hi;
 };
 
-static struct drv_range g_range[2] = {{STOCK_LIB, 0, 0}, {VENC_LIB, 0, 0}};
+static struct drv_range g_range[2] = {{STOCK_LIB, 0, 0}, {V3A_LIB, 0, 0}};
 #define RANGE_STOCK 0
-#define RANGE_VENC 1
+#define RANGE_V3A 1
+
+struct vdec_ops {
+    u32 (*query)(u32, void *, void *);
+    u32 (*create)(uptr *, u32);
+    u32 (*release)(uptr, u32);
+    u32 (*init)(uptr, uptr, uptr, uptr);
+    u32 (*deinit)(uptr, uptr, uptr, uptr);
+    u32 (*decode)(uptr, void *, void *, uptr);
+    u32 (*decode_ex)(uptr, uptr, uptr, uptr);
+    u32 (*get_param)(uptr, u32, void *, void *);
+    u32 (*set_param)(uptr, u32, void *, void *);
+};
 
 static struct {
-    u32 (*vdec_query)(u32, void *, void *);
-    u32 (*vdec_create)(uptr *, u32);
-    u32 (*vdec_release)(uptr, u32);
-    u32 (*vdec_init)(uptr, uptr, uptr, uptr);
-    u32 (*vdec_deinit)(uptr, uptr, uptr, uptr);
-    u32 (*vdec_decode)(uptr, void *, void *, uptr);
-    u32 (*vdec_decode_ex)(uptr, uptr, uptr, uptr);
-    u32 (*vdec_get_param)(uptr, u32, void *, void *);
-    u32 (*vdec_set_param)(uptr, u32, void *, void *);
+    struct vdec_ops vdec_stock;
+    struct vdec_ops vdec_v3a;
     u32 (*venc_query_stock)(u32, void *, void *);
-    u32 (*vdec_query_venc_lib)(u32, void *, void *);
     u32 (*venc_query)(u32, void *, void *);
     u32 (*venc_create)(uptr, uptr, uptr, uptr);
     u32 (*venc_release)(uptr, uptr, uptr, uptr);
@@ -207,31 +218,37 @@ static int resolve(void *h, const char *name, void *out) {
     return sym != NULL;
 }
 
+static int resolve_vdec(void *h, struct vdec_ops *ops) {
+    int ok = 1;
+    ok &= resolve(h, "eVDecDrvQueryCapability", &ops->query);
+    ok &= resolve(h, "eVDecDrvCreate", &ops->create);
+    ok &= resolve(h, "eVDecDrvRelease", &ops->release);
+    ok &= resolve(h, "eVDecDrvInit", &ops->init);
+    ok &= resolve(h, "eVDecDrvDeInit", &ops->deinit);
+    ok &= resolve(h, "eVDecDrvDecode", &ops->decode);
+    ok &= resolve(h, "eVDecDrvDecodeEx", &ops->decode_ex);
+    ok &= resolve(h, "eVDecDrvGetParam", &ops->get_param);
+    ok &= resolve(h, "eVDecDrvSetParam", &ops->set_param);
+    return ok;
+}
+
 static void load_drivers(void) {
     void *stock = open_lib(STOCK_LIB);
-    void *venc = open_lib(VENC_LIB);
+    void *v3a = open_lib(V3A_LIB);
     int ok = 1;
 
-    ok &= resolve(stock, "eVDecDrvQueryCapability", &drv.vdec_query);
-    ok &= resolve(stock, "eVDecDrvCreate", &drv.vdec_create);
-    ok &= resolve(stock, "eVDecDrvRelease", &drv.vdec_release);
-    ok &= resolve(stock, "eVDecDrvInit", &drv.vdec_init);
-    ok &= resolve(stock, "eVDecDrvDeInit", &drv.vdec_deinit);
-    ok &= resolve(stock, "eVDecDrvDecode", &drv.vdec_decode);
-    ok &= resolve(stock, "eVDecDrvDecodeEx", &drv.vdec_decode_ex);
-    ok &= resolve(stock, "eVDecDrvGetParam", &drv.vdec_get_param);
-    ok &= resolve(stock, "eVDecDrvSetParam", &drv.vdec_set_param);
+    ok &= resolve_vdec(stock, &drv.vdec_stock);
     ok &= resolve(stock, "eVEncDrvQueryCapability", &drv.venc_query_stock);
 
-    ok &= resolve(venc, "eVDecDrvQueryCapability", &drv.vdec_query_venc_lib);
-    ok &= resolve(venc, "eVEncDrvQueryCapability", &drv.venc_query);
-    ok &= resolve(venc, "eVEncDrvCreate", &drv.venc_create);
-    ok &= resolve(venc, "eVEncDrvRelease", &drv.venc_release);
-    ok &= resolve(venc, "eVEncDrvInit", &drv.venc_init);
-    ok &= resolve(venc, "eVEncDrvDeInit", &drv.venc_deinit);
-    ok &= resolve(venc, "eVEncDrvEncode", &drv.venc_encode);
-    ok &= resolve(venc, "eVEncDrvGetParam", &drv.venc_get_param);
-    ok &= resolve(venc, "eVEncDrvSetParam", &drv.venc_set_param);
+    ok &= resolve_vdec(v3a, &drv.vdec_v3a);
+    ok &= resolve(v3a, "eVEncDrvQueryCapability", &drv.venc_query);
+    ok &= resolve(v3a, "eVEncDrvCreate", &drv.venc_create);
+    ok &= resolve(v3a, "eVEncDrvRelease", &drv.venc_release);
+    ok &= resolve(v3a, "eVEncDrvInit", &drv.venc_init);
+    ok &= resolve(v3a, "eVEncDrvDeInit", &drv.venc_deinit);
+    ok &= resolve(v3a, "eVEncDrvEncode", &drv.venc_encode);
+    ok &= resolve(v3a, "eVEncDrvGetParam", &drv.venc_get_param);
+    ok &= resolve(v3a, "eVEncDrvSetParam", &drv.venc_set_param);
 
     for (int i = 0; i < 2; i++) dl_iterate_phdr(find_range, &g_range[i]);
 
@@ -378,7 +395,7 @@ static int sec_decode_allowed(uptr handle) {
 
     pthread_mutex_lock(&g_lock);
     struct vdec_inst *inst = find_inst(handle);
-    if (inst && inst->secure) {
+    if (inst) {
         mode = inst->sec_mode;
         frames = inst->sec_frames;
         format = inst->format;
@@ -404,73 +421,54 @@ static int sec_decode_allowed(uptr handle) {
     return allowed;
 }
 
-/* --- capability tables --- */
+/* --- VDEC --- */
 
-static u32 cap_fourcc(u32 fourcc) {
-    return fourcc == FOURCC_H265 ? FOURCC_HEVC : fourcc;
+/*
+ * Returns 1 when the stock driver owns handle, and makes handle the decoder
+ * last used on this thread.
+ */
+static int stock_owns(uptr handle) {
+    t_handle = handle;
+    pthread_mutex_lock(&g_lock);
+    int owned = find_inst(handle) != NULL;
+    pthread_mutex_unlock(&g_lock);
+    return owned;
 }
 
-/* 12-byte {fourcc, type, num_planes} -> 16-byte {fourcc, type, num_planes, 0} */
-static void expand_formats(u32 *w) {
-    u32 tmp[VDEC_CAP_ENTRIES * 3];
-    int n = 0;
-    memcpy(tmp, w, sizeof(tmp));
-    memset(w, 0, VDEC_CAP_ENTRIES * 4 * sizeof(u32));
-    for (int i = 0; i < VDEC_CAP_ENTRIES; i++) {
-        const u32 *e = &tmp[i * 3];
-        if (e[0] == FOURCC_WVC1) continue;
-        w[n * 4 + 0] = cap_fourcc(e[0]);
-        w[n * 4 + 1] = e[1];
-        w[n * 4 + 2] = e[2];
-        n++;
-    }
+/* Returns 1 when the decoder last used on this thread is the stock driver's. */
+static int stock_owns_current(void) {
+    pthread_mutex_lock(&g_lock);
+    int owned = find_inst(t_handle) != NULL;
+    pthread_mutex_unlock(&g_lock);
+    return owned;
 }
 
 /*
- * 36-byte {fourcc, profile, level, stepwise[6]} ->
- * 40-byte {fourcc, profile, level, 0, stepwise[6]}
+ * Drops the entry of a decoder the stock driver has already released whose
+ * handle a driver just returned again. Callers hold g_lock.
  */
-static void expand_frame_sizes(u32 *w) {
-    u32 tmp[VDEC_CAP_ENTRIES * 9];
-    int n = 0;
-    memcpy(tmp, w, sizeof(tmp));
-    memset(w, 0, VDEC_CAP_ENTRIES * 10 * sizeof(u32));
-    for (int i = 0; i < VDEC_CAP_ENTRIES; i++) {
-        const u32 *e = &tmp[i * 9];
-        if (e[0] == FOURCC_WVC1) continue;
-        w[n * 10 + 0] = cap_fourcc(e[0]);
-        w[n * 10 + 1] = e[1];
-        w[n * 10 + 2] = e[2];
-        memcpy(&w[n * 10 + 4], &e[3], 6 * sizeof(u32));
-        n++;
-    }
+static void forget_stale(uptr handle) {
+    for (int i = 0; i < MAX_INSTANCES; i++)
+        if (g_inst[i] && g_inst[i]->handle == handle) g_inst[i] = NULL;
 }
-
-/* --- VDEC --- */
 
 EXPORT __attribute__((noinline)) u32 eVDecDrvQueryCapability(u32 type, void *in, void *out) {
     const void *ret_addr = __builtin_return_address(0);
     if (!ready()) return DRV_FAIL;
-    if (called_from(RANGE_STOCK, ret_addr)) return drv.vdec_query(type, in, out);
-    if (called_from(RANGE_VENC, ret_addr)) return drv.vdec_query_venc_lib(type, in, out);
+    if (called_from(RANGE_STOCK, ret_addr)) return drv.vdec_stock.query(type, in, out);
+    if (called_from(RANGE_V3A, ret_addr)) return drv.vdec_v3a.query(type, in, out);
 
-    u32 ret = drv.vdec_query(type, in, out);
-    if (ret != DRV_OK || !out) return ret;
+    if ((type != VDEC_QUERY_VIDEO_FORMAT && type != VDEC_QUERY_FRAME_LAYOUT) ||
+        !stock_owns_current())
+        return drv.vdec_v3a.query(type, in, out);
 
-    u32 *w = out;
-    switch (type) {
-        case VDEC_QUERY_VIDEO_FORMAT:
-            /* The vpud zeroes the 0x2c-byte struct before asking. */
-            w[10] = w[9];
-            w[9] = w[8];
-            w[8] = VDEC_MAX_BIT_DEPTH;
-            break;
-        case VDEC_QUERY_SUPPORTED_FORMATS:
-            expand_formats(w);
-            break;
-        case VDEC_QUERY_FRAME_SIZES:
-            expand_frame_sizes(w);
-            break;
+    u32 ret = drv.vdec_stock.query(type, in, out);
+    if (ret == DRV_OK && out && type == VDEC_QUERY_VIDEO_FORMAT) {
+        /* The vpud zeroes the struct before asking. */
+        u32 *w = out;
+        w[10] = w[9];
+        w[9] = w[8];
+        w[8] = VDEC_MAX_BIT_DEPTH;
     }
     return ret;
 }
@@ -478,26 +476,36 @@ EXPORT __attribute__((noinline)) u32 eVDecDrvQueryCapability(u32 type, void *in,
 EXPORT u32 eVDecDrvCreate(uptr *handle, u32 format) {
     if (!ready()) return DRV_FAIL;
 
-    int secure = is_secure_format(format);
-    int mode = secure ? sec_mode() : SEC_REFUSE;
-    if (secure && mode == SEC_REFUSE) {
+    if (!is_secure_format(format)) {
+        u32 ret = drv.vdec_v3a.create(handle, format);
+        if (ret == DRV_OK && handle && *handle) {
+            pthread_mutex_lock(&g_lock);
+            forget_stale(*handle);
+            pthread_mutex_unlock(&g_lock);
+            t_handle = *handle;
+        }
+        return ret;
+    }
+
+    int mode = sec_mode();
+    if (mode == SEC_REFUSE) {
         LOGW("refusing to create a secure decoder (format %u): %s=%d", format, SEC_PROP, mode);
         if (handle) *handle = 0;
         return DRV_FAIL;
     }
 
-    u32 ret = drv.vdec_create(handle, format);
+    u32 ret = drv.vdec_stock.create(handle, format);
     if (ret != DRV_OK || !handle || !*handle) return ret;
+    t_handle = *handle;
 
     struct vdec_inst *inst = calloc(1, sizeof(*inst));
     if (inst) {
         inst->handle = *handle;
         inst->format = format;
-        inst->secure = secure;
         inst->sec_mode = mode;
-        if (secure && mode == SEC_DECODE)
-            inst->sec_frames = prop_ulong(SEC_FRAMES_PROP, SEC_FRAMES_DEFAULT);
+        if (mode == SEC_DECODE) inst->sec_frames = prop_ulong(SEC_FRAMES_PROP, SEC_FRAMES_DEFAULT);
         pthread_mutex_lock(&g_lock);
+        forget_stale(*handle);
         int i;
         for (i = 0; i < MAX_INSTANCES && g_inst[i]; i++)
             ;
@@ -511,39 +519,48 @@ EXPORT u32 eVDecDrvCreate(uptr *handle, u32 format) {
     }
 
     LOGE("no room for decoder instance %#lx", (unsigned long)*handle);
-    drv.vdec_release(*handle, format);
+    drv.vdec_stock.release(*handle, format);
     *handle = 0;
+    t_handle = 0;
     return DRV_FAIL;
 }
 
 EXPORT u32 eVDecDrvRelease(uptr handle, u32 format) {
     if (!ready()) return DRV_FAIL;
-    u32 ret = drv.vdec_release(handle, format);
 
-    struct vdec_inst *inst = NULL;
+    struct vdec_inst *inst;
     pthread_mutex_lock(&g_lock);
-    for (int i = 0; i < MAX_INSTANCES; i++) {
-        if (g_inst[i] && g_inst[i]->handle == handle) {
-            inst = g_inst[i];
-            g_inst[i] = NULL;
-            break;
-        }
-    }
+    inst = find_inst(handle);
+    pthread_mutex_unlock(&g_lock);
+    if (t_handle == handle) t_handle = 0;
+    if (!inst) return drv.vdec_v3a.release(handle, format);
+
+    /* The entry stays until the driver is done, its callbacks may still ask. */
+    u32 ret = drv.vdec_stock.release(handle, format);
+    pthread_mutex_lock(&g_lock);
+    for (int i = 0; i < MAX_INSTANCES; i++)
+        if (g_inst[i] == inst) g_inst[i] = NULL;
     pthread_mutex_unlock(&g_lock);
     free(inst);
     return ret;
 }
 
 EXPORT u32 eVDecDrvInit(uptr handle, uptr a1, uptr a2, uptr a3) {
-    return ready() ? drv.vdec_init(handle, a1, a2, a3) : DRV_FAIL;
+    if (!ready()) return DRV_FAIL;
+    if (!stock_owns(handle)) return drv.vdec_v3a.init(handle, a1, a2, a3);
+    return drv.vdec_stock.init(handle, a1, a2, a3);
 }
 
 EXPORT u32 eVDecDrvDeInit(uptr handle, uptr a1, uptr a2, uptr a3) {
-    return ready() ? drv.vdec_deinit(handle, a1, a2, a3) : DRV_FAIL;
+    if (!ready()) return DRV_FAIL;
+    if (!stock_owns(handle)) return drv.vdec_v3a.deinit(handle, a1, a2, a3);
+    return drv.vdec_stock.deinit(handle, a1, a2, a3);
 }
 
 EXPORT u32 eVDecDrvDecode(uptr handle, void *bitstream, void *fb, uptr flag) {
     if (!ready()) return DRV_FAIL;
+    if (!stock_owns(handle)) return drv.vdec_v3a.decode(handle, bitstream, fb, flag);
+
     if (!sec_decode_allowed(handle)) return DRV_FAIL;
     void *stock_fb = fb;
     if (fb) {
@@ -553,19 +570,23 @@ EXPORT u32 eVDecDrvDecode(uptr handle, void *bitstream, void *fb, uptr flag) {
         pthread_mutex_unlock(&g_lock);
         if (!stock_fb) return DRV_FAIL;
     }
-    return drv.vdec_decode(handle, bitstream, stock_fb, flag);
+    return drv.vdec_stock.decode(handle, bitstream, stock_fb, flag);
 }
 
 /* Takes no frame buffer; output buffers come through the get callback. */
 EXPORT u32 eVDecDrvDecodeEx(uptr handle, uptr bitstream, uptr a2, uptr a3) {
     if (!ready()) return DRV_FAIL;
+    if (!stock_owns(handle)) return drv.vdec_v3a.decode_ex(handle, bitstream, a2, a3);
+
     if (!sec_decode_allowed(handle)) return DRV_FAIL;
-    return drv.vdec_decode_ex(handle, bitstream, a2, a3);
+    return drv.vdec_stock.decode_ex(handle, bitstream, a2, a3);
 }
 
 EXPORT u32 eVDecDrvGetParam(uptr handle, u32 type, void *in, void *out) {
     if (!ready()) return DRV_FAIL;
-    u32 ret = drv.vdec_get_param(handle, type, in, out);
+    if (!stock_owns(handle)) return drv.vdec_v3a.get_param(handle, type, in, out);
+
+    u32 ret = drv.vdec_stock.get_param(handle, type, in, out);
     if (ret != DRV_OK || !out ||
         (type != VDEC_GET_DISP_FRAME_BUFFER && type != VDEC_GET_FREE_FRAME_BUFFER))
         return ret;
@@ -581,8 +602,8 @@ EXPORT u32 eVDecDrvGetParam(uptr handle, u32 type, void *in, void *out) {
 
 EXPORT u32 eVDecDrvSetParam(uptr handle, u32 type, void *in, void *out) {
     if (!ready()) return DRV_FAIL;
-    if (type != VDEC_SET_CALLBACK || !in)
-        return drv.vdec_set_param(handle, type, in, out);
+    if (!stock_owns(handle)) return drv.vdec_v3a.set_param(handle, type, in, out);
+    if (type != VDEC_SET_CALLBACK || !in) return drv.vdec_stock.set_param(handle, type, in, out);
 
     uint64_t cb[CB_SLOTS];
     memcpy(cb, in, sizeof(cb));
@@ -596,7 +617,7 @@ EXPORT u32 eVDecDrvSetParam(uptr handle, u32 type, void *in, void *out) {
         if (inst->get_fb) cb[CB_GET_FB] = (uptr)get_fb_cb;
     }
     pthread_mutex_unlock(&g_lock);
-    return drv.vdec_set_param(handle, type, cb, out);
+    return drv.vdec_stock.set_param(handle, type, cb, out);
 }
 
 /* --- VENC --- */
