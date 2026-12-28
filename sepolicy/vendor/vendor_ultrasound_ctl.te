@@ -25,6 +25,9 @@ allow vendor_ultrasound_ctl vendor_configs_file:file r_file_perms;
 binder_use(vendor_ultrasound_ctl)
 hal_client_domain(vendor_ultrasound_ctl, hal_audio)
 
+# VOW paused flag, kept across restarts
+set_prop(vendor_ultrasound_ctl, vendor_ultrasound_ctl_prop)
+
 # /sys/class/misc/vow/vow_ModelLoaded
 allow vendor_ultrasound_ctl sysfs_vow:file r_file_perms;
 

@@ -28,6 +28,8 @@
 
 #include "vow_hal.h"
 
+#include <cutils/properties.h>
+
 #include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -861,6 +863,9 @@ static void usnd_stop(bool rampdown, bool suspend) {
  */
 static bool g_vow_paused;
 
+/* Set while VOW is paused, so an instance that was killed meanwhile gets turned back on at the next start */
+#define VOW_PAUSED_PROP "vendor.ultrasound_ctl.vow_paused"
+
 static bool vow_model_loaded(void) {
     char buf[16] = {0};
     int fd = open("/sys/class/misc/vow/vow_ModelLoaded", O_RDONLY | O_CLOEXEC);
@@ -874,16 +879,23 @@ static bool vow_model_loaded(void) {
 }
 
 static void vow_pause(void) {
-    if (!g_vow_paused && vow_model_loaded() && vow_hal_set(false) == 0)
+    if (g_vow_paused || !vow_model_loaded())
+        return;
+    property_set(VOW_PAUSED_PROP, "1");
+    if (vow_hal_set(false) == 0)
         g_vow_paused = true;
+    else
+        property_set(VOW_PAUSED_PROP, "0");
 }
 
 static void vow_resume(void) {
     if (!g_vow_paused)
         return;
     g_vow_paused = false;
-    if (vow_model_loaded())
-        vow_hal_set(true);
+    /* keep the property when the HAL does not answer, so the next start tries again */
+    if (vow_model_loaded() && vow_hal_set(true) != 0)
+        return;
+    property_set(VOW_PAUSED_PROP, "0");
 }
 
 /* open (0x248d8c); g_lock held, state CLOSED */
@@ -1184,6 +1196,11 @@ int main(int argc, char **argv) {
      */
     usnd_force_off();
     wake_lock(false);
+    if (property_get_bool(VOW_PAUSED_PROP, false)) {
+        ALOGI("VOW left paused by a previous instance, turning it back on");
+        g_vow_paused = true;
+        vow_resume();
+    }
     if (route_policy_own() && !hal_busy()) {
         const char *keys[2] = {"route_output", "own_input"};
 

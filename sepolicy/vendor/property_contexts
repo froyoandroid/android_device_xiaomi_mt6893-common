@@ -40,3 +40,6 @@ ro.vendor.smvr.                              u:object_r:vendor_mtk_smvr_prop:s0
 
 # Bluetooth
 vendor.bt.macaddr                           u:object_r:vendor_bt_mac_prop:s0 exact string
+
+# ultrasound-ctl
+vendor.ultrasound_ctl.vow_paused            u:object_r:vendor_ultrasound_ctl_prop:s0 exact bool
