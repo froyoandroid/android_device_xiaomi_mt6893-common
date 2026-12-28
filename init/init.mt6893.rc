@@ -637,10 +637,8 @@ on boot
     chown system system /sys/class/leds/blue/blink
 
     # Haptic strength override (AresParts)
-    chmod 0664 /sys/devices/platform/11d03000.i2c7/i2c-7/7-005a/vmax
-    chown system system /sys/devices/platform/11d03000.i2c7/i2c-7/7-005a/vmax
-    chmod 0664 /sys/devices/platform/11d03000.i2c7/i2c-7/7-005a/gain_scale
-    chown system system /sys/devices/platform/11d03000.i2c7/i2c-7/7-005a/gain_scale
+    chmod 0664 /sys/devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/vmax
+    chown system system /sys/devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/vmax
     # gauge symbolic
     symlink /sys/devices/platform/10026000.pwrap/10026000.pwrap:mt6359p/mt6359p-gauge /dev/gauge
 

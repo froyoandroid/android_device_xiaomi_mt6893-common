@@ -13,8 +13,9 @@ genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.1/name         
 # Fingerprint
 genfscon sysfs /devices/platform/fingerprint                                                     u:object_r:vendor_fingerprint_sysfs:s0
 
-# Haptics (awinic aw8697/aw86927): only the two strength files, never the whole
-# device dir -- 7-005a also holds the input/ subtree the input stack reads.
+# Haptics (awinic aw8697): only the strength file, never the whole device
+# dir -- 9-005a also holds the input/ subtree the input stack reads.
+genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/vmax                              u:object_r:sysfs_haptic:s0
 
 # Power
 genfscon sysfs /devices/platform/pd_adapter/Charging_Adapter/pd_adapter                          u:object_r:sysfs_power_supply:s0
