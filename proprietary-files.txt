@@ -258,14 +258,12 @@ vendor/lib/egl/egl.cfg
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
-vendor/lib64/libaal_cust.so
 vendor/lib64/libaal_key.so
 vendor/lib64/libaal_mtk.so
 vendor/lib64/libaispq.so
 vendor/lib64/libdre.so
 vendor/lib64/libgamehdr.so
 vendor/lib64/libhdrvideo.so
-vendor/lib64/libpq_cust_base.so
 vendor/lib64/libscltm.so
 vendor/lib64/libudf.so
 vendor/lib64/mt6893/arm.graphics-V1-ndk_platform.so;SYMLINK=vendor/lib64/arm.graphics-V1-ndk_platform.so
@@ -303,6 +301,7 @@ vendor/lib64/hw/hwcomposer.mt6893.so
 vendor/lib64/hw/mt6893/android.hardware.graphics.allocator-V2-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so
 vendor/lib64/hw/mt6893/mapper.mediatek.so;SYMLINK=vendor/lib64/hw/mapper.mediatek.so
 vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so
+vendor/lib64/libaal_cust.so
 vendor/lib64/libaal_sec.so
 vendor/lib64/libaalservice.so
 vendor/lib64/libaiselector.so
@@ -314,6 +313,7 @@ vendor/lib64/libgpu_aux.so
 vendor/lib64/libgralloc_extra.so
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
+vendor/lib64/libpq_cust_base.so
 vendor/lib64/libpqframework.so
 vendor/lib64/libpqxmlparser.so
 vendor/lib64/libsilkybrightnesscore.so

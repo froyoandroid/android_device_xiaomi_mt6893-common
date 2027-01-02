@@ -136,5 +136,8 @@
 # the GLES closure through libgpu_aux and libdpframework.
 /vendor/lib(64)?/libmml-v35\.so    u:object_r:same_process_hal_file:s0
 
+# libpq_cust_base links libaal_sec.
+/vendor/lib(64)?/libaal_sec\.so    u:object_r:same_process_hal_file:s0
+
 # Bluetooth
 /(vendor|system/vendor)/bin/init\.btmac\.sh                                                            u:object_r:vendor_btmac_exec:s0

@@ -198,10 +198,18 @@ blob_fixups: blob_fixups_user_type = {
 
     (
         'vendor/lib64/hw/hwcomposer.mt6893.so',
-        'vendor/lib64/libpqxmlparser.so',
         'vendor/lib64/libsilkybrightnesscore.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+
+    # loadXmlFile returns without dropping its lock when neither
+    # cust_color.xml nor cust_color_0.xml exists, so the next call from the
+    # PQ thread blocks forever and the HDR tables never reach the composer.
+    # Branch to the unlock path instead of past it.
+    'vendor/lib64/libpqxmlparser.so': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
+        .binary_regex_replace(b'\xa9\x11\x00\x94\x2f\x00\x00\x14\xe1\xff\xff\xd0',
+                              b'\xa9\x11\x00\x94\x2c\x00\x00\x14\xe1\xff\xff\xd0'),
 
     # libgz_uree here lacks the FF-A calls the PQ service makes; it keeps its
     # own copy beside the one the secure codecs use.
