@@ -471,7 +471,6 @@ vendor/lib64/hw/kmsetkey.beanpod.so
 
 # Media
 vendor/lib/AV1SecureVdecCA.so
-vendor/lib/HEVCSecureVdecCA.so
 vendor/lib/VP9SecureVdecCA.so
 vendor/lib/libAVCSecureVencCA.so
 vendor/lib/libion_mtk.so
@@ -517,6 +516,7 @@ vendor/lib/libvcodecdrv.so:vendor/lib/libvcodecdrv_stock.so;FIX_SONAME|f25b79f29
 
 # Media (VDEC) - from lyriq_g-user 15 V1TLS35.73-60-3-16
 vendor/lib/AVCSecureVdecCA.so|63d36afdfa7bff0423ff28d6cfbe00d451afc667
+vendor/lib/HEVCSecureVdecCA.so|3ec9f4d3be3d010d7d8602fe29bca034eed50204
 vendor/lib/libvcodecdrv_v3a.so:vendor/lib/libvcodecdrv_lyriq.so;FIX_SONAME|d4792059a7691140096c5f292a0edcbadc0af955|e8e90c1d429faa080cf50fadcb51154bc86b847c
 
 # Mlipay
