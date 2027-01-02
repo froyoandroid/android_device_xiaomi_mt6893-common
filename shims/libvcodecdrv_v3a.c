@@ -36,16 +36,6 @@
  * those two go to the driver that owns the handle last used on the calling
  * thread. Every other query goes to the v3a driver.
  *
- * Secure (SVP) decoding is gated by vendor.vcodecdrv_v3a.sec, read when a
- * decoder is created. An instance is secure when it is created with one of
- * the formats the drivers themselves count as SVP in eVDecDrvCreate
- * (H.264, HEVC, VP9 and AV1 secure: 29, 30, 33 and 35):
- *  0 (default) - refuse to create secure decoders,
- *  1 - create and initialise them, but fail every decode call,
- *  2 - decode, up to vendor.vcodecdrv_v3a.sec_frames calls per instance
- *      (default 1), then fail every further decode call.
- * Refused calls never reach the stock driver. Clear decoders never reach it.
- *
  * Based on the rosemary shim by Firmank (Firmank123/device_xiaomi_rosemary
  * 996ab41, 4412dd8, a69be12).
  */
@@ -58,11 +48,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/system_properties.h>
 
 #define LOG_TAG "vcodecdrv_v3a"
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
-#define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
 
 #define EXPORT __attribute__((visibility("default")))
 
@@ -103,14 +91,6 @@ typedef uintptr_t uptr;
 #define VDEC_FORMAT_VP9_SEC 33
 #define VDEC_FORMAT_AV1_SEC 35
 
-/* vendor.vcodecdrv_v3a.sec */
-#define SEC_PROP "vendor.vcodecdrv_v3a.sec"
-#define SEC_FRAMES_PROP "vendor.vcodecdrv_v3a.sec_frames"
-#define SEC_REFUSE 0
-#define SEC_NO_DECODE 1
-#define SEC_DECODE 2
-#define SEC_FRAMES_DEFAULT 1
-
 #define MAX_INSTANCES 64
 #define MAX_FB_SLOTS 64
 
@@ -133,11 +113,6 @@ struct fb_slot {
 
 struct vdec_inst {
     uptr handle;
-    u32 format;
-    int sec_mode;
-    unsigned long sec_frames;
-    unsigned long sec_decoded;
-    int sec_warned;
     uptr cb_arg0;
     uptr cb_arg1;
     get_fb_fn get_fb;
@@ -356,8 +331,6 @@ static u32 get_fb_cb(uptr arg0, uptr arg1, void **fb, u32 flag) {
     return stock_fb ? DRV_OK : DRV_FAIL;
 }
 
-/* --- secure decoding gate --- */
-
 static int is_secure_format(u32 format) {
     switch (format) {
         case VDEC_FORMAT_H264_SEC:
@@ -367,58 +340,6 @@ static int is_secure_format(u32 format) {
             return 1;
     }
     return 0;
-}
-
-/* Returns the property as a number, or def when unset or not a number. */
-static unsigned long prop_ulong(const char *name, unsigned long def) {
-    char buf[PROP_VALUE_MAX] = "";
-    char *end;
-    if (__system_property_get(name, buf) <= 0) return def;
-    unsigned long v = strtoul(buf, &end, 10);
-    return (end == buf || *end || buf[0] == '-') ? def : v;
-}
-
-/* Anything other than 1 or 2 refuses secure decoders. */
-static int sec_mode(void) {
-    unsigned long v = prop_ulong(SEC_PROP, SEC_REFUSE);
-    return (v == SEC_NO_DECODE || v == SEC_DECODE) ? (int)v : SEC_REFUSE;
-}
-
-/*
- * Returns 1 when a decode call on handle may go to the driver, counting it
- * against the instance's secure budget.
- */
-static int sec_decode_allowed(uptr handle) {
-    int allowed = 1, warn = 0, mode = 0;
-    unsigned long frames = 0;
-    u32 format = 0;
-
-    pthread_mutex_lock(&g_lock);
-    struct vdec_inst *inst = find_inst(handle);
-    if (inst) {
-        mode = inst->sec_mode;
-        frames = inst->sec_frames;
-        format = inst->format;
-        if (mode == SEC_DECODE && inst->sec_decoded < inst->sec_frames)
-            inst->sec_decoded++;
-        else
-            allowed = 0;
-        if (!allowed && !inst->sec_warned) {
-            inst->sec_warned = 1;
-            warn = 1;
-        }
-    }
-    pthread_mutex_unlock(&g_lock);
-
-    if (warn) {
-        if (mode == SEC_DECODE)
-            LOGW("secure decoder %#lx (format %u) used up %s=%lu, refusing to decode",
-                 (unsigned long)handle, format, SEC_FRAMES_PROP, frames);
-        else
-            LOGW("secure decoder %#lx (format %u): %s=%d, refusing to decode",
-                 (unsigned long)handle, format, SEC_PROP, mode);
-    }
-    return allowed;
 }
 
 /* --- VDEC --- */
@@ -487,13 +408,6 @@ EXPORT u32 eVDecDrvCreate(uptr *handle, u32 format) {
         return ret;
     }
 
-    int mode = sec_mode();
-    if (mode == SEC_REFUSE) {
-        LOGW("refusing to create a secure decoder (format %u): %s=%d", format, SEC_PROP, mode);
-        if (handle) *handle = 0;
-        return DRV_FAIL;
-    }
-
     u32 ret = drv.vdec_stock.create(handle, format);
     if (ret != DRV_OK || !handle || !*handle) return ret;
     t_handle = *handle;
@@ -501,9 +415,6 @@ EXPORT u32 eVDecDrvCreate(uptr *handle, u32 format) {
     struct vdec_inst *inst = calloc(1, sizeof(*inst));
     if (inst) {
         inst->handle = *handle;
-        inst->format = format;
-        inst->sec_mode = mode;
-        if (mode == SEC_DECODE) inst->sec_frames = prop_ulong(SEC_FRAMES_PROP, SEC_FRAMES_DEFAULT);
         pthread_mutex_lock(&g_lock);
         forget_stale(*handle);
         int i;
@@ -561,7 +472,6 @@ EXPORT u32 eVDecDrvDecode(uptr handle, void *bitstream, void *fb, uptr flag) {
     if (!ready()) return DRV_FAIL;
     if (!stock_owns(handle)) return drv.vdec_v3a.decode(handle, bitstream, fb, flag);
 
-    if (!sec_decode_allowed(handle)) return DRV_FAIL;
     void *stock_fb = fb;
     if (fb) {
         pthread_mutex_lock(&g_lock);
@@ -578,7 +488,6 @@ EXPORT u32 eVDecDrvDecodeEx(uptr handle, uptr bitstream, uptr a2, uptr a3) {
     if (!ready()) return DRV_FAIL;
     if (!stock_owns(handle)) return drv.vdec_v3a.decode_ex(handle, bitstream, a2, a3);
 
-    if (!sec_decode_allowed(handle)) return DRV_FAIL;
     return drv.vdec_stock.decode_ex(handle, bitstream, a2, a3);
 }
 
